@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { DM_Sans, DM_Serif_Display } from 'next/font/google'
+import { Archivo, DM_Sans } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import VisitorBeacon from '@/app/components/VisitorBeacon'
@@ -13,11 +13,12 @@ const dmSans = DM_Sans({
   display: 'swap',
 })
 
-const dmSerif = DM_Serif_Display({
+// Condensed display face for every heading on the site (used to be loaded on the homepage only).
+const display = Archivo({
   subsets: ['latin'],
-  variable: '--font-serif',
+  axes: ['wdth'],
+  variable: '--font-display',
   display: 'swap',
-  weight: '400',
 })
 
 const siteUrl = getSiteUrl()
@@ -87,7 +88,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${dmSans.variable} ${dmSerif.variable}`}>
+      <body className={`${dmSans.variable} ${display.variable}`}>
         <VisitorBeacon />
         <SiteChrome>{children}</SiteChrome>
       </body>

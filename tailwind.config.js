@@ -43,7 +43,8 @@ module.exports = {
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'sans-serif'],
-        serif: ['var(--font-serif)', 'serif'],
+        // Legacy pages use `font-serif` for headings; it now maps to the shared display face.
+        serif: ['var(--font-display)', 'var(--font-sans)', 'sans-serif'],
         display: ['var(--font-display)', 'var(--font-sans)', 'sans-serif'],
       },
     },

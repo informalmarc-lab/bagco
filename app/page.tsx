@@ -1,17 +1,10 @@
 import type { Metadata } from 'next'
-import { Archivo } from 'next/font/google'
+import Image from 'next/image'
 import Link from 'next/link'
 import AudienceHome from '@/components/home/AudienceHome'
 import StructuredData from '@/components/seo/StructuredData'
 import { buildPageMetadata } from '@/lib/seo/pageMetadata'
 import { buildFaqJsonLd, buildOrganizationJsonLd } from '@/lib/seo/structuredData'
-
-const display = Archivo({
-  subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-display',
-  display: 'swap',
-})
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Custom Printed Paper Bags for Dispensaries, Pharmacies, and Vet Clinics | Bag Supply Co',
@@ -33,6 +26,27 @@ const steps = [
   {
     title: 'Approve and we print',
     detail: 'Once you sign off on the proof, your bags go on press and ship to your door.',
+  },
+]
+
+const printOptions = [
+  {
+    colors: '1 color',
+    item: '25',
+    image: '/catalog/custom/1-color/CBC-25-FC1C.webp',
+    detail: 'The classic logo bag. Clean and easy to read.',
+  },
+  {
+    colors: '2 colors',
+    item: '26',
+    image: '/catalog/custom/2-color/CBC-26-FC2C.webp',
+    detail: 'Same price as 1 color. More room for your brand.',
+  },
+  {
+    colors: '3 colors',
+    item: '23',
+    image: '/catalog/custom/3-color/CBC-23-FC3C.webp',
+    detail: 'Full-color look. Adds 25% on smaller runs.',
   },
 ]
 
@@ -79,11 +93,67 @@ const faqItems = [
 
 export default function Home() {
   return (
-    <div className={`${display.variable} pb-0`}>
+    <div className="pb-0">
       <StructuredData data={buildOrganizationJsonLd()} />
       <StructuredData data={buildFaqJsonLd(faqItems)} />
 
       <AudienceHome />
+
+      {/* Print options: real product renders, each one a shortcut into the quote tool */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <h2
+                className="font-display text-4xl font-extrabold tracking-[-0.01em] text-[#1A1A1A] sm:text-5xl"
+                style={{ fontStretch: '78%' }}
+              >
+                Print in one, two, or three colors.
+              </h2>
+              <p className="mt-4 max-w-2xl text-lg text-[#3D3D39]">
+                Choose from 24 stock inks, or match your brand color for a one-time ink charge. We send a digital proof
+                before anything prints.
+              </p>
+            </div>
+            <Link
+              href="/catalog/custom"
+              className="font-semibold text-[#1E4D2B] underline decoration-1 underline-offset-4 hover:text-[#1A1A1A]"
+            >
+              See every size
+            </Link>
+          </div>
+          <ul className="mt-12 grid gap-5 sm:grid-cols-3">
+            {printOptions.map((option) => (
+              <li key={option.colors}>
+                <Link
+                  href={`/makeyourquote?item=${option.item}`}
+                  className="group block rounded-xl border border-[#E3E3DE] bg-[#FAFAF7] p-5 transition-[border-color,box-shadow] hover:border-[#1E4D2B] hover:shadow-[0_10px_30px_rgba(0,0,0,0.07)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B]"
+                >
+                  <div className="relative mx-auto aspect-[3/5] w-full max-w-[220px] overflow-hidden">
+                    <Image
+                      src={option.image}
+                      alt={`White paper #${option.item} bag printed with a sample ${option.colors} logo`}
+                      fill
+                      sizes="(min-width: 640px) 30vw, 80vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    />
+                  </div>
+                  <div className="mt-5 flex items-baseline justify-between gap-3">
+                    <h3 className="text-2xl text-[#1A1A1A]">{option.colors}</h3>
+                    <span className="text-sm font-semibold text-[#5F5F5A]">#{option.item} shown</span>
+                  </div>
+                  <p className="mt-1 text-[#3D3D39]">{option.detail}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-bold text-[#1E4D2B]">
+                    Price this bag
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-[#5F5F5A]">Sample artwork shown. Your logo, license number, and copy go in its place.</p>
+        </div>
+      </section>
 
       {/* How it works */}
       <section className="border-y border-[#E3E3DE] bg-[#F6F6F3]">

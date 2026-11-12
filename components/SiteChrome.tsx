@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import AccessibilityControls from '@/components/AccessibilityControls'
 import CouponDropDown from '@/components/CouponDropDown'
+import MobileCtaBar from '@/components/MobileCtaBar'
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -25,6 +26,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <AccessibilityControls />
+      <MobileCtaBar />
       <Footer />
     </>
   )

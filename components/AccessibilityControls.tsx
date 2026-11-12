@@ -175,9 +175,13 @@ export default function AccessibilityControls() {
         className="accessibility-trigger"
         aria-expanded={open}
         aria-controls="accessibility-panel"
+        aria-label="Accessibility options"
+        title="Accessibility options"
       >
-        <span aria-hidden="true">Aa</span>
-        Accessibility
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="4.5" r="1.8" />
+          <path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5" />
+        </svg>
         {activeCount > 0 && (
           <span className="accessibility-count" aria-label={`${activeCount} accessibility options active`}>
             {activeCount}

@@ -96,7 +96,7 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
                 )}
               </dl>
               <Link
-                href="/makeyourquote"
+                href={`/makeyourquote?item=${bag.item.replace(/\D/g, '')}`}
                 className="mt-4 inline-block font-semibold text-[#1E4D2B] underline decoration-2 underline-offset-4 hover:text-[#1A1A1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B]"
               >
                 Price the {bag.item}
