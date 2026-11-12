@@ -1,13 +1,11 @@
 import { notFound, permanentRedirect } from 'next/navigation'
 import {
-  getAllCatalogProducts,
   getCatalogOverviewPath,
   getCatalogProductBySlug,
 } from '@/lib/catalogProducts'
 
-export async function generateStaticParams() {
-  return getAllCatalogProducts().map((product) => ({ slug: product.slug }))
-}
+// Rendered on request: a prerendered redirect was served as a 308 with no Location header.
+export const dynamic = 'force-dynamic'
 
 export default async function LegacyCatalogProductRedirectPage({
   params,

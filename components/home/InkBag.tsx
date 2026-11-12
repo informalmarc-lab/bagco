@@ -18,12 +18,16 @@ type InkBagProps = { name: string; lines: [string, string]; mark: 'leaf' | 'cros
 
 export default function InkBag({ name, lines, mark }: InkBagProps) {
   const [ink, setInk] = useState<(typeof STOCK_INKS)[number]>(STOCK_INKS[0])
+  const [storeName, setStoreName] = useState('')
+  const shown = storeName.trim() || name
+  // Shrink long names so they stay inside the bag face.
+  const nameSize = shown.length <= 15 ? 25 : Math.max(11, Math.round((25 * 15) / shown.length))
 
   return (
-    <div className="mx-auto w-full max-w-[460px] rounded-2xl border border-white/10 bg-[#173C22] px-6 pb-6 pt-9 sm:px-8 sm:pb-8 sm:pt-11">
+    <div className="mx-auto w-full max-w-[440px] rounded-2xl border border-white/10 bg-[#173C22] px-6 pb-6 pt-7 sm:px-8 sm:pb-7 sm:pt-8">
       <svg
         viewBox="0 0 300 432"
-        className="mx-auto block h-auto w-[230px] sm:w-[300px]"
+        className="mx-auto block h-auto w-[210px] sm:w-[250px]"
         role="img"
         aria-label={`White paper bag printed with a sample logo in ${ink.name}`}
       >
@@ -73,11 +77,11 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
             y="278"
             textAnchor="middle"
             stroke="none"
-            fontSize="25"
+            fontSize={nameSize}
             fontWeight="800"
             style={{ fontFamily: 'var(--font-display), sans-serif', fontStretch: '78%', transition: 'fill 220ms ease' }}
           >
-            {name}
+            {shown}
           </text>
         </g>
         <g fill="#1A1A1A" fontSize="11" textAnchor="middle" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
@@ -86,7 +90,20 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
         </g>
       </svg>
 
-      <fieldset className="mt-6 border-t border-white/10 pt-5">
+      <label className="mt-5 block border-t border-white/10 pt-4 text-sm text-white/75">
+        See your name on the bag
+        <input
+          type="text"
+          value={storeName}
+          onChange={(event) => setStoreName(event.target.value)}
+          maxLength={30}
+          placeholder="Type your store name"
+          autoComplete="off"
+          className="mt-2 block w-full"
+        />
+      </label>
+
+      <fieldset className="mt-4">
         <legend className="sr-only">Try a stock ink color</legend>
         <p className="flex items-baseline justify-between gap-3 text-sm text-white/75">
           <span>Try a stock ink</span>
@@ -115,9 +132,6 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
             )
           })}
         </div>
-        <p className="mt-3 text-sm text-white/70">
-          Up to 3 colors on the front. 24 stock inks, or we match your brand color for a one-time ink charge.
-        </p>
       </fieldset>
     </div>
   )

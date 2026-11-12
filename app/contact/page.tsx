@@ -13,9 +13,9 @@ import {
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
-  title: 'Contact',
+  title: 'Contact Bag Supply Co | Call, Text, or Email',
   description:
-    'Contact Bag Supply Co for catalog guidance, quote requests, and production timeline support.',
+    'Call or text (704) 862-9256, email us, or send a message. Bag Supply Co answers questions about paper bag sizes, printing, and pricing within 24 hours.',
   path: '/contact',
 })
 

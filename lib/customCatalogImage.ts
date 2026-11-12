@@ -16,7 +16,7 @@ const CUSTOM_IMAGE_MAP = {
     '12': '/catalog/custom/2-color/CBC-12-FC2C.webp',
     '14': '/catalog/custom/2-color/CBC-14-FC2C.webp',
     '15': '/catalog/custom/2-color/CBC-15-FC2C.webp',
-    '21': '/catalog/custom/2-color/CBC-21-FC2C_146e97e4-dd9e-4b3b-83bd-9aac9ce573a3.webp',
+    '21': '/catalog/custom/2-color/CBC-21-FC2C.webp',
     '22': '/catalog/custom/2-color/CBC-22-FC2C.webp',
     '23': '/catalog/custom/2-color/CBC-23-FC2C.webp',
     '25': '/catalog/custom/2-color/CBC-25-FC2C.webp',

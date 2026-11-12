@@ -68,12 +68,15 @@ export function buildMetaWithCanonical({
   path,
   imagePath = DEFAULT_OG_IMAGE,
 }: PageMetadataInput): Metadata {
+  // A bare title like "About" tells searchers nothing; add the brand unless the title already names it
+  // or the result would run past about 60 characters.
+  const fullTitle = /bag\s*supply\s*co/i.test(title) || title.length > 44 ? title : `${title} | Bag Supply Co`
   const normalizedDescription = cleanText(description)
   const canonicalUrl = toAbsoluteUrl(path)
   const imageUrl = toAbsoluteUrl(imagePath)
 
   return {
-    title,
+    title: fullTitle,
     description: normalizedDescription,
     alternates: {
       canonical: path,
@@ -81,7 +84,7 @@ export function buildMetaWithCanonical({
     openGraph: {
       type: 'website',
       url: canonicalUrl,
-      title,
+      title: fullTitle,
       description: normalizedDescription,
       siteName: 'BagSupplyCo',
       images: [
@@ -95,7 +98,7 @@ export function buildMetaWithCanonical({
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: fullTitle,
       description: normalizedDescription,
       images: [imageUrl],
     },

@@ -44,7 +44,7 @@ export default function IndustryCityPage({
       {
         '@type': 'LocalBusiness',
         name: 'Bag Supply Co',
-        url: `https://www.bagsupplyco.com/${industry.slug}/${city.slug}`,
+        url: `https://bagsupplyco.com/${industry.slug}/${city.slug}`,
         telephone: '(704) 862-9256',
         areaServed: {
           '@type': 'City',

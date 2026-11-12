@@ -30,6 +30,21 @@ function priceAtMinimum(item: string, minimum: number): number | null {
   return tiers.length ? product.prices[String(tiers[0])] : null
 }
 
+// Price bands at and above the minimum order, so buyers can see what a bigger run saves.
+function priceBands(item: string, minimum: number): Array<{ quantity: number; price: number }> {
+  const product = (products as unknown as QuoteProduct[]).find((p) => p.item === item)
+  if (!product) return []
+  const bands: Array<{ quantity: number; price: number }> = []
+  const tiers = Object.keys(product.prices).map(Number).sort((a, b) => a - b)
+  for (const tier of tiers) {
+    if (tier < minimum) continue
+    const price = product.prices[String(tier)]
+    if (bands.length && bands[bands.length - 1].price === price) continue
+    bands.push({ quantity: tier, price })
+  }
+  return bands.length > 4 ? [...bands.slice(0, 3), bands[bands.length - 1]] : bands
+}
+
 function BagFace({ w, h }: { w: number; h: number }) {
   const width = w * PX_PER_INCH
   const height = h * PX_PER_INCH
@@ -94,8 +109,9 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
       <div className="mt-8 grid gap-5 sm:grid-cols-3 sm:gap-10">
         {lineup.map((bag) => {
           const price = priceAtMinimum(bag.item, bag.minimum)
+          const bands = priceBands(bag.item, bag.minimum)
           return (
-            <div key={bag.item} className="flex flex-col rounded-xl border border-[#E3E3DE] bg-white p-5 sm:p-6">
+            <div key={bag.item} className="reveal flex flex-col rounded-xl border border-[#E3E3DE] bg-white p-5 sm:p-6">
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="font-display text-4xl font-extrabold text-[#1A1A1A]">{bag.item}</h3>
                 {price !== null && (
@@ -127,6 +143,25 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
                   <dd className="font-semibold text-[#1A1A1A]">{bag.minimum.toLocaleString('en-US')} bags</dd>
                 </div>
               </dl>
+              {bands.length > 1 && (
+                <table className="mt-4 w-full text-sm">
+                  <caption className="pb-1.5 text-left text-xs font-bold uppercase tracking-[0.08em] text-[#5F5F5A]">
+                    Price per 1,000 bags
+                  </caption>
+                  <tbody>
+                    {bands.map((band, index) => (
+                      <tr key={band.quantity} className="border-t border-[#E3E3DE]">
+                        <th scope="row" className="py-1.5 text-left font-normal text-[#3D3D39]">
+                          {band.quantity.toLocaleString('en-US')} bags
+                        </th>
+                        <td className={`py-1.5 text-right font-semibold ${index === bands.length - 1 ? 'text-[#1E4D2B]' : 'text-[#1A1A1A]'}`}>
+                          ${band.price.toFixed(2)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
               <div className="mt-auto pt-5">
                 <Link href={`/makeyourquote?item=${bag.item.replace(/\D/g, '')}`} className="btn-secondary w-full">
                   Price the {bag.item}

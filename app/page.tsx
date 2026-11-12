@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import AudienceHome from '@/components/home/AudienceHome'
+import PhotoStrip from '@/components/home/PhotoStrip'
 import { contactPhone, contactTextHref } from '@/components/siteConfig'
 import StructuredData from '@/components/seo/StructuredData'
 import { buildPageMetadata } from '@/lib/seo/pageMetadata'
-import { buildFaqJsonLd, buildOrganizationJsonLd } from '@/lib/seo/structuredData'
+import { buildFaqJsonLd } from '@/lib/seo/structuredData'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Custom Printed Paper Bags for Dispensaries, Pharmacies, and Vet Clinics | Bag Supply Co',
@@ -88,13 +89,14 @@ const faqItems = [
 export default function Home() {
   return (
     <div className="pb-0">
-      <StructuredData data={buildOrganizationJsonLd()} />
       <StructuredData data={buildFaqJsonLd(faqItems)} />
 
       <AudienceHome />
 
+      <PhotoStrip />
+
       {/* Print options: real product renders, each one a shortcut into the quote tool */}
-      <section className="border-y border-[#E3E3DE] bg-white">
+      <section className="border-b border-[#E3E3DE] bg-white">
         <div className="section-container py-16 md:py-24">
           <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
             <div>
@@ -118,7 +120,7 @@ export default function Home() {
           </div>
           <ul className="mt-10 grid gap-5 sm:grid-cols-3">
             {printOptions.map((option) => (
-              <li key={option.colors} className="flex">
+              <li key={option.colors} className="reveal flex">
                 <Link
                   href={`/makeyourquote?item=${option.item}`}
                   className="group flex w-full flex-col overflow-hidden rounded-xl border border-[#E3E3DE] bg-white transition-[border-color,box-shadow] hover:border-[#1E4D2B] hover:shadow-[0_14px_34px_rgba(26,26,26,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B]"
@@ -163,7 +165,7 @@ export default function Home() {
         </h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
           {steps.map((step, index) => (
-            <li key={step.title} className="border-t-2 border-[#1A1A1A] pt-5">
+            <li key={step.title} className="reveal border-t-2 border-[#1A1A1A] pt-5">
               <span className="font-display text-6xl font-extrabold text-[#1E4D2B]" style={{ fontStretch: '78%' }}>
                 {index + 1}
               </span>

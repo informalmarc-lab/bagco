@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import NewsletterSignup from '@/components/NewsletterSignup'
+import StructuredData from '@/components/seo/StructuredData'
 
 export type BlogPostSection = {
   heading: string
@@ -34,8 +35,20 @@ export default function BlogPostTemplate({
   sections,
   internalLinks,
 }: BlogPostTemplateProps) {
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: intro,
+    datePublished: date,
+    dateModified: date,
+    author: { '@type': 'Organization', name: 'Bag Supply Co' },
+    publisher: { '@type': 'Organization', name: 'Bag Supply Co' },
+  }
+
   return (
     <div className="pb-16">
+      <StructuredData data={articleJsonLd} />
       <section className="page-hero">
         <div className="page-hero-inner">
           <Link href="/blog" className="btn-secondary">

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
-  title: 'Manufacturing',
+  title: 'Paper Bag Manufacturing in Monroe, NC',
   description:
     'Factory-direct paper bag manufacturing in North Carolina with predictable production and recurring supply support.',
   path: '/manufacturing',

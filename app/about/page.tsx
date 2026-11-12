@@ -4,9 +4,9 @@ import { contactAddress, contactEmail, contactEmailHref, contactHours, contactPh
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
-  title: 'About',
+  title: 'About Bag Supply Co | Paper Bags Made in Monroe, NC',
   description:
-    'Learn how Bag Supply Co supports pharmacies, retail stores, and veterinary teams with modern packaging programs and reliable replenishment.',
+    'Bag Supply Co is a family business making and printing paper bags in Monroe, NC since 1955, for pharmacies, dispensaries, vet clinics, and shops.',
   path: '/about',
 })
 

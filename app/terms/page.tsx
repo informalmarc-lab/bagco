@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: 'https://www.bagsupplyco.com/terms',
+    canonical: 'https://bagsupplyco.com/terms',
   },
 }
 

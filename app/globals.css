@@ -1204,3 +1204,67 @@ html.a11y-high-contrast [class*='text-accent-'] {
     border: 1px solid rgba(196, 147, 90, 0.55) !important;
   }
 }
+
+/* Scroll reveal with no JavaScript: browsers without scroll-driven animations simply show the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: revealUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+html.a11y-reduce-motion .reveal {
+  animation: none !important;
+}
+
+/* Photo strip: a slow loop of printed-bag photos. Pauses on hover or keyboard focus. */
+.photo-strip {
+  overflow: hidden;
+}
+
+.photo-strip-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  padding: 0 1rem;
+  animation: photoStrip 60s linear infinite;
+}
+
+.photo-strip:hover .photo-strip-track,
+.photo-strip:focus-within .photo-strip-track {
+  animation-play-state: paused;
+}
+
+.photo-strip-item {
+  flex: none;
+}
+
+@keyframes photoStrip {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip {
+    overflow-x: auto;
+  }
+
+  .photo-strip-track {
+    animation: none;
+  }
+}
+
+html.a11y-reduce-motion .photo-strip {
+  overflow-x: auto;
+}
+
+html.a11y-reduce-motion .photo-strip-track {
+  animation: none !important;
+}

@@ -4,7 +4,7 @@ import IndustrySolutionsSection from '@/components/IndustrySolutionsSection'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
-  title: 'Industries',
+  title: 'Paper Bags by Industry',
   description:
     'Industry-specific packaging programs for pharmacies, veterinary clinics, dispensaries, smoke shops, custom bag programs, and distributors.',
   path: '/industries',

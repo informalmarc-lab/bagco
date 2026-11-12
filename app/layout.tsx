@@ -6,6 +6,8 @@ import VisitorBeacon from '@/app/components/VisitorBeacon'
 import SiteChrome from '@/components/SiteChrome'
 import { buildPageTitle } from '@/lib/seo/pageMetadata'
 import { getSiteUrl } from '@/lib/seo/site'
+import StructuredData from '@/components/seo/StructuredData'
+import { buildOrganizationJsonLd } from '@/lib/seo/structuredData'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -89,6 +91,8 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={`${dmSans.variable} ${display.variable}`}>
+        {/* Business details for search engines, on every page. */}
+        <StructuredData data={buildOrganizationJsonLd()} />
         <VisitorBeacon />
         <SiteChrome>{children}</SiteChrome>
       </body>
