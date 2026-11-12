@@ -12,33 +12,33 @@ export const metadata: Metadata = buildMetaWithCanonical({
 
 const segments = [
   {
-    title: 'Pharmacies',
-    copy: 'Case-based stock and custom programs for daily script volume and cleaner checkout flow.',
-    href: '/industries/pharmacies',
-  },
-  {
-    title: 'Veterinary',
-    copy: 'Paw print stock and custom handled/flat options built for clinic workflows.',
-    href: '/industries/veterinary',
-  },
-  {
     title: 'Dispensaries',
-    copy: 'Child-resistant, smell-proof, and custom print bag lines for compliant retail.',
+    copy: 'Opaque white paper exit bags printed with your logo, license number, and warnings.',
     href: '/dispensaries',
   },
   {
-    title: 'Smoke Shops',
-    copy: 'Generic and branded carry-out bags to improve recognition and repeat traffic.',
+    title: 'Pharmacies',
+    copy: 'Prescription bags with your pharmacy name, or stock Rx designs that ship fast.',
+    href: '/industries/pharmacies',
+  },
+  {
+    title: 'Vet clinics',
+    copy: 'Medication and carryout bags, in paw print stock designs or printed with your clinic name.',
+    href: '/industries/veterinary',
+  },
+  {
+    title: 'Smoke shops',
+    copy: 'Plain and printed carryout bags for the counter.',
     href: '/industries/smoke-shops',
   },
   {
-    title: 'Custom Bags',
-    copy: '1-color, 2-color, and 3-color print programs with case-level pricing and structured lead times.',
-    href: '/catalog/custom',
+    title: 'Retail stores',
+    copy: 'Checkout bags for shops and storefronts.',
+    href: '/industries/retail',
   },
   {
     title: 'Distributors',
-    copy: 'Factory-direct wholesale programs with blind shipping and drop shipping support.',
+    copy: 'Factory-direct wholesale pricing with blind shipping and drop shipping.',
     href: '/distributors',
   },
 ]
@@ -48,32 +48,36 @@ export default function IndustriesPage() {
     <div className="pb-16">
       <section className="page-hero">
         <div className="page-hero-inner">
-          <p className="kicker">Industry Programs</p>
-          <h1 className="heading-display mt-5">
-            Packaging Systems Built Around Your Business Type
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            Select your industry and go directly to an industry-specific product gallery with a filtered
-            catalog path and most-ordered sizes.
+          <p className="kicker">Industries</p>
+          <h1 className="heading-display mt-4">Bags for your kind of business.</h1>
+          <p className="mt-5 max-w-2xl text-lg muted-text">
+            Pick your industry to see the sizes, designs, and prices most stores like yours order.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Build a Quote</Link>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/makeyourquote" className="btn-primary">Get a price</Link>
+            <Link href="/catalog" className="btn-secondary">Browse the catalog</Link>
           </div>
         </div>
       </section>
 
-      <section className="section-container py-20">
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <section className="section-container py-12 md:py-16">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {segments.map((item) => (
-            <article key={item.title} className="tonal-panel">
-              <h2 className="font-serif text-2xl text-brand-600">{item.title}</h2>
-              <p className="mt-3 muted-text">{item.copy}</p>
-              <Link href={item.href} className="btn-secondary mt-5">
-                Open Industry Page
+            <li key={item.title} className="flex">
+              <Link
+                href={item.href}
+                className="group flex w-full flex-col rounded-xl border border-[#E3E3DE] bg-white p-6 hover:border-[#1E4D2B] hover:shadow-[0_14px_34px_rgba(26,26,26,0.08)]"
+              >
+                <h2 className="text-3xl text-ink">{item.title}</h2>
+                <p className="mt-3 text-[#3D3D39]">{item.copy}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-bold text-[#1E4D2B]">
+                  See bags
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
+                </span>
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <IndustrySolutionsSection />

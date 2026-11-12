@@ -43,7 +43,7 @@ export default function BlogPostTemplate({
           </Link>
           <p className="kicker mt-6">Bag Supply Co Blog</p>
           <h1 className="heading-display mt-5">{title}</h1>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.08em] text-[#7A6548]">
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.08em] text-[#5F5F5A]">
             {formatDate(date)}
           </p>
           <p className="mt-5 max-w-3xl text-lg muted-text">{intro}</p>
@@ -58,7 +58,7 @@ export default function BlogPostTemplate({
           <div className="grid gap-8">
             {sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="font-serif text-2xl text-brand-600 md:text-3xl">{section.heading}</h2>
+                <h2 className="font-serif text-2xl text-ink md:text-3xl">{section.heading}</h2>
                 <div className="mt-4 grid gap-4">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="text-sm leading-7 text-muted md:text-base">

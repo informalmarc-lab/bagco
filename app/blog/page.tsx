@@ -81,29 +81,30 @@ export default function BlogIndexPage() {
     <div className="pb-16">
       <section className="page-hero">
         <div className="page-hero-inner">
-          <p className="kicker">Resource Center</p>
-          <h1 className="heading-display mt-5">Bag Supply Co Blog</h1>
+          <p className="kicker">Guides</p>
+          <h1 className="heading-display mt-4">Bag buying guides</h1>
           <p className="mt-5 max-w-3xl text-lg muted-text">
-            Buying guides for pharmacy, dispensary, veterinary, smoke shop, and retail paper bag programs.
+            Sizes, rules, lead times, and how to order. Written for pharmacies, dispensaries, vet clinics, and shops.
           </p>
         </div>
       </section>
 
-      <section className="section-container py-20">
-        <div className="grid gap-4">
+      <section className="section-container py-12 md:py-16">
+        <ul className="grid gap-x-10 md:grid-cols-2">
           {posts.map((post) => (
-            <article key={post.slug} className="surface-card rounded-2xl p-5 md:p-6">
-              <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">
-                {formatDate(post.date)}
-              </p>
-              <h2 className="mt-3 font-serif text-2xl text-brand-600">{post.title}</h2>
-              <p className="mt-3 text-sm leading-7 text-muted md:text-base">{post.excerpt}</p>
-              <Link href={`/blog/${post.slug}`} className="btn-primary mt-5">
-                Read Article
+            <li key={post.slug} className="border-t border-[#E3E3DE]">
+              <Link href={`/blog/${post.slug}`} className="group block py-6">
+                <p className="text-sm text-[#5F5F5A]">{formatDate(post.date)}</p>
+                <h2 className="mt-2 text-2xl text-ink group-hover:text-brand-600 md:text-[1.75rem]">{post.title}</h2>
+                <p className="mt-2 text-[#3D3D39]">{post.excerpt}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 font-bold text-brand-600">
+                  Read the guide
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
+                </span>
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </div>
   )

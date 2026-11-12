@@ -99,7 +99,7 @@ export default function AccessibilityControls() {
               <h2 id="accessibility-title" className="text-base font-black text-[#1E4D2B]">
                 Accessibility Options
               </h2>
-              <p className="mt-1 text-sm text-[#5F4D33]">
+              <p className="mt-1 text-sm text-[#3D3D39]">
                 These settings stay on for this browser.
               </p>
             </div>

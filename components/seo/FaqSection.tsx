@@ -16,7 +16,7 @@ export default function FaqSection({ title, intro, items }: FaqSectionProps) {
           {items.map((item, index) => (
             <article key={item.question} className="surface-card p-5">
               <p className="text-xs font-semibold text-accent-500">0{index + 1}</p>
-              <h3 className="mt-1 font-serif text-lg text-brand-600">{item.question}</h3>
+              <h3 className="mt-1 font-serif text-lg text-ink">{item.question}</h3>
               <p className="mt-2 text-sm muted-text">{item.answer}</p>
             </article>
           ))}

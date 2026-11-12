@@ -135,16 +135,16 @@ export default async function CatalogSkuSizePage({
             </Link>
           </div>
           <div className="mt-8 grid gap-3 md:grid-cols-3">
-            <div className="rounded-2xl bg-[rgba(255,255,255,0.62)] p-4">
+            <div className="on-light rounded-xl bg-white p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Selected Size</p>
               <p className="mt-1 text-lg font-black text-brand-600">{selectedSize.label}</p>
             </div>
-            <div className="rounded-2xl bg-[rgba(255,255,255,0.62)] p-4">
+            <div className="on-light rounded-xl bg-white p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Starting Price</p>
               <p className="mt-1 text-2xl font-black tracking-[-0.03em] text-brand-600">{money(pricingRows[0].price)}</p>
               <p className="text-sm text-muted">per case</p>
             </div>
-            <div className="rounded-2xl bg-[rgba(255,255,255,0.62)] p-4">
+            <div className="on-light rounded-xl bg-white p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Per Bag</p>
               <p className="mt-1 text-lg font-black text-brand-600">{formatPerBag(pricingRows[0].price, pricingRows[0].label)}</p>
             </div>
@@ -189,7 +189,7 @@ export default async function CatalogSkuSizePage({
             {customContent && (
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 {customContent.rules.slice(0, 4).map((rule) => (
-                  <div key={rule} className="rounded-2xl border border-kraft-300/40 bg-[#FCF8F2] p-4 text-sm leading-6 text-muted">
+                  <div key={rule} className="rounded-2xl border border-kraft-300/40 bg-[#F6F6F3] p-4 text-sm leading-6 text-muted">
                     {rule}
                   </div>
                 ))}
@@ -238,7 +238,7 @@ export default async function CatalogSkuSizePage({
               {sizes
                 .filter((item) => item.slug !== selectedSize.slug)
                 .map((item) => (
-                  <Link key={item.slug} href={getCatalogSizePath(product, item.slug)} className="surface-card rounded-2xl px-4 py-4 text-sm font-semibold text-brand-600 hover:border-accent-400/60 hover:bg-[#FFFCF7]">
+                  <Link key={item.slug} href={getCatalogSizePath(product, item.slug)} className="surface-card rounded-2xl px-4 py-4 text-sm font-semibold text-brand-600 hover:border-accent-400/60 hover:bg-white">
                     <p className="font-black">{item.label}</p>
                     <p className="mt-1 text-xs uppercase tracking-[0.08em] text-accent-600">View pricing</p>
                   </Link>

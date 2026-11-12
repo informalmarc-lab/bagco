@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import AudienceHome from '@/components/home/AudienceHome'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
 import StructuredData from '@/components/seo/StructuredData'
 import { buildPageMetadata } from '@/lib/seo/pageMetadata'
 import { buildFaqJsonLd, buildOrganizationJsonLd } from '@/lib/seo/structuredData'
@@ -50,13 +51,6 @@ const printOptions = [
   },
 ]
 
-const facts = [
-  { value: 'Since 1955', label: 'Family-made paper bags' },
-  { value: 'USA', label: 'Printed in Monroe, NC' },
-  { value: '8+ cases', label: 'No freight charge, fuel surcharge only' },
-  { value: '45%', label: 'Post-consumer recycled paper' },
-]
-
 const otherIndustries = [
   { label: 'Smoke shops', href: '/industries/smoke-shops' },
   { label: 'Retail', href: '/industries/retail' },
@@ -100,9 +94,9 @@ export default function Home() {
       <AudienceHome />
 
       {/* Print options: real product renders, each one a shortcut into the quote tool */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+      <section className="border-y border-[#E3E3DE] bg-white">
+        <div className="section-container py-16 md:py-24">
+          <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
             <div>
               <h2
                 className="font-display text-4xl font-extrabold tracking-[-0.01em] text-[#1A1A1A] sm:text-5xl"
@@ -122,31 +116,35 @@ export default function Home() {
               See every size
             </Link>
           </div>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-3">
+          <ul className="mt-10 grid gap-5 sm:grid-cols-3">
             {printOptions.map((option) => (
-              <li key={option.colors}>
+              <li key={option.colors} className="flex">
                 <Link
                   href={`/makeyourquote?item=${option.item}`}
-                  className="group block rounded-xl border border-[#E3E3DE] bg-[#FAFAF7] p-5 transition-[border-color,box-shadow] hover:border-[#1E4D2B] hover:shadow-[0_10px_30px_rgba(0,0,0,0.07)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B]"
+                  className="group flex w-full flex-col overflow-hidden rounded-xl border border-[#E3E3DE] bg-white transition-[border-color,box-shadow] hover:border-[#1E4D2B] hover:shadow-[0_14px_34px_rgba(26,26,26,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D2B]"
                 >
-                  <div className="relative mx-auto aspect-[3/5] w-full max-w-[220px] overflow-hidden">
-                    <Image
-                      src={option.image}
-                      alt={`White paper #${option.item} bag printed with a sample ${option.colors} logo`}
-                      fill
-                      sizes="(min-width: 640px) 30vw, 80vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
-                    />
+                  <div className="border-b border-[#E3E3DE] bg-white px-5 py-5">
+                    <div className="relative mx-auto aspect-[3/5] w-full max-w-[210px] overflow-hidden">
+                      <Image
+                        src={option.image}
+                        alt={`White paper #${option.item} bag printed with a sample ${option.colors} logo`}
+                        fill
+                        sizes="(min-width: 640px) 30vw, 80vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                      />
+                    </div>
                   </div>
-                  <div className="mt-5 flex items-baseline justify-between gap-3">
-                    <h3 className="text-2xl text-[#1A1A1A]">{option.colors}</h3>
-                    <span className="text-sm font-semibold text-[#5F5F5A]">#{option.item} shown</span>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="text-3xl text-[#1A1A1A]">{option.colors}</h3>
+                      <span className="text-sm font-semibold text-[#5F5F5A]">#{option.item} shown</span>
+                    </div>
+                    <p className="mt-2 text-[#3D3D39]">{option.detail}</p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-bold text-[#1E4D2B]">
+                      Price this bag
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
+                    </span>
                   </div>
-                  <p className="mt-1 text-[#3D3D39]">{option.detail}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-bold text-[#1E4D2B]">
-                    Price this bag
-                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-                  </span>
                 </Link>
               </li>
             ))}
@@ -156,82 +154,77 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section className="border-y border-[#E3E3DE] bg-[#F6F6F3]">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <h2
-            className="font-display text-4xl font-extrabold tracking-[-0.01em] text-[#1A1A1A] sm:text-5xl"
-            style={{ fontStretch: '78%' }}
-          >
-            How ordering works
-          </h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3">
-            {steps.map((step, index) => (
-              <li key={step.title} className="border-t-2 border-[#1A1A1A] pt-5">
-                <span className="font-display text-5xl font-extrabold text-[#1E4D2B]" style={{ fontStretch: '78%' }}>
-                  {index + 1}
-                </span>
-                <h3 className="mt-3 text-xl font-bold text-[#1A1A1A]">{step.title}</h3>
-                <p className="mt-2 max-w-sm text-[#3D3D39]">{step.detail}</p>
-              </li>
+      <section className="section-container py-16 md:py-24">
+        <h2
+          className="font-display text-4xl font-extrabold tracking-[-0.01em] text-[#1A1A1A] sm:text-5xl"
+          style={{ fontStretch: '78%' }}
+        >
+          How ordering works
+        </h2>
+        <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+          {steps.map((step, index) => (
+            <li key={step.title} className="border-t-2 border-[#1A1A1A] pt-5">
+              <span className="font-display text-6xl font-extrabold text-[#1E4D2B]" style={{ fontStretch: '78%' }}>
+                {index + 1}
+              </span>
+              <h3 className="mt-3 text-2xl text-[#1A1A1A]">{step.title}</h3>
+              <p className="mt-2 max-w-sm text-[#3D3D39]">{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl border border-[#E3E3DE] bg-white p-5 sm:p-6">
+          <p className="max-w-2xl text-[#3D3D39]">
+            Our white paper is 45% post-consumer recycled. We also make bags for{' '}
+            {otherIndustries.map((item, index) => (
+              <span key={item.href}>
+                <Link
+                  href={item.href}
+                  className="font-semibold text-[#1E4D2B] underline decoration-1 underline-offset-4 hover:text-[#1A1A1A]"
+                >
+                  {item.label.toLowerCase()}
+                </Link>
+                {index < otherIndustries.length - 2 ? ', ' : index === otherIndustries.length - 2 ? ', and ' : '.'}
+              </span>
             ))}
-          </ol>
+          </p>
+          <Link href="/makeyourquote" className="btn-primary">
+            Get a price
+          </Link>
         </div>
-      </section>
-
-      {/* Facts */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <dl className="grid grid-cols-2 gap-y-10 md:grid-cols-4 md:divide-x md:divide-[#E3E3DE]">
-          {facts.map((fact) => (
-            <div key={fact.label} className="md:px-6 md:first:pl-0">
-              <dt className="sr-only">{fact.label}</dt>
-              <dd>
-                <span className="block font-display text-3xl font-extrabold text-[#1A1A1A]" style={{ fontStretch: '78%' }}>
-                  {fact.value}
-                </span>
-                <span className="mt-1 block text-sm text-[#3D3D39]">{fact.label}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-14 text-[#3D3D39]">
-          We also make bags for{' '}
-          {otherIndustries.map((item, index) => (
-            <span key={item.href}>
-              <Link
-                href={item.href}
-                className="font-semibold text-[#1E4D2B] underline decoration-1 underline-offset-4 hover:text-[#1A1A1A]"
-              >
-                {item.label.toLowerCase()}
-              </Link>
-              {index < otherIndustries.length - 2 ? ', ' : index === otherIndustries.length - 2 ? ', and ' : '.'}
-            </span>
-          ))}
-        </p>
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
-        <h2
-          className="font-display text-4xl font-extrabold tracking-[-0.01em] text-[#1A1A1A]"
-          style={{ fontStretch: '78%' }}
-        >
-          Common questions
-        </h2>
-        <div className="mt-8 divide-y divide-[#E3E3DE] border-y border-[#E3E3DE]">
-          {faqItems.map((item) => (
-            <details key={item.question} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-[#1A1A1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] [&::-webkit-details-marker]:hidden">
-                {item.question}
-                <span aria-hidden="true" className="text-2xl font-normal text-[#1E4D2B] group-open:rotate-45 motion-safe:transition-transform">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 max-w-2xl text-[#3D3D39]">{item.answer}</p>
-            </details>
-          ))}
+      <section className="border-t border-[#E3E3DE] bg-white">
+        <div className="section-container grid gap-10 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <h2
+              className="font-display text-4xl font-extrabold tracking-[-0.01em] text-[#1A1A1A] sm:text-5xl"
+              style={{ fontStretch: '78%' }}
+            >
+              Common questions
+            </h2>
+            <p className="mt-4 max-w-sm text-lg text-[#3D3D39]">
+              Something else on your mind? Text us and a person on our team will answer.
+            </p>
+            <a href={contactTextHref} className="btn-secondary mt-6">
+              Text {contactPhone}
+            </a>
+          </div>
+          <div className="divide-y divide-[#E3E3DE] border-y border-[#E3E3DE]">
+            {faqItems.map((item) => (
+              <details key={item.question} className="group py-5">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-[#1A1A1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D2B] [&::-webkit-details-marker]:hidden">
+                  {item.question}
+                  <span aria-hidden="true" className="text-2xl font-normal text-[#1E4D2B] group-open:rotate-45 motion-safe:transition-transform">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 max-w-2xl text-[#3D3D39]">{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
-
     </div>
   )
 }

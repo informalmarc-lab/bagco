@@ -45,7 +45,7 @@ export default function PaymentsPage() {
         <div className="grid gap-4 md:grid-cols-2">
           {methods.map((method) => (
             <article key={method.title} className="tonal-panel">
-              <h2 className="font-serif text-2xl text-brand-600">{method.title}</h2>
+              <h2 className="font-serif text-2xl text-ink">{method.title}</h2>
               <p className="mt-3 muted-text">{method.copy}</p>
             </article>
           ))}

@@ -101,26 +101,26 @@ export default function IndustryCityPage({
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Local presence</p>
-            <p className="mt-3 font-serif text-3xl text-brand-600">{formatNumber(industryCount)}</p>
+            <p className="mt-3 font-serif text-3xl text-ink">{formatNumber(industryCount)}</p>
             <p className="mt-2 text-sm muted-text">
               County CBP establishments for NAICS {industry.naics} in {counts.countyName}.
             </p>
           </div>
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Delivery timeline</p>
-            <p className="mt-3 font-serif text-xl text-brand-600">{delivery.timeline}</p>
+            <p className="mt-3 font-serif text-xl text-ink">{delivery.timeline}</p>
             <p className="mt-2 text-sm muted-text">{delivery.distanceLabel}</p>
           </div>
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Pickup option</p>
-            <p className="mt-3 font-serif text-xl text-brand-600">
+            <p className="mt-3 font-serif text-xl text-ink">
               {city.pickupEligible ? 'Same-day pickup' : 'Pickup not available'}
             </p>
             <p className="mt-2 text-sm muted-text">{delivery.pickupLabel}</p>
           </div>
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Wholesale alternatives</p>
-            <p className="mt-3 font-serif text-xl text-brand-600">{competitionLabel}</p>
+            <p className="mt-3 font-serif text-xl text-ink">{competitionLabel}</p>
             <p className="mt-2 text-sm muted-text">
               {counts.competitionCount} paper/industrial supply wholesalers in {counts.countyName}.
             </p>
@@ -132,7 +132,7 @@ export default function IndustryCityPage({
         <section className="section-container pb-6">
           <div className="tonal-panel">
             <h2 className="section-title">{city.state} compliance note</h2>
-            <p className="mt-3 text-sm leading-7 text-[#4B3E2E]">{complianceNote}</p>
+            <p className="mt-3 text-sm leading-7 text-[#3D3D39]">{complianceNote}</p>
           </div>
         </section>
       )}
@@ -157,8 +157,8 @@ export default function IndustryCityPage({
               {products.map((product) => (
                 <tr key={product.sku} className="border-b border-kraft-400/30 bg-white">
                   <td className="px-4 py-3 font-semibold text-brand-600">{product.sku}</td>
-                  <td className="px-4 py-3 text-[#4B3E2E]">{product.name}</td>
-                  <td className="px-4 py-3 text-[#4B3E2E]">
+                  <td className="px-4 py-3 text-[#3D3D39]">{product.name}</td>
+                  <td className="px-4 py-3 text-[#3D3D39]">
                     {product.sizeOptions.slice(0, 3).join(', ')}
                   </td>
                   <td className="px-4 py-3 font-semibold text-brand-600">{getPriceRange(product)}</td>
@@ -177,13 +177,13 @@ export default function IndustryCityPage({
               <p className="font-semibold text-brand-600">
                 How fast can you deliver {industry.marketLabel} bags to {city.city}?
               </p>
-              <p className="mt-2 text-sm leading-7 text-[#4B3E2E]">
+              <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
                 Typical delivery is {delivery.timeline.toLowerCase()} based on {delivery.distanceLabel}.
               </p>
             </div>
             <div>
               <p className="font-semibold text-brand-600">Is same-day pickup available?</p>
-              <p className="mt-2 text-sm leading-7 text-[#4B3E2E]">
+              <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
                 {city.pickupEligible
                   ? 'Yes. Orders picked before the daily cutoff can be staged for same-day pickup in Monroe, NC.'
                   : 'Pickup is not available at this distance, but freight delivery remains fast and consistent.'}
@@ -193,14 +193,14 @@ export default function IndustryCityPage({
               <p className="font-semibold text-brand-600">
                 How many {industry.marketLabel} locations are nearby?
               </p>
-              <p className="mt-2 text-sm leading-7 text-[#4B3E2E]">
+              <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
                 Census County Business Patterns reports {formatNumber(industryCount)} NAICS {industry.naics}
                 establishments in {counts.countyName}.
               </p>
             </div>
             <div>
               <p className="font-semibold text-brand-600">What sizes are most common?</p>
-              <p className="mt-2 text-sm leading-7 text-[#4B3E2E]">
+              <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
                 Most {industry.marketLabel} orders use {recommendedSizes.join(', ')} depending on item mix.
               </p>
             </div>

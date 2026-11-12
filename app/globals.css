@@ -6,14 +6,26 @@
   --foreground-rgb: 26, 26, 26;
   --background-rgb: 250, 246, 240;
   --surface-rgb: 255, 255, 255;
-  --muted-rgb: 95, 77, 51;
+  --muted-rgb: 61, 61, 57;
   --brand-rgb: 30, 77, 43;
-  --accent-rgb: 181, 129, 58;
-  --kraft-rgb: 196, 147, 90;
+  /* The old gold accent failed contrast as text; the accent is now the brand green. */
+  --accent-rgb: 30, 77, 43;
+  --kraft-rgb: 180, 180, 170;
   --ink-rgb: 26, 26, 26;
   --ring-rgb: 30, 77, 43;
-  --shadow-soft: 0 10px 24px rgba(30, 77, 43, 0.08);
-  --shadow-pop: 0 18px 42px rgba(30, 77, 43, 0.12);
+  --line: #e3e3de;
+  --shadow-soft: 0 1px 2px rgba(26, 26, 26, 0.04);
+  --shadow-pop: 0 14px 34px rgba(26, 26, 26, 0.1);
+
+  /* Button and label colours are variables so dark sections (page heroes) can flip them in one place. */
+  --btn-bg: rgb(30, 77, 43);
+  --btn-bg-hover: #173c22;
+  --btn-fg: #fff;
+  --btn2-bg: #fff;
+  --btn2-fg: rgb(30, 77, 43);
+  --btn2-border: rgb(30, 77, 43);
+  --btn2-bg-hover: #eef4ef;
+  --kicker: rgb(30, 77, 43);
 }
 
 html {
@@ -91,6 +103,37 @@ select {
   outline-offset: 2px;
 }
 
+/* Form fields on public pages: a border you can actually see, a 48px touch target, and 16px text
+   (anything smaller makes iPhones zoom the page on focus). */
+#main-content :is(input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']):not([type='hidden']), select, textarea) {
+  min-height: 48px;
+  max-width: 100%;
+  border: 1px solid #b4b4aa;
+  border-radius: 8px;
+  background-color: #fff;
+  color: rgb(26, 26, 26);
+  font-size: 1rem;
+  font-weight: 400;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}
+
+#main-content :is(input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']):not([type='hidden']), select, textarea):focus {
+  border-color: rgb(var(--brand-rgb));
+  outline: 2px solid rgb(var(--brand-rgb));
+  outline-offset: 0;
+}
+
+#main-content :is(input[type='checkbox'], input[type='radio']) {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: rgb(var(--brand-rgb));
+}
+
+#main-content ::placeholder {
+  color: #6f6f69;
+}
+
 .skip-link {
   position: fixed;
   left: 1rem;
@@ -120,6 +163,24 @@ html.a11y-high-contrast .site-surface,
 html.a11y-high-contrast .page-hero {
   background: #fff !important;
   color: #000 !important;
+}
+
+html.a11y-high-contrast .page-hero {
+  --ink-rgb: 0, 0, 0;
+  --muted-rgb: 35, 35, 35;
+  --kicker: #000;
+  --btn-bg: #000;
+  --btn-bg-hover: #222;
+  --btn-fg: #fff;
+  --btn2-bg: #fff;
+  --btn2-fg: #000;
+  --btn2-border: #000;
+  --btn2-bg-hover: #eee;
+  border-bottom: 2px solid #000;
+}
+
+html.a11y-high-contrast .page-hero::after {
+  display: none;
 }
 
 html.a11y-high-contrast .tonal-panel,
@@ -262,13 +323,14 @@ html.a11y-high-contrast [class*='text-accent-'] {
 
   .surface-card {
     background: rgb(var(--surface-rgb));
-    border-radius: 16px;
-    border: 1px solid rgba(var(--kraft-rgb), 0.18);
+    border-radius: 12px;
+    border: 1px solid var(--line);
     box-shadow: var(--shadow-soft);
   }
 
+  /* One page width for the nav, every section, and the footer, so edges line up. */
   .section-container {
-    @apply mx-auto w-full max-w-[1320px] px-5 md:px-8;
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
   }
 
   .heading-serif {
@@ -281,7 +343,7 @@ html.a11y-high-contrast [class*='text-accent-'] {
 
   .gradient-hero {
     background: #fff;
-    border-bottom: 1px solid rgba(var(--kraft-rgb), 0.35);
+    border-bottom: 1px solid var(--line);
   }
 
   .reveal-up {
@@ -306,16 +368,21 @@ html.a11y-high-contrast [class*='text-accent-'] {
   }
 
   .btn-primary {
-    border-color: rgb(var(--brand-rgb));
-    background: rgb(var(--brand-rgb));
-    color: #fff;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 16px rgba(30, 77, 43, 0.18);
+    border-color: var(--btn-bg);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 16px rgba(0, 0, 0, 0.12);
   }
 
   .btn-primary:hover {
-    border-color: #173c22;
-    background: #173c22;
-    color: #fff;
+    border-color: var(--btn-bg-hover);
+    background: var(--btn-bg-hover);
+    color: var(--btn-fg);
+  }
+
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: translateY(1px);
   }
 
   /* On dark green sections the primary button flips to white so it still stands out. */
@@ -339,14 +406,14 @@ html.a11y-high-contrast [class*='text-accent-'] {
   }
 
   .btn-secondary {
-    border-color: rgb(var(--brand-rgb));
-    background: #fff;
-    color: rgb(var(--brand-rgb));
+    border-color: var(--btn2-border);
+    background: var(--btn2-bg);
+    color: var(--btn2-fg);
   }
 
   .btn-secondary:hover {
-    background: rgba(var(--brand-rgb), 0.06);
-    color: rgb(var(--brand-rgb));
+    background: var(--btn2-bg-hover);
+    color: var(--btn2-fg);
   }
 
   .btn-secondary-inverse {
@@ -374,7 +441,7 @@ html.a11y-high-contrast [class*='text-accent-'] {
   /* Was gold (#B5813A), which fails contrast on cream. */
   .kicker {
     @apply text-xs font-bold uppercase tracking-[0.14em];
-    color: rgb(var(--brand-rgb));
+    color: var(--kicker);
   }
 
   .heading-display,
@@ -398,18 +465,11 @@ html.a11y-high-contrast [class*='text-accent-'] {
     color: rgb(var(--ink-rgb));
   }
 
-  .tonal-panel {
-    @apply p-7 md:p-10;
-    border-radius: 18px;
-    border: 1px solid rgba(var(--kraft-rgb), 0.16);
-    background: #fff;
-    box-shadow: var(--shadow-soft);
-  }
-
+  .tonal-panel,
   .hero-panel {
-    @apply p-7 md:p-10;
-    border-radius: 18px;
-    border: 1px solid rgba(var(--kraft-rgb), 0.16);
+    @apply p-6 md:p-9;
+    border-radius: 14px;
+    border: 1px solid var(--line);
     background: #fff;
     box-shadow: var(--shadow-soft);
   }
@@ -426,14 +486,14 @@ html.a11y-high-contrast [class*='text-accent-'] {
 
   .product-card {
     position: relative;
-    border-radius: 16px;
-    border: 1px solid rgba(var(--kraft-rgb), 0.2);
+    border-radius: 12px;
+    border: 1px solid var(--line);
     overflow: hidden;
     transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
   }
 
   .product-card:hover {
-    border-color: rgba(var(--accent-rgb), 0.5);
+    border-color: rgb(var(--brand-rgb));
     box-shadow: var(--shadow-pop);
     transform: translateY(-2px);
   }
@@ -460,19 +520,84 @@ html.a11y-high-contrast [class*='text-accent-'] {
     border-radius: 0;
   }
 
+  /* Inner-page masthead: the same deep green as the homepage hero, with white type.
+     Colours are set through variables, so cards nested inside can switch back to light. */
   .page-hero {
-    @apply gradient-hero;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(250, 246, 240, 0.9)),
-      rgb(var(--background-rgb));
+    position: relative;
+    background: rgb(var(--brand-rgb));
+    color: #fff;
+    --ink-rgb: 255, 255, 255;
+    --muted-rgb: 226, 234, 228;
+    --kicker: rgba(255, 255, 255, 0.72);
+    --btn-bg: #fff;
+    --btn-bg-hover: #f1f1ec;
+    --btn-fg: rgb(30, 77, 43);
+    --btn2-bg: transparent;
+    --btn2-fg: #fff;
+    --btn2-border: rgba(255, 255, 255, 0.6);
+    --btn2-bg-hover: rgba(255, 255, 255, 0.1);
+  }
+
+  .page-hero .surface-card,
+  .page-hero .tonal-panel,
+  .page-hero .hero-panel,
+  .on-light {
+    color: rgb(26, 26, 26);
+    --ink-rgb: 26, 26, 26;
+    --muted-rgb: 61, 61, 57;
+    --kicker: rgb(30, 77, 43);
+    --btn-bg: rgb(30, 77, 43);
+    --btn-bg-hover: #173c22;
+    --btn-fg: #fff;
+    --btn2-bg: #fff;
+    --btn2-fg: rgb(30, 77, 43);
+    --btn2-border: rgb(30, 77, 43);
+    --btn2-bg-hover: #eef4ef;
   }
 
   .page-hero-inner {
-    @apply section-container py-16 md:py-28;
+    @apply section-container py-12 md:py-20;
   }
 
   .page-hero .heading-display {
-    font-size: clamp(2.35rem, 2.8vw + 1.2rem, 4.35rem);
+    font-size: clamp(2.35rem, 2.6vw + 1.2rem, 4rem);
+    max-width: 22ch;
+  }
+
+  /* Serrated edge, like the top of a paper bag. Used under green heroes and above the footer. */
+  .page-hero::after,
+  .edge-serrated::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 8px;
+    z-index: 1;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0h16L8 8z' fill='%231E4D2B'/%3E%3C/svg%3E") repeat-x;
+    background-size: 16px 8px;
+  }
+
+  .edge-serrated {
+    position: relative;
+  }
+
+  .edge-serrated-top {
+    position: relative;
+  }
+
+  .edge-serrated-top::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -7px;
+    height: 8px;
+    z-index: 1;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 8h16L8 0z' fill='%231E4D2B'/%3E%3C/svg%3E") repeat-x;
+    background-size: 16px 8px;
   }
 
   .page-hero-home {
@@ -744,8 +869,8 @@ html.a11y-high-contrast [class*='text-accent-'] {
   }
 
   .page-hero-inner {
-    padding-top: 2.6rem;
-    padding-bottom: 2.9rem;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
   }
 
   .tonal-panel,

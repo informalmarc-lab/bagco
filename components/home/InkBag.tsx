@@ -20,23 +20,35 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
   const [ink, setInk] = useState<(typeof STOCK_INKS)[number]>(STOCK_INKS[0])
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="mx-auto w-full max-w-[460px] rounded-2xl border border-white/10 bg-[#173C22] px-6 pb-6 pt-9 sm:px-8 sm:pb-8 sm:pt-11">
       <svg
-        viewBox="0 0 300 420"
-        className="h-auto w-[240px] drop-shadow-[0_24px_30px_rgba(0,0,0,0.28)] sm:w-[290px]"
+        viewBox="0 0 300 432"
+        className="mx-auto block h-auto w-[230px] sm:w-[300px]"
         role="img"
         aria-label={`White paper bag printed with a sample logo in ${ink.name}`}
       >
+        <defs>
+          <linearGradient id="inkbag-paper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#FFFFFF" />
+            <stop offset="1" stopColor="#F3F3EF" />
+          </linearGradient>
+          <radialGradient id="inkbag-floor" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#000000" stopOpacity="0.38" />
+            <stop offset="1" stopColor="#000000" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* soft shadow where the bag meets the counter */}
+        <ellipse cx="150" cy="408" rx="150" ry="20" fill="url(#inkbag-floor)" />
         {/* bag body with serrated top */}
         <path
           d="M30 22 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 l7.5 -8 l7.5 8 V404 H30 Z"
-          fill="#FFFFFF"
+          fill="url(#inkbag-paper)"
         />
         {/* gusset shading */}
-        <path d="M30 22 L52 40 V384 L30 404 Z" fill="#E9EAE6" />
-        <path d="M270 22 L248 40 V384 L270 404 Z" fill="#E9EAE6" />
-        <line x1="52" y1="384" x2="248" y2="384" stroke="#DADBD6" strokeWidth="1.5" />
-        <line x1="30" y1="60" x2="270" y2="60" stroke="#EFEFEC" strokeWidth="1" />
+        <path d="M30 22 L52 40 V384 L30 404 Z" fill="#E6E7E2" />
+        <path d="M270 22 L248 40 V384 L270 404 Z" fill="#E6E7E2" />
+        <line x1="52" y1="384" x2="248" y2="384" stroke="#D5D6D0" strokeWidth="1.5" />
+        <line x1="30" y1="60" x2="270" y2="60" stroke="#ECECE8" strokeWidth="1" />
 
         {/* sample logo: printed in the chosen ink */}
         <g style={{ transition: 'fill 220ms ease, stroke 220ms ease' }} fill={ink.hex} stroke={ink.hex}>
@@ -58,13 +70,12 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
           )}
           <text
             x="150"
-            y="276"
+            y="278"
             textAnchor="middle"
             stroke="none"
-            fontSize="22"
+            fontSize="25"
             fontWeight="800"
-            letterSpacing="1"
-            style={{ fontFamily: 'var(--font-display), sans-serif', transition: 'fill 220ms ease' }}
+            style={{ fontFamily: 'var(--font-display), sans-serif', fontStretch: '78%', transition: 'fill 220ms ease' }}
           >
             {name}
           </text>
@@ -75,11 +86,13 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
         </g>
       </svg>
 
-      <fieldset className="mt-8 w-full max-w-[340px]">
-        <legend className="text-sm text-white/80">
-          Try a stock ink: <span className="font-semibold text-white">{ink.name}</span>
-        </legend>
-        <div className="mt-3 flex flex-wrap gap-2 sm:gap-2.5">
+      <fieldset className="mt-6 border-t border-white/10 pt-5">
+        <legend className="sr-only">Try a stock ink color</legend>
+        <p className="flex items-baseline justify-between gap-3 text-sm text-white/75">
+          <span>Try a stock ink</span>
+          <span className="font-semibold text-white" aria-live="polite">{ink.name}</span>
+        </p>
+        <div className="mt-3 flex justify-between gap-1">
           {STOCK_INKS.map((option) => {
             const selected = option.name === ink.name
             return (
@@ -90,16 +103,20 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
                 aria-pressed={selected}
                 aria-label={option.name}
                 title={option.name}
-                className={`h-8 w-8 rounded-full sm:h-9 sm:w-9 border-2 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none ${
-                  selected ? 'scale-110 border-white' : 'border-white/30 hover:border-white/70'
-                }`}
-                style={{ backgroundColor: option.hex }}
-              />
+                className="group inline-flex h-11 w-9 items-center justify-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white sm:w-11"
+              >
+                <span
+                  className={`block h-7 w-7 rounded-full border-2 transition-transform motion-reduce:transition-none sm:h-8 sm:w-8 ${
+                    selected ? 'scale-110 border-white' : 'border-white/30 group-hover:border-white/80'
+                  }`}
+                  style={{ backgroundColor: option.hex }}
+                />
+              </button>
             )
           })}
         </div>
         <p className="mt-3 text-sm text-white/70">
-          Up to 3 colors on the front. Pick from 24 stock inks, or match your brand color for a one-time ink charge.
+          Up to 3 colors on the front. 24 stock inks, or we match your brand color for a one-time ink charge.
         </p>
       </fieldset>
     </div>

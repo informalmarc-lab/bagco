@@ -44,7 +44,7 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="print-hide mt-24 bg-brand-600 text-white">
+    <footer className="edge-serrated-top print-hide bg-brand-600 text-white">
       <div className="section-container py-14 md:py-20">
         <div className="grid items-end gap-8 border-b border-white/15 pb-12 lg:grid-cols-[1.4fr_1fr]">
           <div>

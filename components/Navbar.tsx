@@ -158,7 +158,7 @@ export default function Navbar() {
   )
 
   return (
-    <header className="print-hide sticky top-0 z-50 border-b border-[#E3E3DE] bg-[#FAF6F0]/95 backdrop-blur">
+    <header className="print-hide sticky top-0 z-50 border-b border-[#E3E3DE] bg-white">
       <div className="section-container">
         <nav aria-label="Main" className="flex min-h-[68px] items-center justify-between gap-3 xl:min-h-[76px]">
           <Link href="/" className="inline-flex min-w-0 items-center gap-2 sm:gap-2.5" aria-label="Bag Supply Co home">

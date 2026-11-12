@@ -76,8 +76,12 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <section className="tonal-panel text-center">
-        <p className="text-5xl">{'\u2705'}</p>
-        <h2 className="mt-4 font-serif text-3xl text-brand-600">Message sent. We&apos;ll be in touch soon.</h2>
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-600 text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12.5 10 17l9-10" />
+          </svg>
+        </span>
+        <h2 className="mt-4 font-serif text-3xl text-ink">Message sent. We&apos;ll be in touch soon.</h2>
         <p className="mt-3 text-sm text-muted">
           Thanks for reaching out. We&apos;ll review your details and follow up shortly. You can also text us directly at
           {' '}
@@ -92,7 +96,7 @@ export default function ContactForm() {
 
   return (
     <section className="tonal-panel">
-      <h2 className="font-serif text-2xl text-brand-600">Contact Us</h2>
+      <h2 className="text-3xl text-ink">Send a message</h2>
       <p className="mt-2 text-sm text-muted">
         Tell us your requirements and we&apos;ll respond with a structured recommendation.
       </p>

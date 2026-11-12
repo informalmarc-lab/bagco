@@ -155,7 +155,7 @@ export default function RetailIndustryPage() {
                 </Link>
                 <div className="flex flex-1 flex-col p-4">
                   <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">SKU {product.sku}</p>
-                  <h3 className="mt-2 font-serif text-lg text-brand-600">{product.name}</h3>
+                  <h3 className="mt-2 font-serif text-lg text-ink">{product.name}</h3>
                   <p className="mt-2 text-sm text-muted">{product.description}</p>
                   <p className="mt-2 product-card-price">From {money(Math.min(...product.variants.map((variant) => variant.price)))} / case</p>
                   <div className="mt-auto pt-4">

@@ -199,7 +199,7 @@ export default function PharmaciesIndustryPage() {
                 </Link>
                 <div className="flex flex-1 flex-col p-4">
                   <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">SKU {product.sku}</p>
-                  <h3 className="mt-2 font-serif text-lg text-brand-600">
+                  <h3 className="mt-2 font-serif text-lg text-ink">
                     <Link href={getCatalogOverviewPath(product)} className="transition hover:text-accent-500">
                       {product.name}
                     </Link>
@@ -251,7 +251,7 @@ export default function PharmaciesIndustryPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">SKU {product.sku}</p>
-                  <h3 className="mt-2 font-serif text-lg text-brand-600">{product.name}</h3>
+                  <h3 className="mt-2 font-serif text-lg text-ink">{product.name}</h3>
                   <p className="mt-2 text-sm text-muted">{product.caseCount}</p>
                   <p className="mt-1 text-sm text-muted">Standard Rx sizes plus flat and gusset-bottom formats.</p>
                   <p className="mt-2 product-card-price">From {money(product.startingPrice)} / case</p>

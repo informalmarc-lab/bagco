@@ -35,17 +35,17 @@ export default function IndustryHubPage({ industry }: { industry: IndustryMeta }
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Starting price</p>
-            <p className="mt-3 font-serif text-2xl text-brand-600">{money(startingPrice)} per case</p>
+            <p className="mt-3 font-serif text-2xl text-ink">{money(startingPrice)} per case</p>
             <p className="mt-2 text-sm muted-text">Based on current catalog pricing.</p>
           </div>
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Common sizes</p>
-            <p className="mt-3 font-serif text-xl text-brand-600">{sizes.join(', ')}</p>
+            <p className="mt-3 font-serif text-xl text-ink">{sizes.join(', ')}</p>
             <p className="mt-2 text-sm muted-text">Most ordered sizes for this industry.</p>
           </div>
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Lead times</p>
-            <p className="mt-3 font-serif text-xl text-brand-600">Same-day or 3-4 weeks</p>
+            <p className="mt-3 font-serif text-xl text-ink">Same-day or 3-4 weeks</p>
             <p className="mt-2 text-sm muted-text">Stock before 1 PM ET, custom after proof.</p>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function IndustryHubPage({ industry }: { industry: IndustryMeta }
                 return (
                   <tr key={product.sku} className="border-b border-kraft-400/30 bg-white">
                     <td className="px-4 py-3 font-semibold text-brand-600">{product.sku}</td>
-                    <td className="px-4 py-3 text-[#4B3E2E]">{product.name}</td>
+                    <td className="px-4 py-3 text-[#3D3D39]">{product.name}</td>
                     <td className="px-4 py-3 font-semibold text-brand-600">{label} per case</td>
                   </tr>
                 )

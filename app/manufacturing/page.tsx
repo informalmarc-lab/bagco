@@ -11,10 +11,10 @@ export const metadata: Metadata = buildMetaWithCanonical({
 })
 
 const strengths = [
-  'Factory-direct communication and pricing',
-  'Modern paper bag manufacturing workflow',
-  'Support for stock and custom print programs',
-  'Production planning for recurring reorder accounts',
+  { title: 'Factory-direct', copy: 'You buy from the people who make your bags, at factory pricing.' },
+  { title: 'Stock and custom', copy: 'Ready-made designs that ship fast, or your own logo in 1 to 3 colors.' },
+  { title: 'A proof before printing', copy: 'You approve a digital proof before a custom order goes on press.' },
+  { title: 'Steady reorders', copy: 'We plan production around accounts that reorder, so your bags are there when you need them.' },
 ]
 
 const photos = [
@@ -28,34 +28,36 @@ export default function ManufacturingPage() {
     <div className="pb-16">
       <section className="page-hero">
         <div className="page-hero-inner">
-          <p className="kicker">Manufacturing</p>
-          <h1 className="heading-display mt-5">Factory Direct, Built for Repeatability</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            We manufacture and coordinate packaging programs from North Carolina with the goal of predictable quality and dependable timelines.
+          <p className="kicker">How we make bags</p>
+          <h1 className="heading-display mt-4">Made in Monroe, North Carolina.</h1>
+          <p className="mt-5 max-w-2xl text-lg muted-text">
+            A family making paper bags since 1955. We make and print them in North Carolina and sell factory-direct.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Build a Quote</Link>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/makeyourquote" className="btn-primary">Get a price</Link>
+            <Link href="/catalog" className="btn-secondary">Browse the catalog</Link>
           </div>
         </div>
       </section>
 
-      <section className="section-container py-20">
-        <div className="grid gap-3 md:grid-cols-2">
+      <section className="section-container py-12 md:py-16">
+        <ul className="grid gap-x-10 sm:grid-cols-2">
           {strengths.map((item) => (
-            <p key={item} className="tonal-panel text-sm font-semibold text-muted">{item}</p>
+            <li key={item.title} className="border-t-2 border-[#1A1A1A] py-5">
+              <h2 className="text-2xl text-ink">{item.title}</h2>
+              <p className="mt-2 max-w-md text-[#3D3D39]">{item.copy}</p>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {photos.map((src) => (
-            <div key={src} className="surface-card relative h-56 overflow-hidden rounded-2xl">
-              <Image src={src} alt="Manufacturing and finished bag examples" fill className="object-cover" />
+            <div key={src} className="rounded-xl border border-[#E3E3DE] bg-white p-5">
+              <div className="relative mx-auto aspect-[3/5] w-full max-w-[190px] overflow-hidden">
+                <Image src={src} alt="Finished paper bag example" fill sizes="190px" className="object-cover object-[64%_50%]" />
+              </div>
             </div>
           ))}
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/catalog" className="btn-secondary">Browse Catalogs</Link>
         </div>
       </section>
     </div>

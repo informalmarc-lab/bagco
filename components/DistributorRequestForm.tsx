@@ -135,9 +135,9 @@ export default function DistributorRequestForm() {
   if (status === 'success') {
     return (
       <section className="tonal-panel text-center">
-        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#B5813A]">Request Received</p>
+        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1E4D2B]">Request Received</p>
         <h3 className="mt-4 text-3xl font-black text-[#1E4D2B]">Your pricing request was sent.</h3>
-        <p className="mt-3 text-sm leading-7 text-[#5F4D33]">
+        <p className="mt-3 text-sm leading-7 text-[#3D3D39]">
           Thanks for reaching out. We will review your distributor requirements and follow up with the right
           pricing sheet and next steps.
         </p>
@@ -158,9 +158,9 @@ export default function DistributorRequestForm() {
   if (status === 'fallback') {
     return (
       <section className="tonal-panel">
-        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#B5813A]">Email Fallback</p>
+        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1E4D2B]">Email Fallback</p>
         <h3 className="mt-4 text-3xl font-black text-[#1E4D2B]">We could not submit online.</h3>
-        <p className="mt-3 text-sm leading-7 text-[#5F4D33]">
+        <p className="mt-3 text-sm leading-7 text-[#3D3D39]">
           Your email app should open with a prefilled request to
           {' '}
           <span className="font-semibold text-[#1E4D2B]">info@bagsupplyco.com</span>
@@ -176,54 +176,54 @@ export default function DistributorRequestForm() {
   return (
     <section className="tonal-panel">
       <h3 className="text-2xl font-black text-[#1E4D2B]">Request a Pricing Sheet</h3>
-      <p className="mt-2 text-sm leading-7 text-[#5F4D33]">
+      <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
         Share your company details and the product categories you want to source.
       </p>
 
       <form onSubmit={submit} className="mt-5 grid gap-4">
         <div className="grid gap-4 md:grid-cols-2">
-          <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+          <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
             Name *
             <input
               required
               type="text"
               value={form.name}
               onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
-              className="rounded-md border border-[#C4935A66] bg-white px-3 py-2"
+              className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
             />
           </label>
-          <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+          <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
             Company *
             <input
               required
               type="text"
               value={form.company}
               onChange={(event) => setForm((prev) => ({ ...prev, company: event.target.value }))}
-              className="rounded-md border border-[#C4935A66] bg-white px-3 py-2"
+              className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
             />
           </label>
-          <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+          <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
             Email *
             <input
               required
               type="email"
               value={form.email}
               onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
-              className="rounded-md border border-[#C4935A66] bg-white px-3 py-2"
+              className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
             />
           </label>
-          <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+          <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
             Phone
             <input
               type="tel"
               value={form.phone}
               onChange={(event) => setForm((prev) => ({ ...prev, phone: event.target.value }))}
-              className="rounded-md border border-[#C4935A66] bg-white px-3 py-2"
+              className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
             />
           </label>
         </div>
 
-        <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
           Estimated monthly volume
           <select
             value={form.monthlyVolume}
@@ -233,7 +233,7 @@ export default function DistributorRequestForm() {
                 monthlyVolume: event.target.value as DistributorFormState['monthlyVolume'],
               }))
             }
-            className="rounded-md border border-[#C4935A66] bg-white px-3 py-2"
+            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
           >
             {VOLUME_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -243,16 +243,16 @@ export default function DistributorRequestForm() {
           </select>
         </label>
 
-        <fieldset className="grid gap-3 text-sm font-semibold text-[#5F4D33]">
+        <fieldset className="grid gap-3 text-sm font-semibold text-[#3D3D39]">
           <legend>What products are you interested in?</legend>
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#B5813A]">{selectedProductsLabel}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#1E4D2B]">{selectedProductsLabel}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             {PRODUCT_OPTIONS.map((option) => {
               const checked = form.interestedProducts.includes(option)
               return (
                 <label
                   key={option}
-                  className="flex items-center gap-3 rounded-2xl border border-[#C4935A66] bg-white px-4 py-3"
+                  className="flex items-center gap-3 rounded-2xl border border-[#E3E3DE] bg-white px-4 py-3"
                 >
                   <input
                     type="checkbox"
@@ -273,13 +273,13 @@ export default function DistributorRequestForm() {
           </div>
         </fieldset>
 
-        <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
           Message
           <textarea
             rows={5}
             value={form.message}
             onChange={(event) => setForm((prev) => ({ ...prev, message: event.target.value }))}
-            className="rounded-md border border-[#C4935A66] bg-white px-3 py-2"
+            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
           />
         </label>
 

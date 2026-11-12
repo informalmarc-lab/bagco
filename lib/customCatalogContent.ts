@@ -8,19 +8,19 @@ type CustomProgramTone = {
 
 const PROGRAM_TONES: Record<string, CustomProgramTone> = {
   FC1C: {
-    headline: '1-color custom bags keep the entry cost low while still moving buyers into branded packaging.',
-    shortPitch: 'Best entry point for teams that want a branded bag program without jumping straight into more complex print work.',
-    bestFor: 'Budget-conscious buyers, first custom runs, and programs where logo visibility matters more than multi-color detail.',
+    headline: 'Your logo in one ink color.',
+    shortPitch: 'The lowest cost way to put your name on every bag.',
+    bestFor: 'Simple logos and first orders.',
   },
   FC2C: {
-    headline: '2-color custom bags are the sweet spot for most repeat B2B buyers.',
-    shortPitch: 'This is usually the strongest balance of visual impact, flexibility, and repeat-order practicality.',
-    bestFor: 'Most pharmacy, retail, and distributor-led programs that want stronger brand presence without overbuilding the first run.',
+    headline: 'Two ink colors for the same price as one.',
+    shortPitch: 'Room for a second brand color or a bolder logo. Our most ordered print.',
+    bestFor: 'Most pharmacies, dispensaries, and shops.',
   },
   FC3C: {
-    headline: '3-color custom bags are the premium path when presentation matters at the counter.',
-    shortPitch: 'Use this route when the bag itself needs to feel branded, polished, and noticeably stronger than a standard stock program.',
-    bestFor: 'Buyers who want higher visual impact, more shelf presence, and a more premium branded checkout experience.',
+    headline: 'Three ink colors for detailed artwork.',
+    shortPitch: 'The fullest look on the counter. Costs about 25% more than 1 or 2 colors.',
+    bestFor: 'Logos with three colors or fine detail.',
   },
 }
 
@@ -37,7 +37,7 @@ const BASE_CUSTOM_FEATURES = [
   'Printing available on the front, back, and gussets',
   '30-50# machine-finished paper',
   'Pinch-bottom with gusset and flat-bottom style options',
-  'Bag Supply Co follow-up within 24 hours after quote submission',
+  'We follow up within 24 hours of your quote request',
 ]
 
 function getColorCount(product: CatalogProduct): string {
@@ -48,9 +48,9 @@ function getColorCount(product: CatalogProduct): string {
 
 export function getCustomProgramContent(product: CatalogProduct) {
   const tone = PROGRAM_TONES[product.sku] || {
-    headline: 'Custom printed bags give buyers a stronger branded checkout path than plain stock inventory.',
-    shortPitch: 'Use custom print when repeatability and presentation matter as much as availability.',
-    bestFor: 'Buyers who want a more intentional branded bag program.',
+    headline: 'Your logo printed on white paper bags.',
+    shortPitch: 'Pick a size and we send a digital proof before anything prints.',
+    bestFor: 'Stores that want their name on every bag.',
   }
 
   return {
@@ -64,35 +64,16 @@ export function getCustomProgramContent(product: CatalogProduct) {
   }
 }
 
-export const CUSTOM_COMPARE_ROWS = [
-  {
-    key: 'Best fit',
-    values: ['Cost-sensitive branded programs', 'Most balanced choice', 'Highest visual impact'],
-  },
-  {
-    key: 'Print setup',
-    values: ['1 stock color', '2 stock colors', '3 stock colors'],
-  },
-  {
-    key: 'MOQ',
-    values: ['4 cases', '4 cases', '4 cases'],
-  },
-  {
-    key: 'Lead time',
-    values: ['About 4 weeks after proof approval', 'About 4 weeks after proof approval', 'About 4 weeks after proof approval'],
-  },
-]
-
 export const CUSTOM_ORDER_STEPS = [
-  'Choose the print level and bag sizes that fit the program.',
-  'Send artwork or work from a logo file and bag direction.',
-  'Review the proof, approve the design, and lock the run.',
-  'Move into repeat ordering once the size mix is established.',
+  { title: 'Get a price', detail: 'Pick a size, quantity, and number of colors. The quote tool shows your price right away.' },
+  { title: 'Send your logo', detail: 'Email whatever you have. We turn it into print-ready art and send you a digital proof.' },
+  { title: 'Approve the proof', detail: 'Nothing prints until you sign off on the proof.' },
+  { title: 'We print and ship', detail: 'Your bags go on press in Monroe, NC and ship to your door.' },
 ]
 
 export const CUSTOM_PROOF_POINTS = [
-  '4 case minimums keep custom programs accessible.',
-  '$75 setup fee keeps the quoting process clear upfront.',
-  '8+ case orders ship free to commercial addresses.',
-  'Proof approval drives the production clock, not the initial inquiry.',
+  { value: '4 cases', label: 'Minimum order per size' },
+  { value: '$75', label: 'One-time art and plate fee' },
+  { value: '8+ cases', label: 'Free freight to commercial addresses' },
+  { value: 'About 4 weeks', label: 'After you approve the proof' },
 ]

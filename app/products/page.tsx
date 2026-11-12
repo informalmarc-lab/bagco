@@ -46,7 +46,7 @@ export default function ProductsIndexPage() {
                 <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">
                   {INDUSTRY_LABELS[product.industry]} | SKU {product.sku}
                 </p>
-                <h2 className="mt-2 font-serif text-lg text-brand-600">{product.name}</h2>
+                <h2 className="mt-2 font-serif text-lg text-ink">{product.name}</h2>
                 <p className="mt-1 product-card-price">From {money(product.startingPrice)}/case</p>
                 <Link href={getCatalogOverviewPath(product)} className="btn-secondary mt-4">
                   View Product

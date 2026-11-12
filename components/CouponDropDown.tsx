@@ -162,7 +162,7 @@ export default function CouponDropDown() {
           onClick={openCoupon}
           disabled={opening}
           aria-busy={opening}
-          className="btn-primary min-w-[190px] shadow-[0_8px_24px_rgba(30,77,43,0.18)] disabled:pointer-events-none disabled:opacity-75"
+          className="btn-primary min-h-[44px] justify-self-end px-4 text-sm shadow-[0_8px_24px_rgba(30,77,43,0.18)] disabled:pointer-events-none disabled:opacity-75 md:min-h-[48px] md:min-w-[190px] md:px-6 md:text-[15px]"
         >
           {opening ? 'Loading...' : 'Get Employee Pricing'}
         </button>
@@ -177,14 +177,14 @@ export default function CouponDropDown() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="employee-pricing-title"
-        className="w-full max-w-[520px] rounded-lg border border-[#D8C5A7] bg-white p-5 shadow-[0_8px_24px_rgba(30,77,43,0.2)]"
+        className="w-full max-w-[520px] rounded-lg border border-[#E3E3DE] bg-white p-5 shadow-[0_8px_24px_rgba(30,77,43,0.2)]"
       >
         <div className="grid gap-3">
           <div className="flex items-center justify-center gap-2" aria-hidden="true">
             {[0, 1, 2, 3, 4].map((item) => (
               <span
                 key={item}
-                className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#B5813A]"
+                className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#1E4D2B]"
                 style={{ animationDelay: `${item * 140}ms` }}
               />
             ))}
@@ -193,46 +193,46 @@ export default function CouponDropDown() {
             <p id="employee-pricing-title" className="text-center text-2xl font-black leading-tight text-[#1E4D2B]">
               Get Employee Pricing
             </p>
-            <p className="mt-2 text-center text-sm leading-6 text-[#5F4D33]">
+            <p className="mt-2 text-center text-sm leading-6 text-[#3D3D39]">
               Enter your name, email, and phone number to unlock the employee price coupon.
             </p>
           </div>
         </div>
 
         {sent ? (
-          <div className="mt-5 rounded-md border border-[#D8C5A7] bg-[#FAF6F0] p-4 text-center text-sm font-bold text-[#1E4D2B]">
+          <div className="mt-5 rounded-md border border-[#E3E3DE] bg-[#FAF6F0] p-4 text-center text-sm font-bold text-[#1E4D2B]">
             Employee pricing request sent. Our team will follow up shortly.
           </div>
         ) : (
           <form onSubmit={submit} className="mt-5 grid gap-3">
             <div className="grid gap-3">
-              <label className="grid gap-1 text-sm font-bold text-[#5F4D33]">
+              <label className="grid gap-1 text-sm font-bold text-[#3D3D39]">
                 Name
                 <input
                   value={form.name}
                   onChange={(event) => update('name', event.target.value)}
                   required
-                  className="min-h-[44px] rounded-md border border-[#D8C5A7] px-3 text-base font-normal text-[#1A1A1A] outline-none focus:border-[#1E4D2B]"
+                  className="min-h-[44px] rounded-md border border-[#E3E3DE] px-3 text-base font-normal text-[#1A1A1A] outline-none focus:border-[#1E4D2B]"
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold text-[#5F4D33]">
+              <label className="grid gap-1 text-sm font-bold text-[#3D3D39]">
                 Email
                 <input
                   type="email"
                   value={form.email}
                   onChange={(event) => update('email', event.target.value)}
                   required
-                  className="min-h-[44px] rounded-md border border-[#D8C5A7] px-3 text-base font-normal text-[#1A1A1A] outline-none focus:border-[#1E4D2B]"
+                  className="min-h-[44px] rounded-md border border-[#E3E3DE] px-3 text-base font-normal text-[#1A1A1A] outline-none focus:border-[#1E4D2B]"
                 />
               </label>
-              <label className="grid gap-1 text-sm font-bold text-[#5F4D33]">
+              <label className="grid gap-1 text-sm font-bold text-[#3D3D39]">
                 Phone
                 <input
                   type="tel"
                   value={form.phone}
                   onChange={(event) => update('phone', event.target.value)}
                   required
-                  className="min-h-[44px] rounded-md border border-[#D8C5A7] px-3 text-base font-normal text-[#1A1A1A] outline-none focus:border-[#1E4D2B]"
+                  className="min-h-[44px] rounded-md border border-[#E3E3DE] px-3 text-base font-normal text-[#1A1A1A] outline-none focus:border-[#1E4D2B]"
                 />
               </label>
             </div>

@@ -130,37 +130,29 @@ export default function IndustrySolutionsSection() {
   )
 
   return (
-    <section id="industry-solutions" className="section-container py-20 md:py-24">
-      <h2 className="section-title">Packaging programs by business type</h2>
-      <p className="mt-4 max-w-3xl text-lg muted-text">
-        Select your industry to see what problems we solve and how packaging improves your business outcomes.
+    <section id="industry-solutions" className="section-container border-t border-[#E3E3DE] py-12 md:py-16">
+      <h2 className="section-title">What each industry orders</h2>
+      <p className="mt-4 max-w-2xl text-lg muted-text">
+        Pick one to see the bags, lead times, and catalogs that fit.
       </p>
 
-      <div className="mt-7 grid gap-4 grid-cols-2 md:grid-cols-4">
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Choose an industry">
         {INDUSTRIES.map((industry) => {
           const isActive = industry.id === activeId
           return (
             <button
               key={industry.id}
               type="button"
-              onClick={() => {
-                setActiveId(industry.id)
-                window.setTimeout(() => {
-                  panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-                }, 120)
-              }}
-              className={`surface-card p-6 text-left transition-all hover:-translate-y-0.5 ${
+              aria-pressed={isActive}
+              onClick={() => setActiveId(industry.id)}
+              className={`inline-flex min-h-[48px] items-center gap-2.5 rounded-full border px-5 text-[15px] font-bold ${
                 isActive
-                  ? 'border-accent-500/60 shadow-[var(--shadow-pop)]'
-                  : 'hover:border-kraft-400/40'
+                  ? 'border-brand-600 bg-brand-600 text-white'
+                  : 'border-[#C9C9C1] bg-white text-[#1A1A1A] hover:border-brand-600 hover:text-brand-600'
               }`}
             >
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-[#F4E8D8]">
-                <Icon id={industry.id} />
-              </div>
-              <h3 className="mt-4 font-serif text-xl text-brand-600">{industry.title}</h3>
-              <p className="mt-2 text-sm muted-text">{industry.subtitle}</p>
-              <p className="mt-3 text-xs font-semibold text-accent-600">{isActive ? 'Selected' : 'View details'}</p>
+              <Icon id={industry.id} />
+              {industry.title}
             </button>
           )
         })}
@@ -168,22 +160,22 @@ export default function IndustrySolutionsSection() {
 
       <div
         ref={panelRef}
-        className="mt-6 overflow-hidden rounded-2xl border border-kraft-300/40 bg-white p-6 shadow-[var(--shadow-soft)] md:p-9"
+        className="mt-5 overflow-hidden rounded-xl border border-[#E3E3DE] bg-white p-6 md:p-8"
       >
         <div key={active.id} className="industry-panel">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h3 className="font-serif text-2xl text-brand-600">{active.title}</h3>
-              <p className="mt-1 text-xs text-muted">{active.examples}</p>
+              <h3 className="text-3xl text-ink">{active.title}</h3>
+              <p className="mt-1 text-sm text-muted">{active.examples}</p>
             </div>
-            <p className="rounded-full bg-[#F0EBE2] px-3 py-1 text-xs font-semibold text-brand-600">{active.leadTime}</p>
+            <p className="rounded-md bg-[#EEF4EF] px-3 py-1.5 text-sm font-semibold text-brand-600">{active.leadTime}</p>
           </div>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_280px]">
             <ul className="space-y-4">
               {active.facts.map((fact) => (
-                <li key={fact} className="flex gap-3 text-sm leading-6 text-muted">
-                  <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent-500" aria-hidden="true" />
+                <li key={fact} className="flex gap-3 leading-7 text-muted">
+                  <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent-500" aria-hidden="true" />
                   {fact}
                 </li>
               ))}
@@ -195,7 +187,7 @@ export default function IndustrySolutionsSection() {
                 <Link
                   key={catalog.href}
                   href={catalog.href}
-                  className="flex items-center justify-between rounded-xl border border-kraft-300/50 bg-[#FCFAF7] px-4 py-3 hover:border-accent-400/60 hover:bg-white"
+                  className="flex min-h-[48px] items-center justify-between rounded-lg border border-[#E3E3DE] bg-white px-4 py-3 hover:border-brand-600"
                 >
                   <span className="text-sm font-bold text-brand-600">{catalog.label}</span>
                   <span className="ml-3 text-xs text-muted">{catalog.note}</span>

@@ -97,7 +97,7 @@ export default async function CatalogSkuOverviewPage({
             {customContent ? customContent.shortPitch : product.description}
           </p>
           {customContent && (
-            <div className="mt-5 max-w-3xl rounded-2xl border border-kraft-300/60 bg-white/70 p-4">
+            <div className="mt-5 max-w-3xl on-light rounded-xl bg-white p-4">
               <p className="text-base font-black text-brand-600">{customContent.headline}</p>
               <p className="mt-2 text-sm leading-7 text-muted">
                 {customContent.printLabel}. Artwork, proofing, and reorder setup all sit inside the same custom program.
@@ -119,19 +119,19 @@ export default async function CatalogSkuOverviewPage({
             </Link>
           </div>
           <div className="mt-8 grid gap-3 md:grid-cols-3">
-            <div className="rounded-2xl bg-[rgba(255,255,255,0.62)] p-4">
+            <div className="on-light rounded-xl bg-white p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Starting Price</p>
               <p className="mt-1 text-2xl font-black tracking-[-0.03em] text-brand-600">{money(product.startingPrice)}</p>
               <p className="text-sm text-muted">per case</p>
             </div>
-            <div className="rounded-2xl bg-[rgba(255,255,255,0.62)] p-4">
+            <div className="on-light rounded-xl bg-white p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Availability</p>
               <p className="mt-1 text-lg font-black text-brand-600">
                 {product.availability === 'stock' ? 'In Stock' : 'Custom Print'}
               </p>
               <p className="text-sm text-muted">{getLeadTimeShort(product.availability)}</p>
             </div>
-            <div className="rounded-2xl bg-[rgba(255,255,255,0.62)] p-4">
+            <div className="on-light rounded-xl bg-white p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Available Sizes</p>
               <p className="mt-1 text-lg font-black text-brand-600">{sizes.length}</p>
               <p className="text-sm text-muted">size option{sizes.length === 1 ? '' : 's'}</p>
@@ -179,7 +179,7 @@ export default async function CatalogSkuOverviewPage({
 
             {customContent && (
               <div className="mt-5 grid gap-3">
-                <div className="rounded-2xl border border-kraft-300/40 bg-[#FCF8F2] p-4">
+                <div className="rounded-2xl border border-kraft-300/40 bg-[#F6F6F3] p-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Best For</p>
                   <p className="mt-2 text-sm leading-6 text-brand-600">{customContent.bestFor}</p>
                 </div>
@@ -251,7 +251,7 @@ export default async function CatalogSkuOverviewPage({
                   </Link>
                   <div className="p-4">
                     <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">Size Option</p>
-                    <h3 className="mt-2 font-serif text-base text-brand-600">{size.label}</h3>
+                    <h3 className="mt-2 font-serif text-base text-ink">{size.label}</h3>
                     <div className="mt-3 flex items-end justify-between gap-3 rounded-2xl border border-kraft-300/40 bg-white p-3">
                       <div>
                         <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Pricing</p>

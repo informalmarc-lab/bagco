@@ -82,7 +82,7 @@ export default function VeterinaryCatalogClient({ images }: VeterinaryCatalogCli
     return (
       <section key={design} className="section-container py-20 md:py-24">
         <div className="tonal-panel">
-          <h2 className="font-serif text-3xl tracking-[-0.01em] text-brand-600">Veterinary {info.title} for clinic bag reorders</h2>
+          <h2 className="font-serif text-3xl tracking-[-0.01em] text-ink">Veterinary {info.title} for clinic bag reorders</h2>
           <p className="mt-2 muted-text">{info.description}</p>
 
           {stockImages.length > 0 && (
@@ -130,7 +130,7 @@ export default function VeterinaryCatalogClient({ images }: VeterinaryCatalogCli
       {combinedCustomExamples.length > 0 && (
         <section className="section-container pb-3">
           <div className="tonal-panel">
-            <h2 className="font-serif text-3xl tracking-[-0.01em] text-brand-600">Custom veterinary paper bag examples for vet clinics</h2>
+            <h2 className="font-serif text-3xl tracking-[-0.01em] text-ink">Custom veterinary paper bag examples for vet clinics</h2>
             <p className="mt-2 muted-text">Real custom production samples for veterinary clients.</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {combinedCustomExamples.map((img) => (

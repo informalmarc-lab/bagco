@@ -85,7 +85,7 @@ export default function SampleRequestForm() {
   if (status === 'success') {
     return (
       <section className="tonal-panel text-center" role="status">
-        <h2 className="font-serif text-2xl text-brand-600 md:text-3xl">Thank you!</h2>
+        <h2 className="font-serif text-2xl text-ink md:text-3xl">Thank you!</h2>
         <p className="mt-3 text-base text-muted">
           Got it — Marc will reach out to confirm and get your samples in the mail.
         </p>

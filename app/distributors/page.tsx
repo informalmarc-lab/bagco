@@ -237,7 +237,7 @@ export default function DistributorsPage() {
                 </span>
                 <span className="text-sm font-semibold text-muted">Top distributor mover</span>
               </div>
-              <h2 className="mt-4 font-serif text-3xl text-brand-600">Fast-moving pharmacy essentials.</h2>
+              <h2 className="mt-4 font-serif text-3xl text-ink">Fast-moving pharmacy essentials.</h2>
               <p className="mt-3 text-sm leading-7 text-muted">
                 Stock white and kraft Rx bag programs are ideal for pharmacy supply distributors that need
                 dependable turns, low minimums, and a clean path into private label.
@@ -279,7 +279,7 @@ export default function DistributorsPage() {
           </div>
           <div className="mt-5 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <h3 className="font-serif text-3xl text-brand-600 md:text-4xl">Rx bags that make reordering simple.</h3>
+              <h3 className="font-serif text-3xl text-ink md:text-4xl">Rx bags that make reordering simple.</h3>
               <p className="mt-4 text-base leading-8 text-muted">
                 Rx bags are the anchor item for many wholesale programs because they move consistently,
                 support independent and regional pharmacy accounts, and give distributors an easy path into
@@ -307,14 +307,14 @@ export default function DistributorsPage() {
           {products.map((product) => (
             <article key={product.title} className="tonal-panel h-full">
               <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-500">{product.note}</p>
-              <h3 className="mt-3 font-serif text-2xl text-brand-600">{product.title}</h3>
+              <h3 className="mt-3 font-serif text-2xl text-ink">{product.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted">{product.copy}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="bg-[#FFFDF9] py-20">
+      <section className="bg-white py-20">
         <div className="section-container">
           <div className="max-w-3xl">
             <p className="kicker">Order Volume</p>
@@ -355,7 +355,7 @@ export default function DistributorsPage() {
 
             <div className="border-t border-kraft-400/40 px-4 py-5 md:px-5 md:py-6">
               <div className="overflow-x-auto rounded-2xl border border-kraft-400/40">
-                <table className="min-w-[980px] bg-[#FAF6F0] text-left text-sm text-[#3E3427]">
+                <table className="min-w-[980px] bg-[#FAF6F0] text-left text-sm text-[#2B2B28]">
                   <thead className="bg-brand-600 text-[#FAF6F0]">
                     <tr>
                       <th className="px-4 py-3 font-black">Product</th>
@@ -374,7 +374,7 @@ export default function DistributorsPage() {
                     {pricingRows.map((row, index) => (
                       <tr
                         key={row.product}
-                        className={index % 2 === 0 ? 'bg-[#FAF6F0]' : 'bg-[#FFFDF9]'}
+                        className={index % 2 === 0 ? 'bg-[#FAF6F0]' : 'bg-white'}
                       >
                         <td className="border-t border-kraft-400/30 px-4 py-3 font-bold text-brand-600">
                           {row.product}
@@ -407,7 +407,7 @@ export default function DistributorsPage() {
         </div>
       </section>
 
-      <section className="bg-[#FFFDF9] py-20">
+      <section className="bg-white py-20">
         <div className="section-container">
           <div className="max-w-3xl">
             <p className="kicker">Why Partner With Us</p>
@@ -416,7 +416,7 @@ export default function DistributorsPage() {
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {partnerReasons.map((reason) => (
               <article key={reason} className="surface-card flex items-start gap-3 rounded-2xl p-5">
-                <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF8EA]">
+                <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F6F3]">
                   <CheckIcon />
                 </span>
                 <p className="text-sm font-semibold leading-7 text-muted">{reason}</p>
@@ -437,7 +437,7 @@ export default function DistributorsPage() {
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-lg font-black text-[#FAF6F0]">
                 {step.number}
               </div>
-              <h3 className="mt-5 font-serif text-2xl text-brand-600">{step.title}</h3>
+              <h3 className="mt-5 font-serif text-2xl text-ink">{step.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted">{step.copy}</p>
             </article>
           ))}

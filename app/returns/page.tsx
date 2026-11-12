@@ -90,7 +90,7 @@ export default function ReturnsPage() {
                 className={
                   index === 0
                     ? 'mt-4 max-w-4xl text-base leading-8 text-[#F4E8D8] md:text-lg'
-                    : 'mt-4 text-base leading-8 text-[#3E3427] md:text-lg'
+                    : 'mt-4 text-base leading-8 text-[#2B2B28] md:text-lg'
                 }
               >
                 {section.copy}
@@ -100,8 +100,8 @@ export default function ReturnsPage() {
 
           <article className="rounded-[2.5rem] border border-accent-400/40 bg-[#FAF6F0] p-6 shadow-[0_14px_34px_rgba(30,77,43,0.08)] md:p-8">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Need Help?</p>
-            <h2 className="mt-3 font-serif text-2xl text-brand-600 md:text-3xl">Return questions or a defective shipment?</h2>
-            <p className="mt-4 max-w-3xl text-base leading-8 text-[#3E3427] md:text-lg">
+            <h2 className="mt-3 font-serif text-2xl text-ink md:text-3xl">Return questions or a defective shipment?</h2>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-[#2B2B28] md:text-lg">
               Send your order number, delivery details, and product photos to{' '}
               <a href="mailto:support@bagsupplyco.com" className="font-semibold text-brand-600 underline">
                 support@bagsupplyco.com

@@ -83,7 +83,7 @@ export default function PharmacyCatalogClient({ images }: PharmacyCatalogClientP
     return (
       <section key={type} className="section-container py-20 md:py-24">
         <div className="tonal-panel">
-          <h2 className="font-serif text-3xl tracking-[-0.01em] text-brand-600">{info.title} for wholesale pharmacy ordering</h2>
+          <h2 className="font-serif text-3xl tracking-[-0.01em] text-ink">{info.title} for wholesale pharmacy ordering</h2>
           <p className="mt-2 muted-text">{info.description}</p>
 
           {list.length > 0 && (

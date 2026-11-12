@@ -203,7 +203,7 @@ export default function SmokeShopsIndustryPage() {
                 </Link>
                 <div className="flex flex-1 flex-col p-4">
                   <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">SKU {product.sku}</p>
-                  <h3 className="mt-2 font-serif text-lg text-brand-600">
+                  <h3 className="mt-2 font-serif text-lg text-ink">
                     <Link href={getCatalogOverviewPath(product)} className="transition hover:text-accent-500">
                       {product.name}
                     </Link>

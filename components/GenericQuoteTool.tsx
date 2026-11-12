@@ -359,7 +359,7 @@ export default function GenericQuoteTool() {
         <div className="mx-auto max-w-2xl tonal-panel text-center">
           <p className="text-5xl">✅</p>
           <h1 className="mt-4 text-4xl font-black text-[#1E4D2B]">Your quote request is on its way!</h1>
-          <p className="mt-4 text-base text-[#5F4D33]">
+          <p className="mt-4 text-base text-[#3D3D39]">
             We&apos;ll review your details and follow up with pricing and lead times. You can also text us directly at
             {' '}
             (704) 862-9256 for a faster response.
@@ -385,10 +385,10 @@ export default function GenericQuoteTool() {
       </section>
 
       <section className="section-container py-20">
-        <div className="rounded-2xl border border-[#C4935A66] bg-white p-4">
+        <div className="rounded-2xl border border-[#E3E3DE] bg-white p-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-black uppercase tracking-[0.08em] text-[#5F4D33]">Step {step} of 5</p>
-            <p className="text-sm font-semibold text-[#7A6548]">{Math.round((step / 5) * 100)}%</p>
+            <p className="text-sm font-black uppercase tracking-[0.08em] text-[#3D3D39]">Step {step} of 5</p>
+            <p className="text-sm font-semibold text-[#5F5F5A]">{Math.round((step / 5) * 100)}%</p>
           </div>
           <div className="mt-3 h-2 rounded-full bg-[#F0E4D3]">
             <div
@@ -406,17 +406,17 @@ export default function GenericQuoteTool() {
       </section>
 
       <section className="section-container pb-4 lg:hidden">
-        <div className="rounded-2xl border border-[#C4935A66] bg-white p-4">
+        <div className="rounded-2xl border border-[#E3E3DE] bg-white p-4">
           <button
             type="button"
             onClick={() => setIsSummaryOpen((prev) => !prev)}
             className="flex w-full items-center justify-between text-left"
           >
             <span className="text-sm font-black uppercase tracking-[0.08em] text-[#1E4D2B]">Summary</span>
-            <span className="text-xs font-semibold text-[#7A6548]">{isSummaryOpen ? 'Hide' : 'Show'}</span>
+            <span className="text-xs font-semibold text-[#5F5F5A]">{isSummaryOpen ? 'Hide' : 'Show'}</span>
           </button>
           {isSummaryOpen && (
-            <div className="mt-3 space-y-3 text-sm text-[#5F4D33]">
+            <div className="mt-3 space-y-3 text-sm text-[#3D3D39]">
               <p><span className="font-semibold text-[#1E4D2B]">Business:</span> {businessType || 'Not selected'}</p>
               <p><span className="font-semibold text-[#1E4D2B]">Bag Types:</span> {bagTypes.length ? bagTypes.join(', ') : 'None yet'}</p>
               <p><span className="font-semibold text-[#1E4D2B]">Print:</span> {printOption || 'Not selected'}</p>
@@ -444,7 +444,7 @@ export default function GenericQuoteTool() {
                       className={`rounded-2xl border px-4 py-4 text-left ${
                         businessType === item.label
                           ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
-                          : 'border-[#C4935A66] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
+                          : 'border-[#E3E3DE] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
                       }`}
                     >
                       <p className="text-sm font-black" aria-hidden="true">{getOptionMark(item.label)}</p>
@@ -470,7 +470,7 @@ export default function GenericQuoteTool() {
                         className={`rounded-2xl border px-4 py-4 text-left ${
                           active
                             ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
-                            : 'border-[#C4935A66] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
+                            : 'border-[#E3E3DE] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
                         }`}
                       >
                         <p className="text-sm font-black" aria-hidden="true">{getOptionMark(item.label)}</p>
@@ -483,9 +483,9 @@ export default function GenericQuoteTool() {
                 {bagTypes.length > 0 && (
                   <div className="mt-8 space-y-6">
                     {bagTypes.map((type) => (
-                      <div key={type} className="rounded-2xl border border-[#C4935A66] bg-white p-4">
+                      <div key={type} className="rounded-2xl border border-[#E3E3DE] bg-white p-4">
                         <h3 className="text-lg font-black text-[#1E4D2B]">{type}</h3>
-                        <p className="mt-1 text-sm text-[#5F4D33]">Select one or more sizes.</p>
+                        <p className="mt-1 text-sm text-[#3D3D39]">Select one or more sizes.</p>
 
                         <div className="mt-4 grid gap-2 sm:grid-cols-2">
                           {SIZE_OPTIONS.map((size) => {
@@ -499,7 +499,7 @@ export default function GenericQuoteTool() {
                                 className={`rounded-xl border px-3 py-2 text-left text-sm font-semibold ${
                                   selected
                                     ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
-                                    : 'border-[#C4935A66] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
+                                    : 'border-[#E3E3DE] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
                                 }`}
                               >
                                 {size}
@@ -511,7 +511,7 @@ export default function GenericQuoteTool() {
                         {Object.entries(sizesByType[type] || {}).length > 0 && (
                           <div className="mt-4 space-y-3">
                             {Object.entries(sizesByType[type] || {}).map(([size, state]) => (
-                              <div key={`${type}-${size}`} className="rounded-xl border border-[#C4935A66] p-3">
+                              <div key={`${type}-${size}`} className="rounded-xl border border-[#E3E3DE] p-3">
                                 <p className="text-sm font-bold text-[#1E4D2B]">{size}</p>
                                 {size === 'Custom Size' && (
                                   <input
@@ -519,11 +519,11 @@ export default function GenericQuoteTool() {
                                     placeholder="Width x Depth x Height in inches"
                                     value={state.customSize}
                                     onChange={(event) => updateCustomSize(type, event.target.value)}
-                                    className="mt-2 w-full rounded-lg border border-[#C4935A66] px-3 py-2 text-sm"
+                                    className="mt-2 w-full rounded-lg border border-[#E3E3DE] px-3 py-2 text-sm"
                                     aria-label={`Custom size for ${type}`}
                                   />
                                 )}
-                                <label className="mt-2 block text-xs font-semibold uppercase tracking-[0.08em] text-[#7A6548]">
+                                <label className="mt-2 block text-xs font-semibold uppercase tracking-[0.08em] text-[#5F5F5A]">
                                   How many cases of this size?
                                 </label>
                                 <input
@@ -531,7 +531,7 @@ export default function GenericQuoteTool() {
                                   min={1}
                                   value={state.cases}
                                   onChange={(event) => updateSizeCases(type, size as SizeOption, event.target.value)}
-                                  className="mt-1 w-full rounded-lg border border-[#C4935A66] px-3 py-2 text-sm"
+                                  className="mt-1 w-full rounded-lg border border-[#E3E3DE] px-3 py-2 text-sm"
                                   aria-label={`Cases for ${type} ${size}`}
                                 />
                               </div>
@@ -558,7 +558,7 @@ export default function GenericQuoteTool() {
                       className={`rounded-2xl border px-4 py-4 text-left ${
                         printOption === item.label
                           ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
-                          : 'border-[#C4935A66] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
+                          : 'border-[#E3E3DE] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
                       }`}
                     >
                       <p className="text-sm font-black" aria-hidden="true">{getOptionMark(item.label)}</p>
@@ -568,7 +568,7 @@ export default function GenericQuoteTool() {
                 </div>
 
                 {isPrintDetailsRequired(printOption) && (
-                  <div className="mt-6 space-y-4 rounded-2xl border border-[#C4935A66] bg-white p-4">
+                  <div className="mt-6 space-y-4 rounded-2xl border border-[#E3E3DE] bg-white p-4">
                     <div>
                       <p className="text-sm font-black text-[#1E4D2B]">Do you have artwork ready?</p>
                       <div className="mt-2 flex flex-wrap gap-2">
@@ -581,7 +581,7 @@ export default function GenericQuoteTool() {
                             className={`rounded-md border px-3 py-1.5 text-sm font-semibold ${
                               artworkReady === option
                                 ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
-                                : 'border-[#C4935A66] bg-white text-[#1E4D2B]'
+                                : 'border-[#E3E3DE] bg-white text-[#1E4D2B]'
                             }`}
                           >
                             {option}
@@ -596,7 +596,7 @@ export default function GenericQuoteTool() {
                         type="text"
                         value={printColors}
                         onChange={(event) => setPrintColors(event.target.value)}
-                        className="mt-2 w-full rounded-lg border border-[#C4935A66] px-3 py-2 text-sm font-medium"
+                        className="mt-2 w-full rounded-lg border border-[#E3E3DE] px-3 py-2 text-sm font-medium"
                         placeholder="Example: Blue and white"
                       />
                     </label>
@@ -618,7 +618,7 @@ export default function GenericQuoteTool() {
                       className={`rounded-2xl border px-4 py-4 text-left ${
                         shippingType === item.label
                           ? 'border-[#1E4D2B] bg-[#1E4D2B] text-white'
-                          : 'border-[#C4935A66] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
+                          : 'border-[#E3E3DE] bg-white text-[#1E4D2B] hover:bg-[#FAF6F0]'
                       }`}
                     >
                       <p className="text-sm font-black" aria-hidden="true">{getOptionMark(item.label)}</p>
@@ -641,48 +641,48 @@ export default function GenericQuoteTool() {
               <div className="reveal-up">
                 <h2 ref={stepHeadingRef} tabIndex={-1} className="text-2xl font-black text-[#1E4D2B]">Almost done - where should we send your quote?</h2>
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
-                  <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+                  <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
                     Full Name *
                     <input
                       type="text"
                       value={name}
                       onChange={(event) => setName(event.target.value)}
-                      className="rounded-lg border border-[#C4935A66] px-3 py-2"
+                      className="rounded-lg border border-[#E3E3DE] px-3 py-2"
                     />
                   </label>
-                  <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+                  <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
                     Email Address *
                     <input
                       type="email"
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
-                      className="rounded-lg border border-[#C4935A66] px-3 py-2"
+                      className="rounded-lg border border-[#E3E3DE] px-3 py-2"
                     />
                   </label>
-                  <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+                  <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
                     Phone Number
                     <input
                       type="tel"
                       value={phone}
                       onChange={(event) => setPhone(event.target.value)}
-                      className="rounded-lg border border-[#C4935A66] px-3 py-2"
+                      className="rounded-lg border border-[#E3E3DE] px-3 py-2"
                     />
                   </label>
-                  <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+                  <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
                     Company Name
                     <input
                       type="text"
                       value={company}
                       onChange={(event) => setCompany(event.target.value)}
-                      className="rounded-lg border border-[#C4935A66] px-3 py-2"
+                      className="rounded-lg border border-[#E3E3DE] px-3 py-2"
                     />
                   </label>
-                  <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+                  <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
                     Best time to reach you
                     <select
                       value={bestTime}
                       onChange={(event) => setBestTime(event.target.value as (typeof BEST_TIMES)[number])}
-                      className="rounded-lg border border-[#C4935A66] px-3 py-2"
+                      className="rounded-lg border border-[#E3E3DE] px-3 py-2"
                     >
                       {BEST_TIMES.map((item) => (
                         <option key={item} value={item}>
@@ -692,14 +692,14 @@ export default function GenericQuoteTool() {
                     </select>
                   </label>
                 </div>
-                <label className="mt-4 grid gap-1 text-sm font-semibold text-[#5F4D33]">
+                <label className="mt-4 grid gap-1 text-sm font-semibold text-[#3D3D39]">
                   Additional notes
                   <textarea
                     rows={5}
                     value={notes}
                     onChange={(event) => setNotes(event.target.value)}
                     placeholder="Anything else we should know about your order?"
-                    className="rounded-lg border border-[#C4935A66] px-3 py-2"
+                    className="rounded-lg border border-[#E3E3DE] px-3 py-2"
                   />
                 </label>
               </div>
@@ -743,15 +743,15 @@ export default function GenericQuoteTool() {
           </div>
 
           <aside className="hidden lg:block">
-            <div className="sticky top-24 rounded-2xl border border-[#C4935A66] bg-white p-4">
+            <div className="sticky top-24 rounded-2xl border border-[#E3E3DE] bg-white p-4">
               <h3 className="text-sm font-black uppercase tracking-[0.08em] text-[#1E4D2B]">Live Summary</h3>
-              <div className="mt-3 space-y-3 text-sm text-[#5F4D33]">
+              <div className="mt-3 space-y-3 text-sm text-[#3D3D39]">
                 <p><span className="font-semibold text-[#1E4D2B]">Business:</span> {businessType || 'Not selected'}</p>
                 <p><span className="font-semibold text-[#1E4D2B]">Bag Types:</span> {bagTypes.length ? bagTypes.join(', ') : 'None yet'}</p>
                 <div>
                   <p className="font-semibold text-[#1E4D2B]">Sizes:</p>
                   {sizeRows.length === 0 ? (
-                    <p className="text-[#7A6548]">None yet</p>
+                    <p className="text-[#5F5F5A]">None yet</p>
                   ) : (
                     <ul className="mt-1 space-y-1">
                       {sizeRows.map((row, idx) => (

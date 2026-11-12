@@ -56,7 +56,7 @@ export default function ShippingPage() {
             {zones.map((zone) => (
               <div key={zone.label} className="surface-card rounded-2xl p-4">
                 <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-600">{zone.label}</p>
-                <p className="mt-2 font-serif text-lg text-brand-600">{zone.value}</p>
+                <p className="mt-2 font-serif text-lg text-ink">{zone.value}</p>
               </div>
             ))}
           </div>

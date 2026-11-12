@@ -70,22 +70,22 @@ export default function QuickQuoteForm() {
   return (
     <form onSubmit={onSubmit} className="surface-card rounded-md p-6 md:p-8">
       <h3 className="text-xl font-bold text-[#1E4D2B]">Build a Quote</h3>
-      <p className="mt-2 text-sm text-[#5F4D33]">
+      <p className="mt-2 text-sm text-[#3D3D39]">
         Tell us what you need. We&apos;ll respond within 24 hours with the right program — stock, custom, or distributor path.
       </p>
 
       <div className="mt-5 grid gap-3 md:grid-cols-2">
-        <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
           Name *
           <input
             required
             autoComplete="name"
             value={form.name}
             onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
-            className="rounded-md border border-[#D8C5A7] bg-white px-3 py-2 text-sm"
+            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2 text-sm"
           />
         </label>
-        <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
           Email *
           <input
             required
@@ -93,33 +93,33 @@ export default function QuickQuoteForm() {
             autoComplete="email"
             value={form.email}
             onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
-            className="rounded-md border border-[#D8C5A7] bg-white px-3 py-2 text-sm"
+            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2 text-sm"
           />
         </label>
-        <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
           Company
           <input
             autoComplete="organization"
             value={form.company}
             onChange={(e) => setForm((prev) => ({ ...prev, company: e.target.value }))}
-            className="rounded-md border border-[#D8C5A7] bg-white px-3 py-2 text-sm"
+            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2 text-sm"
           />
         </label>
-        <label className="grid gap-1 text-sm font-semibold text-[#5F4D33]">
+        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
           Monthly Volume (cases)
           <input
             inputMode="numeric"
             value={form.quantity}
             onChange={(e) => setForm((prev) => ({ ...prev, quantity: e.target.value }))}
-            className="rounded-md border border-[#D8C5A7] bg-white px-3 py-2 text-sm"
+            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2 text-sm"
           />
         </label>
-        <label className="grid gap-1 text-sm font-semibold text-[#5F4D33] md:col-span-2">
+        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39] md:col-span-2">
           Industry
           <select
             value={form.industry}
             onChange={(e) => setForm((prev) => ({ ...prev, industry: e.target.value }))}
-            className="rounded-md border border-[#D8C5A7] bg-white px-3 py-2 text-sm"
+            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2 text-sm"
           >
             <option value="" disabled>Select your industry</option>
             <option>Dispensary</option>
@@ -129,14 +129,14 @@ export default function QuickQuoteForm() {
             <option>Distributor</option>
           </select>
         </label>
-        <label className="grid gap-1 text-sm font-semibold text-[#5F4D33] md:col-span-2">
+        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39] md:col-span-2">
           What do you need?
           <textarea
             value={form.message}
             onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
             rows={4}
             placeholder="e.g. Custom pharmacy bags, ~50 cases/month, starting Q3"
-            className="rounded-md border border-[#D8C5A7] bg-white px-3 py-2 text-sm"
+            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2 text-sm"
           />
         </label>
         <input

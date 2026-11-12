@@ -58,7 +58,7 @@ export default function RetailBagsPage() {
 
               <div className="flex flex-1 flex-col p-4">
                 <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">SKU {product.sku}</p>
-                <h2 className="mt-2 font-serif text-xl text-brand-600">
+                <h2 className="mt-2 font-serif text-xl text-ink">
                   <Link href={`/catalog/retail-bags/${product.slug}`} className="hover:text-accent-500">
                     {product.name}
                   </Link>

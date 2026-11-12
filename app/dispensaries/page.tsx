@@ -1,13 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import DispensaryCustomScrollStory, {
-  type DispensaryCustomStoryItem,
-} from '@/components/DispensaryCustomScrollStory'
+import Image from 'next/image'
 import FallbackImage from '@/components/FallbackImage'
-import { contactPhone, contactPhoneHref, contactTextHref } from '@/components/siteConfig'
+import SizeLineup, { DISPENSARY_LINEUP } from '@/components/home/SizeLineup'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
 import {
   getCatalogOverviewPath,
-  getCatalogProductBySlug,
   getCatalogProductsByIndustry,
   money,
 } from '@/lib/catalogProducts'
@@ -22,314 +20,266 @@ export const metadata: Metadata = buildPageMetadata({
   imagePath: '/catalog/custom/2-color/CBC-22-FC2C.webp',
 })
 
-const programRows = [
-  ['4 case minimum', 'Accessible first runs for dispensaries testing a branded paper bag program.'],
-  ['1, 2, or 3 colors', 'Choose the print level that fits the brand, artwork, and budget.'],
-  ['Proof before production', 'Artwork is checked before the custom run moves forward.'],
-  ['Repeatable reorders', 'Keep the same size mix and print setup ready for the next run.'],
+const facts = [
+  { value: '4 cases', label: 'Minimum order per size' },
+  { value: '1 to 3 colors', label: 'Printed on the front' },
+  { value: 'Proof first', label: 'You approve the art before we print' },
+  { value: 'Easy reorders', label: 'Same art and print setup every time' },
 ]
 
-const customSteps = [
-  'Choose the print level: 1-color, 2-color, or 3-color.',
-  'Pick the bag sizes that match checkout volume and product mix.',
-  'Send artwork, logo files, or a clear direction for the layout.',
-  'Approve the proof, then move the run into production.',
+const printLevels: Record<string, { title: string; detail: string }> = {
+  FC1C: {
+    title: '1 color',
+    detail: 'Your logo in one ink. The lowest cost way to put your name on every bag.',
+  },
+  FC2C: {
+    title: '2 colors',
+    detail: 'Same price as 1 color. Room for a second brand color or a bolder logo.',
+  },
+  FC3C: {
+    title: '3 colors',
+    detail: 'The fullest look for detailed artwork. Adds 25% on smaller runs.',
+  },
+}
+
+const steps = [
+  { title: 'Get a price', detail: 'Pick a size, quantity, and number of colors. The quote tool shows your price right away.' },
+  { title: 'Send your logo', detail: 'Email whatever you have. We turn it into print-ready art and send you a digital proof.' },
+  { title: 'Approve the proof', detail: 'Check the logo, license number, and warning copy. Nothing prints until you sign off.' },
+  { title: 'We print and ship', detail: 'Your bags go on press in Monroe, NC and ship to your door.' },
 ]
 
 const quoteDetails = [
   'Logo or artwork file',
-  'Preferred bag sizes',
-  'Print color count',
-  'Estimated case quantity',
-  'Store count and ship-to ZIP',
-  'Target in-hand date',
+  'Bag sizes you want',
+  'Number of print colors',
+  'About how many cases',
+  'Ship-to ZIP code',
+  'When you need them',
 ]
 
-const customProgramNotes: Record<string, { fit: string; detail: string }> = {
-  FC1C: {
-    fit: 'Best for simple logo bags',
-    detail: 'Clean, lower-entry branding for stores that want the bag to carry the name without adding print complexity.',
-  },
-  FC2C: {
-    fit: 'Best balanced choice',
-    detail: 'A stronger branded look for most dispensary teams: enough contrast and personality without overbuilding the first order.',
-  },
-  FC3C: {
-    fit: 'Best for high-impact artwork',
-    detail: 'Use when the bag needs more visual presence at checkout, on pickup shelves, or across multiple store locations.',
-  },
-}
-
-function getCustomProgramNote(sku: string) {
-  return customProgramNotes[sku] || {
-    fit: 'Best for custom checkout programs',
-    detail: 'A practical route for dispensaries that want the paper bag to feel intentional and repeatable.',
-  }
-}
-
-function getCustomStoryItems(customProducts: ReturnType<typeof getCatalogProductsByIndustry>): DispensaryCustomStoryItem[] {
-  const programItems = customProducts.map((product, index) => {
-    const note = getCustomProgramNote(product.sku)
-
-    return {
-      id: product.sku,
-      eyebrow: `0${index + 1} ${product.colorOptions[0] || 'Custom print'}`,
-      title: note.fit,
-      copy: note.detail,
-      image: product.image,
-      href: getCatalogOverviewPath(product),
-      price: `From ${money(product.startingPrice)}`,
-      meta: [product.caseCount, product.colorOptions[0] || 'Custom print', 'Proof before production'],
-    }
-  })
-
-  return [
-    ...programItems,
-    {
-      id: 'proof-reorder',
-      eyebrow: '04 Proof and reorder',
-      title: 'Lock the bag once, then make reorders easier.',
-      copy:
-        'After the first custom run is approved, the same print setup and size mix can become the repeatable checkout bag program for the store.',
-      image: customProducts[1]?.image || customProducts[0]?.image || '/catalog/custom/2-color/CBC-22-FC2C.webp',
-      href: '/makeyourquote',
-      meta: ['Artwork proof', 'Repeat setup', 'Reorder planning'],
-    },
-  ]
-}
-
-function getSizeHighlights(customProducts: ReturnType<typeof getCatalogProductsByIndustry>) {
-  return Array.from(new Set(customProducts.flatMap((product) => product.sizeOptions))).slice(0, 8)
-}
+const heroRenders = [
+  { src: '/catalog/custom/1-color/CBC-25-FC1C.webp', alt: 'White paper #25 bag with a sample 1-color logo' },
+  { src: '/catalog/custom/2-color/CBC-25-FC2C.webp', alt: 'White paper #25 bag with a sample 2-color logo' },
+  { src: '/catalog/custom/3-color/CBC-25-FC3C.webp', alt: 'White paper #25 bag with a sample 3-color logo' },
+]
 
 export default function DispensariesLandingPage() {
-  const paperBag = getCatalogProductBySlug('dispensary-prescription-exit-bag')
   const paperProducts = getCatalogProductsByIndustry('dispensary')
   const customProducts = getCatalogProductsByIndustry('custom')
-  const heroProduct = customProducts[1] || customProducts[0] || paperBag || paperProducts[0]
-  const storyItems = getCustomStoryItems(customProducts)
-  const sizeHighlights = getSizeHighlights(customProducts)
 
   return (
-    <div className="bg-cream pb-16">
-      <section className="border-b border-kraft-300/50 bg-[#FFFDF8]">
-        <div className="section-container grid gap-8 py-12 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <div>
+      <section className="page-hero">
+        <div className="section-container grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div>
-            <h1 className="text-balance font-serif text-4xl leading-tight tracking-[-0.01em] text-brand-600 md:text-6xl">
-              Custom dispensary paper bags that make checkout feel branded.
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted md:text-lg">
-              Logo bags, branded exit bags, and repeatable paper bag runs for dispensaries that want the carryout
-              moment to look more polished without slowing the counter down.
+            <p className="kicker">Dispensary bags</p>
+            <h1 className="heading-display mt-4">Custom printed exit bags for dispensaries.</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+              Opaque white paper bags printed with your logo, license number, and required warnings. Made in Monroe,
+              North Carolina by a family that has been making bags since 1955.
             </p>
-            <div className="mt-6 grid max-w-2xl gap-2 sm:grid-cols-3">
-              <div className="border-l-2 border-accent-500 bg-white px-3 py-2">
-                <p className="text-sm font-black text-brand-600">1-3 colors</p>
-                <p className="text-xs text-muted">Print options</p>
-              </div>
-              <div className="border-l-2 border-accent-500 bg-white px-3 py-2">
-                <p className="text-sm font-black text-brand-600">4 cases</p>
-                <p className="text-xs text-muted">Minimum run</p>
-              </div>
-              <div className="border-l-2 border-accent-500 bg-white px-3 py-2">
-                <p className="text-sm font-black text-brand-600">Proof first</p>
-                <p className="text-xs text-muted">Before production</p>
-              </div>
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/makeyourquote" className="btn-primary">
-                Quote Custom Bags
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/makeyourquote" className="btn-primary min-h-[54px] px-7 text-[17px]">
+                Get a price
               </Link>
-              <Link href="/catalog/custom" className="btn-secondary">
-                Browse Custom Bags
-              </Link>
-              <Link href="/catalog?industry=dispensary" className="btn-secondary">
-                View Stock Exit Bags
+              <Link href="/catalog?industry=dispensary" className="btn-secondary min-h-[54px] px-7 text-[17px]">
+                See stock exit bags
               </Link>
             </div>
+            <p className="mt-5 text-sm text-white/75">Prices online, no sales call needed. Most quotes take 2 minutes.</p>
           </div>
-
-          {heroProduct && (
-            <div className="surface-card overflow-hidden rounded-2xl bg-white">
-              <Link href={getCatalogOverviewPath(heroProduct)} className="relative block aspect-[16/10] bg-cream">
-                <FallbackImage
-                  src={heroProduct.image}
-                  fallbackSrc="/images/catalog/placeholder.svg"
-                  alt={getCatalogProductAlt(heroProduct)}
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 52vw"
-                />
-              </Link>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-kraft-300/35 p-4">
-                <div>
-                  <p className="text-xs font-black uppercase text-accent-600">Featured custom paper bag</p>
-                  <h2 className="mt-1 font-serif text-lg text-brand-600">{heroProduct.name}</h2>
-                </div>
-                <p className="product-card-price">From {money(heroProduct.startingPrice)}</p>
-              </div>
-              <div className="grid border-t border-kraft-300/35 sm:grid-cols-3">
-                {customProducts.map((product) => (
-                  <Link
-                    key={product.sku}
-                    href={getCatalogOverviewPath(product)}
-                    className="border-t border-kraft-300/35 px-4 py-3 text-sm font-bold text-brand-600 hover:bg-cream sm:border-l sm:border-t-0 sm:first:border-l-0"
-                  >
-                    {product.colorOptions[0]}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="section-container grid gap-3 py-8 md:grid-cols-4">
-        {programRows.map(([title, copy]) => (
-          <div key={title} className="border-t border-kraft-300/50 bg-[#FFFDF8] py-4">
-            <h2 className="text-base font-black text-brand-600">{title}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">{copy}</p>
-          </div>
-        ))}
-      </section>
-
-      <DispensaryCustomScrollStory items={storyItems} />
-
-      <section className="section-container py-8">
-        <div className="border-y border-kraft-300/50 py-8">
-          <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-            <div>
-              <h2 className="section-title">Then build the size mix around checkout.</h2>
-              <p className="mt-4 text-base leading-7 text-muted">
-                Custom print is the visual decision. Sizing is the operational one: small bags for single-item
-                handoff, larger formats for jars, accessories, receipts, and multi-item orders.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {sizeHighlights.map((size) => (
-                <div key={size} className="border-l-2 border-accent-500 bg-[#FFFDF8] px-4 py-3">
-                  <p className="text-lg font-black text-brand-600">{size}</p>
-                  <p className="mt-1 text-sm text-muted">Available custom paper bag size</p>
+          <div className="on-light rounded-2xl bg-white p-4 sm:p-6">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4">
+              {heroRenders.map((render, index) => (
+                <div key={render.src} className="relative aspect-[3/5] overflow-hidden">
+                  <Image
+                    src={render.src}
+                    alt={render.alt}
+                    fill
+                    priority={index === 0}
+                    sizes="(min-width: 1024px) 170px, 30vw"
+                    className="object-cover"
+                  />
                 </div>
               ))}
             </div>
+            <p className="mt-3 border-t border-[#E3E3DE] pt-3 text-sm text-[#3D3D39]">
+              The #25 exit bag in 1, 2, and 3 colors. Sample artwork shown.
+            </p>
           </div>
         </div>
-      </section>
-
-      <section className="section-container grid gap-6 py-8 lg:grid-cols-[0.92fr_1.08fr]">
-        <div className="rounded-2xl border border-kraft-300/50 bg-white p-5 md:p-7">
-          <h2 className="section-title">Make the paper bag the brand touchpoint.</h2>
-          <p className="mt-4 text-base leading-7 text-muted">
-            The customer sees the bag at pickup, at the counter, and after they leave the store. A custom paper bag
-            makes that handoff recognizable without adding friction for the team behind the counter.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href={contactTextHref} className="btn-secondary">
-              Text {contactPhone}
-            </a>
-            <a href={contactPhoneHref} className="btn-secondary">
-              Call {contactPhone}
-            </a>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-kraft-300/50 bg-white p-5 md:p-7">
-          <h2 className="font-serif text-2xl text-brand-600">What to send for pricing.</h2>
-          <p className="mt-3 text-sm leading-6 text-muted">
-            The quote gets cleaner when the artwork, quantity, and timing are clear up front.
-          </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {quoteDetails.map((detail) => (
-              <div key={detail} className="rounded-2xl border border-kraft-300/35 bg-[#FFFDF8] px-4 py-3 text-sm font-semibold text-muted">
-                {detail}
+        <div className="border-t border-white/15">
+          <dl className="section-container grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-4 md:gap-x-10 md:py-8">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="sr-only">{fact.label}</dt>
+                <dd>
+                  <span className="block font-display text-2xl font-extrabold text-white sm:text-[1.75rem]" style={{ fontStretch: '78%' }}>
+                    {fact.value}
+                  </span>
+                  <span className="mt-1 block text-sm leading-snug text-white/75">{fact.label}</span>
+                </dd>
               </div>
             ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section-container py-16 md:py-24">
+        <h2 className="section-title">Three sizes cover most dispensaries.</h2>
+        <p className="mt-4 max-w-2xl text-lg text-[#3D3D39]">Drawn to scale, so you can see what fits your counter.</p>
+        <div className="mt-10">
+          <SizeLineup lineup={DISPENSARY_LINEUP} />
+        </div>
+      </section>
+
+      <section className="border-y border-[#E3E3DE] bg-white">
+        <div className="section-container py-16 md:py-24">
+          <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <h2 className="section-title">Pick how many colors to print.</h2>
+              <p className="mt-4 max-w-2xl text-lg text-[#3D3D39]">
+                Choose from 24 stock inks, or match your brand color for a one-time ink charge.
+              </p>
+            </div>
+            <Link
+              href="/catalog/custom"
+              className="font-semibold text-[#1E4D2B] underline decoration-1 underline-offset-4 hover:text-[#1A1A1A]"
+            >
+              See every custom size
+            </Link>
+          </div>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-3">
+            {customProducts.map((product) => {
+              const level = printLevels[product.sku] || { title: product.colorOptions[0] || 'Custom print', detail: '' }
+              return (
+                <li key={product.sku} className="flex">
+                  <Link
+                    href={getCatalogOverviewPath(product)}
+                    className="group flex w-full flex-col overflow-hidden rounded-xl border border-[#E3E3DE] bg-white transition-[border-color,box-shadow] hover:border-[#1E4D2B] hover:shadow-[0_14px_34px_rgba(26,26,26,0.10)]"
+                  >
+                    <div className="border-b border-[#E3E3DE] px-5 py-5">
+                      <div className="relative mx-auto aspect-[3/5] w-full max-w-[190px] overflow-hidden">
+                        <FallbackImage
+                          src={product.image}
+                          fallbackSrc="/images/catalog/placeholder.svg"
+                          alt={getCatalogProductAlt(product)}
+                          fill
+                          className="object-cover object-[64%_50%] transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                          sizes="(min-width: 640px) 30vw, 80vw"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <h3 className="text-3xl text-[#1A1A1A]">{level.title}</h3>
+                        <p className="text-sm text-[#3D3D39]">
+                          from <span className="font-bold text-[#1E4D2B]">{money(product.startingPrice)}</span> a case
+                        </p>
+                      </div>
+                      <p className="mt-2 text-[#3D3D39]">{level.detail}</p>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-bold text-[#1E4D2B]">
+                        See sizes and prices
+                        <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-container grid gap-12 py-16 md:py-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+        <div>
+          <h2 className="section-title">How ordering works</h2>
+          <ol className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {steps.map((step, index) => (
+              <li key={step.title} className="border-t-2 border-[#1A1A1A] pt-4">
+                <span className="font-display text-5xl font-extrabold text-[#1E4D2B]" style={{ fontStretch: '78%' }}>
+                  {index + 1}
+                </span>
+                <h3 className="mt-2 text-2xl text-[#1A1A1A]">{step.title}</h3>
+                <p className="mt-2 text-[#3D3D39]">{step.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="self-start rounded-xl border border-[#E3E3DE] bg-white p-6 sm:p-7">
+          <h2 className="text-2xl text-[#1A1A1A]">Have these ready for a faster quote</h2>
+          <ul className="mt-5 space-y-3">
+            {quoteDetails.map((detail) => (
+              <li key={detail} className="flex items-start gap-3 text-[#3D3D39]">
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 flex-none text-[#1E4D2B]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 10.5 8 14.5 16 5.5" />
+                </svg>
+                {detail}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 grid gap-3">
+            <Link href="/makeyourquote" className="btn-primary w-full">
+              Get a price
+            </Link>
+            <a href={contactTextHref} className="btn-secondary w-full">
+              Text {contactPhone}
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="section-container py-8">
-        <div className="rounded-2xl border border-kraft-300/50 bg-white p-5 md:p-7">
-          <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <h2 className="section-title">How the custom bag quote works.</h2>
-              <p className="mt-4 text-sm leading-6 text-muted">
-                Keep the intake focused on the paper bag: size, print colors, artwork, quantity, and reorder timing.
-              </p>
-              <Link href="/makeyourquote" className="btn-primary mt-5">
-                Start Custom Quote
+      <section className="border-t border-[#E3E3DE] bg-white">
+        <div className="section-container grid gap-10 py-16 md:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <h2 className="section-title">Need bags this week?</h2>
+            <p className="mt-4 max-w-md text-lg text-[#3D3D39]">
+              Stock exit bags ship fast. Use them now, then switch to your own printed bag when it is ready.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/catalog?industry=dispensary" className="btn-secondary">
+                Browse stock exit bags
               </Link>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {customSteps.map((step, index) => (
-                <div key={step} className="rounded-2xl border border-kraft-300/35 bg-[#FFFDF8] p-4">
-                  <p className="text-sm font-black text-accent-500">0{index + 1}</p>
-                  <p className="mt-2 text-sm leading-6 text-muted">{step}</p>
-                </div>
-              ))}
-            </div>
+            <p className="mt-8 max-w-md text-[#3D3D39]">
+              Not sure what your bag has to say?{' '}
+              <Link
+                href="/blog/dispensary-exit-bag-requirements"
+                className="font-semibold text-[#1E4D2B] underline decoration-1 underline-offset-4 hover:text-[#1A1A1A]"
+              >
+                Read the exit bag guide
+              </Link>
+              , and check your state rules.
+            </p>
           </div>
-        </div>
-      </section>
-
-      <section className="section-container py-8">
-        <div className="rounded-2xl border border-kraft-300/50 bg-white p-5 md:p-7">
-          <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <h2 className="section-title">Stock exit bags are still here when speed matters.</h2>
-              <p className="mt-4 text-sm leading-6 text-muted">
-                Use stock dispensary paper bags when the store needs inventory quickly, then move into custom print
-                once the size mix and reorder volume are clear.
-              </p>
-              <Link href="/catalog?industry=dispensary" className="btn-secondary mt-5">
-                Browse Stock Exit Bags
-              </Link>
-            </div>
-            <div className="grid gap-3">
-              {paperProducts.slice(0, 4).map((product) => (
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {paperProducts.slice(0, 4).map((product) => (
+              <li key={product.slug}>
                 <Link
-                  key={product.slug}
                   href={getCatalogOverviewPath(product)}
-                  className="grid grid-cols-[96px_1fr] gap-3 rounded-2xl border border-kraft-300/35 bg-[#FFFDF8] p-3"
+                  className="grid h-full grid-cols-[88px_1fr] items-center gap-4 rounded-xl border border-[#E3E3DE] bg-white p-3 hover:border-[#1E4D2B]"
                 >
-                  <div className="relative aspect-square overflow-hidden rounded-xl bg-white">
+                  <div className="relative aspect-square overflow-hidden rounded-lg bg-white">
                     <FallbackImage
                       src={product.image}
                       fallbackSrc="/images/catalog/placeholder.svg"
                       alt={getCatalogProductAlt(product)}
                       fill
                       className="object-cover"
-                      sizes="96px"
+                      sizes="88px"
                     />
                   </div>
                   <div>
-                    <h3 className="text-sm font-black leading-5 text-brand-600">{product.name}</h3>
-                    <p className="mt-1 text-sm text-muted">From {money(product.startingPrice)}</p>
+                    <h3 className="font-sans text-base font-bold leading-snug tracking-normal text-[#1A1A1A]" style={{ fontStretch: '100%' }}>
+                      {product.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#3D3D39]">From {money(product.startingPrice)} a case</p>
                   </div>
                 </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-container py-8">
-        <div className="rounded-2xl border border-brand-600 bg-brand-600 p-6 text-white md:p-8">
-          <h2 className="font-serif text-3xl text-white">Build a custom dispensary paper bag quote.</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#F4E8D8] md:text-base">
-            Send the bag sizes, print color count, artwork status, order volume, store count, and reorder timing. The
-            team can price the custom paper bag run first, then add stock exit bags only if they help the program.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">
-              Start Quote
-            </Link>
-            <Link href="/blog/dispensary-exit-bag-requirements" className="btn-secondary-inverse">
-              Read the Exit Bag Guide
-            </Link>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

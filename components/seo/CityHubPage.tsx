@@ -32,24 +32,24 @@ export default function CityHubPage({ city, counts }: { city: CityData; counts: 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Population</p>
-            <p className="mt-3 font-serif text-3xl text-brand-600">{formatNumber(city.population)}</p>
+            <p className="mt-3 font-serif text-3xl text-ink">{formatNumber(city.population)}</p>
             <p className="mt-2 text-sm muted-text">2020 Census population for {city.city}.</p>
           </div>
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Delivery window</p>
-            <p className="mt-3 font-serif text-xl text-brand-600">{delivery.timeline}</p>
+            <p className="mt-3 font-serif text-xl text-ink">{delivery.timeline}</p>
             <p className="mt-2 text-sm muted-text">{delivery.distanceLabel}</p>
           </div>
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Pickup</p>
-            <p className="mt-3 font-serif text-xl text-brand-600">
+            <p className="mt-3 font-serif text-xl text-ink">
               {city.pickupEligible ? 'Same-day available' : 'Not available'}
             </p>
             <p className="mt-2 text-sm muted-text">{delivery.pickupLabel}</p>
           </div>
           <div className="tonal-panel">
             <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Business density</p>
-            <p className="mt-3 font-serif text-xl text-brand-600">
+            <p className="mt-3 font-serif text-xl text-ink">
               {city.businessDensityScore} per 1k
             </p>
             <p className="mt-2 text-sm muted-text">
@@ -67,7 +67,7 @@ export default function CityHubPage({ city, counts }: { city: CityData; counts: 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {industryLinks.map(({ industry, href }) => (
             <Link key={industry.slug} href={href} className="tonal-panel transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-pop)]">
-              <h3 className="font-serif text-2xl text-brand-600">{industry.label}</h3>
+              <h3 className="font-serif text-2xl text-ink">{industry.label}</h3>
               <p className="mt-2 text-sm text-muted">{industry.focus}</p>
               <p className="mt-4 text-sm font-black uppercase tracking-[0.1em] text-accent-500">Open local page</p>
             </Link>

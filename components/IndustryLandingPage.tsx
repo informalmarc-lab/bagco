@@ -123,7 +123,7 @@ export default function IndustryLandingPage({
                   </div>
                   <div className="flex flex-1 flex-col p-3">
                     <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">SKU {product.sku}</p>
-                    <p className="mt-1 font-serif text-sm text-brand-600">{product.name}</p>
+                    <p className="mt-1 font-serif text-sm text-ink">{product.name}</p>
                     <p className="mt-1 product-card-price">From {money(product.startingPrice)}/case</p>
                     <Link href={getCatalogOverviewPath(product)} className="btn-secondary mt-auto pt-3">
                       View Product
