@@ -99,7 +99,7 @@ export default function AudienceHome() {
   return (
     <>
       <section className="edge-serrated bg-brand text-white">
-        <div className="section-container grid items-center gap-10 pb-12 pt-8 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="section-container grid grid-cols-1 items-center gap-10 pb-12 pt-8 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span id="audience-label" className="text-sm font-semibold text-white/70">

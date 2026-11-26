@@ -103,10 +103,9 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
         />
       </label>
 
-      {/* A fieldset defaults to min-inline-size: min-content, so the 8 swatches (316px + 50px card padding/border)
-          forced the hero grid column to 366px and pushed it 7px past a 375px screen. Below 390px the fieldset may
-          shrink, so the swatches narrow slightly instead. Scoped so nothing changes at 390px and up. */}
-      <fieldset className="mt-4 max-[389px]:min-w-0">
+      {/* A fieldset defaults to min-inline-size: min-content; min-w-0 lets it shrink with the hero column
+          (see the grid-cols-1 note in AudienceHome) so the swatches never force horizontal scroll on narrow phones. */}
+      <fieldset className="mt-4 min-w-0">
         <legend className="sr-only">Try a stock ink color</legend>
         <p className="flex items-baseline justify-between gap-3 text-sm text-white/75">
           <span>Try a stock ink</span>
