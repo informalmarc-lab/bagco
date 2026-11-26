@@ -1,7 +1,8 @@
-import Link from 'next/link'
 import PharmacyCatalogClient from '@/components/catalog/PharmacyCatalogClient'
 import RelatedIndustryLinks from '@/components/seo/RelatedIndustryLinks'
 import { getPharmacyCatalogImages, type PharmacyCatalogImages } from '@/lib/catalogImages'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { Breadcrumbs, Button, Callout, PageHero } from '@/components/ui'
 
 export default function PharmacyCatalogPage() {
   const sourceImages = getPharmacyCatalogImages()
@@ -12,25 +13,27 @@ export default function PharmacyCatalogPage() {
   }
 
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <Link href="/catalog" className="btn-secondary">Back to Catalog</Link>
-          <p className="kicker mt-6">Pharmacy Catalog</p>
-          <h1 className="heading-display mt-5">Wholesale Pharmacy Bags for Independent Pharmacies</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            TY, GS, and plastic GS options with clear size and case details.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Build a Quote</Link>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        breadcrumbs={<Breadcrumbs items={[{ label: 'Catalog', href: '/catalog' }, { label: 'Pharmacy Catalog' }]} />}
+        title="Wholesale Pharmacy Bags for Independent Pharmacies"
+        lede="TY, GS, and plastic GS options with clear size and case details."
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+      />
 
       <PharmacyCatalogClient images={images} />
 
       <RelatedIndustryLinks
-        title="Related pharmacy and clinic packaging pages."
+        title="Related pharmacy and clinic packaging pages"
         intro="Use these industry pages when you want category-specific buying guidance before choosing SKUs."
         links={[
           {
@@ -44,16 +47,21 @@ export default function PharmacyCatalogPage() {
             description: 'Compare another healthcare bag program with similar medication handoff and clinic checkout needs.',
           },
         ]}
-      />
-
-      <section className="section-container pt-2">
-        <div className="tonal-panel">
-          <h2 className="section-title">Need wholesale veterinary bags instead?</h2>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/catalog/veterinary" className="btn-secondary">Open Veterinary Catalog</Link>
-          </div>
-        </div>
-      </section>
+      >
+        <Callout
+          className="mt-12"
+          action={
+            <div className="flex flex-wrap gap-3">
+              <Button href="/makeyourquote">Get a price</Button>
+              <Button variant="secondary" href="/catalog/veterinary">
+                Open Veterinary Catalog
+              </Button>
+            </div>
+          }
+        >
+          <span className="font-semibold text-ink">Need wholesale veterinary bags instead?</span>
+        </Callout>
+      </RelatedIndustryLinks>
     </div>
   )
 }

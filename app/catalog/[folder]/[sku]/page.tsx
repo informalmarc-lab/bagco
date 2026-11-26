@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import StructuredData from '@/components/seo/StructuredData'
 import {
@@ -22,6 +21,20 @@ import { getCustomCatalogImageForSize } from '@/lib/customCatalogImage'
 import { getCatalogImageClass } from '@/lib/catalogImagePresentation'
 import { getCatalogProductAlt } from '@/lib/seo/imageAlt'
 import { buildProductJsonLd, buildProductMetadata } from '@/lib/seo/productSeo'
+import {
+  ArrowLabel,
+  Breadcrumbs,
+  Button,
+  Callout,
+  Card,
+  CARD_BASE,
+  cx,
+  PageHero,
+  SectionHeading,
+  Section,
+  SpecList,
+  TRUST_FACTS,
+} from '@/components/ui'
 
 const ACTIVE_FOLDER_SET = new Set<string>(INDUSTRY_ORDER)
 
@@ -74,201 +87,162 @@ export default async function CatalogSkuOverviewPage({
     price: product.startingPrice,
   })
 
+  const primaryAction = isQuoteOnly ? (
+    <Button size="lg" href={`/makeyourquote?sku=${encodeURIComponent(product.sku)}`} arrow>
+      Get a price
+    </Button>
+  ) : (
+    <Button size="lg" href="#available-sizes" arrow>
+      Select a size
+    </Button>
+  )
+
   return (
-    <div className="pb-16">
+    <div>
       <StructuredData data={jsonLd} />
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <nav className="text-sm font-semibold text-muted">
-            <Link href="/" className="hover:text-brand-600">Home</Link>
-            {' / '}
-            <Link href="/catalog" className="hover:text-brand-600">Catalog</Link>
-            {' / '}
-            <Link href={industryHref} className="hover:text-brand-600">{INDUSTRY_LABELS[product.industry]}</Link>
-            {' / '}
-            <span className="text-brand-600">{product.sku}</span>
-          </nav>
-          <p className="kicker mt-6">SKU Overview</p>
-          <h1 className="heading-display mt-5">{product.name}</h1>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.09em] text-accent-600">
-            Design Number: {product.sku}
-          </p>
-          <p className="mt-4 max-w-3xl text-lg muted-text">
-            {customContent ? customContent.shortPitch : product.description}
-          </p>
-          {customContent && (
-            <div className="mt-5 max-w-3xl on-light rounded-xl bg-white p-4">
-              <p className="text-base font-black text-brand-600">{customContent.headline}</p>
-              <p className="mt-2 text-sm leading-7 text-muted">
-                {customContent.printLabel}. Artwork, proofing, and reorder setup all sit inside the same custom program.
-              </p>
-            </div>
-          )}
-          <div className="mt-6 flex flex-wrap gap-3">
-            {isQuoteOnly ? (
-              <Link href={`/makeyourquote?sku=${encodeURIComponent(product.sku)}`} className="btn-primary">
-                Get a Quote
-              </Link>
-            ) : (
-              <Link href="#available-sizes" className="btn-primary">
-                Select a Size
-              </Link>
-            )}
-            <Link href={industryHref} className="btn-secondary">
+      <PageHero
+        breadcrumbs={
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Catalog', href: '/catalog' },
+              { label: INDUSTRY_LABELS[product.industry], href: industryHref },
+              { label: product.sku },
+            ]}
+          />
+        }
+        eyebrow={`Design Number: ${product.sku}`}
+        title={product.name}
+        lede={customContent ? customContent.shortPitch : product.description}
+        actions={
+          <>
+            {primaryAction}
+            <Button size="lg" variant="secondary" href={industryHref}>
               View {INDUSTRY_LABELS[product.industry]} Catalog
-            </Link>
+            </Button>
+          </>
+        }
+        aside={
+          <div className={cx(CARD_BASE, 'relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden')}>
+            <Image
+              src={product.image}
+              alt={getCatalogProductAlt(product, `SKU ${product.sku}`)}
+              fill
+              priority
+              className={getCatalogImageClass(product)}
+              sizes="(max-width: 1024px) 100vw, 520px"
+            />
           </div>
-          <div className="mt-8 grid gap-3 md:grid-cols-3">
-            <div className="on-light rounded-xl bg-white p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Starting Price</p>
-              <p className="mt-1 text-2xl font-black tracking-[-0.03em] text-brand-600">{money(product.startingPrice)}</p>
-              <p className="text-sm text-muted">per case</p>
-            </div>
-            <div className="on-light rounded-xl bg-white p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Availability</p>
-              <p className="mt-1 text-lg font-black text-brand-600">
-                {product.availability === 'stock' ? 'In Stock' : 'Custom Print'}
-              </p>
-              <p className="text-sm text-muted">{getLeadTimeShort(product.availability)}</p>
-            </div>
-            <div className="on-light rounded-xl bg-white p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Available Sizes</p>
-              <p className="mt-1 text-lg font-black text-brand-600">{sizes.length}</p>
-              <p className="text-sm text-muted">size option{sizes.length === 1 ? '' : 's'}</p>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        asideTone="light"
+        facts={[
+          { value: money(product.startingPrice), label: 'Starting price per case' },
+          {
+            value: product.availability === 'stock' ? 'In Stock' : 'Custom Print',
+            label: getLeadTimeShort(product.availability),
+          },
+          { value: String(sizes.length), label: `Available size option${sizes.length === 1 ? '' : 's'}` },
+        ]}
+      />
 
-      <section className="section-container py-20">
-        <div className="split-panel items-start">
-          <div className="surface-card overflow-hidden rounded-[10px]">
-            <div className="relative aspect-[4/3] bg-[#FAF6F0]">
-              <Image
-                src={product.image}
-                alt={getCatalogProductAlt(product, `SKU ${product.sku}`)}
-                width={1200}
-                height={900}
-                className={getCatalogImageClass(product)}
-                style={{ width: '100%', height: '100%' }}
-                sizes="(max-width: 1024px) 100vw, 55vw"
-              />
-            </div>
-          </div>
-
-          <div className="tonal-panel">
-            <h2 className="section-title">SKU Specs</h2>
-            <div className="mt-5 grid gap-3 text-sm text-muted">
-              <div className="rounded-2xl border border-kraft-300/40 bg-white p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">SKU</p>
-                <p className="mt-1 font-semibold text-brand-600">{product.sku}</p>
-              </div>
-              <div className="rounded-2xl border border-kraft-300/40 bg-white p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Bag Type</p>
-                <p className="mt-1 font-semibold leading-6 text-brand-600">{product.bagType}</p>
-              </div>
-              <div className="rounded-2xl border border-kraft-300/40 bg-white p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Color Options</p>
-                <p className="mt-1 leading-6 text-brand-600">{product.colorOptions.join(', ')}</p>
-              </div>
-              <div className="rounded-2xl border border-kraft-300/40 bg-white p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Lead Time</p>
-                <p className="mt-1 font-semibold text-brand-600">{getLeadTimeShort(product.availability)}</p>
-              </div>
-            </div>
-
-            {customContent && (
-              <div className="mt-5 grid gap-3">
-                <div className="rounded-2xl border border-kraft-300/40 bg-[#F6F6F3] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Best For</p>
-                  <p className="mt-2 text-sm leading-6 text-brand-600">{customContent.bestFor}</p>
-                </div>
-                <div className="grid gap-3 md:grid-cols-2">
-                  {customContent.features.map((feature) => (
-                    <div key={feature} className="rounded-2xl border border-kraft-300/40 bg-white p-4 text-sm leading-6 text-muted">
-                      {feature}
-                    </div>
-                  ))}
-                </div>
-              </div>
+      <Section containerClassName="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div className="min-w-0">
+          <SectionHeading
+            title="SKU Specs"
+            lede={
+              customContent
+                ? `${customContent.headline} ${customContent.printLabel}. Artwork, proofing, and reorder setup all sit inside the same custom program.`
+                : undefined
+            }
+          />
+          <div className="mt-8 flex flex-wrap gap-3">
+            {isQuoteOnly ? (
+              <Button href={`/makeyourquote?sku=${encodeURIComponent(product.sku)}`}>Get a price</Button>
+            ) : (
+              <Button href="#available-sizes">Select a size</Button>
             )}
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              {isQuoteOnly ? (
-                <Link href={`/makeyourquote?sku=${encodeURIComponent(product.sku)}`} className="btn-primary">
-                  Get a Quote
-                </Link>
-              ) : (
-                <Link href="#available-sizes" className="btn-primary">
-                  Select a Size
-                </Link>
-              )}
-              <Link href={industryHref} className="btn-secondary">
-                Back to {INDUSTRY_LABELS[product.industry]}
-              </Link>
-            </div>
+            <Button variant="secondary" href={industryHref}>
+              Back to {INDUSTRY_LABELS[product.industry]}
+            </Button>
           </div>
         </div>
-      </section>
 
-      <section id="available-sizes" className="section-container pt-2">
-        <div className="tonal-panel">
-          <h2 className="section-title">Available Sizes</h2>
-          <p className="mt-3 muted-text">
-            Select a size to view exact pricing rows and case details.
-          </p>
+        <Card className="min-w-0">
+          <SpecList
+            rows={[
+              { label: 'SKU', value: product.sku },
+              { label: 'Bag Type', value: <span className="block text-right">{product.bagType}</span> },
+              { label: 'Color Options', value: <span className="block text-right">{product.colorOptions.join(', ')}</span> },
+              { label: 'Lead Time', value: getLeadTimeShort(product.availability) },
+            ]}
+          />
+
           {customContent && (
-            <div className="mt-5 grid gap-3 md:grid-cols-3">
-              {customContent.rules.slice(0, 3).map((rule) => (
-                <div key={rule} className="rounded-2xl border border-kraft-300/40 bg-white p-4 text-sm leading-6 text-muted">
-                  {rule}
-                </div>
-              ))}
+            <div className="mt-8 border-t border-line pt-6">
+              <h3 className="text-2xl text-ink">Best For</h3>
+              <p className="mt-2 text-body">{customContent.bestFor}</p>
+              <ul className="mt-5 grid gap-x-8 gap-y-2.5 text-body sm:grid-cols-2">
+                {customContent.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3">
+                    <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {sizes.map((size) => {
-              const lowest = size.pricing.length > 0
-                ? Math.min(...size.pricing.map((row) => row.price))
-                : product.startingPrice
-              const sizeImage = getCustomCatalogImageForSize(product, size.label)
-              return (
-                <article key={size.slug} className="surface-card product-card">
-                  <Link
-                    href={getCatalogSizePath(product, size.slug)}
-                    className="relative block aspect-[4/3] bg-[#FAF6F0]"
-                  >
-                    <Image
-                      src={sizeImage}
-                      alt={getCatalogProductAlt(product, size.label)}
-                      width={1200}
-                      height={900}
-                      loading="lazy"
-                      className={getCatalogImageClass(product)}
-                      style={{ width: '100%', height: '100%' }}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                  </Link>
-                  <div className="p-4">
-                    <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">Size Option</p>
-                    <h3 className="mt-2 font-serif text-base text-ink">{size.label}</h3>
-                    <div className="mt-3 flex items-end justify-between gap-3 rounded-2xl border border-kraft-300/40 bg-white p-3">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Pricing</p>
-                        <p className="mt-1 product-card-price">From {money(lowest)}/case</p>
-                      </div>
-                      <p className="text-sm font-semibold text-muted">{size.pricing.length} row{size.pricing.length === 1 ? '' : 's'}</p>
-                    </div>
-                    <Link href={getCatalogSizePath(product, size.slug)} className="btn-secondary mt-4">
-                      View Size
-                    </Link>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+        </Card>
+      </Section>
+
+      <Section id="available-sizes" tone="white" border="y" className="scroll-mt-24">
+        <SectionHeading title="Available Sizes" lede="Select a size to view exact pricing rows and case details." />
+        {customContent && (
+          <ul className="mt-6 grid gap-x-8 gap-y-2.5 text-[15px] text-body md:grid-cols-3">
+            {customContent.rules.slice(0, 3).map((rule) => (
+              <li key={rule} className="flex items-start gap-3">
+                <span aria-hidden="true" className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {sizes.map((size) => {
+            const lowest = size.pricing.length > 0
+              ? Math.min(...size.pricing.map((row) => row.price))
+              : product.startingPrice
+            const sizeImage = getCustomCatalogImageForSize(product, size.label)
+            return (
+              <Card key={size.slug} as="li" href={getCatalogSizePath(product, size.slug)} padding="none" className="flex flex-col overflow-hidden">
+                <span className="relative block aspect-[4/3] overflow-hidden border-b border-line bg-white">
+                  <Image
+                    src={sizeImage}
+                    alt={getCatalogProductAlt(product, size.label)}
+                    fill
+                    className={cx(
+                      getCatalogImageClass(product),
+                      'transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none',
+                    )}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 380px"
+                  />
+                </span>
+                <span className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="break-words text-2xl leading-tight text-ink">{size.label}</h3>
+                  <span className="mt-2 text-sm text-body">
+                    From <span className="font-semibold text-brand">{money(lowest)}/case</span>
+                  </span>
+                  <ArrowLabel className="mt-auto pt-5">View Size</ArrowLabel>
+                </span>
+              </Card>
+            )
+          })}
+        </ul>
+        <Callout className="mt-12" action={<Button href="/makeyourquote">Get a price</Button>}>
+          {isQuoteOnly
+            ? `${TRUST_FACTS.proofFirst}. ${TRUST_FACTS.freight}.`
+            : `${TRUST_FACTS.since1955}. ${TRUST_FACTS.freight}.`}
+        </Callout>
+      </Section>
     </div>
   )
 }

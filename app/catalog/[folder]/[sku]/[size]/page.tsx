@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import StructuredData from '@/components/seo/StructuredData'
 import {
@@ -20,6 +19,20 @@ import { getCustomCatalogImageForSize } from '@/lib/customCatalogImage'
 import { getCatalogImageClass } from '@/lib/catalogImagePresentation'
 import { getCatalogProductAlt } from '@/lib/seo/imageAlt'
 import { buildProductJsonLd, buildProductMetadata } from '@/lib/seo/productSeo'
+import {
+  ArrowLabel,
+  Breadcrumbs,
+  Button,
+  Callout,
+  Card,
+  CARD_BASE,
+  cx,
+  PageHero,
+  Section,
+  SectionHeading,
+  SpecList,
+  TRUST_FACTS,
+} from '@/components/ui'
 
 const ACTIVE_FOLDER_SET = new Set<string>(INDUSTRY_ORDER)
 
@@ -102,151 +115,141 @@ export default async function CatalogSkuSizePage({
     price: pricingRows[0].price,
   })
 
+  const quoteHref = `/makeyourquote?sku=${encodeURIComponent(product.sku)}`
+  const otherSizes = sizes.filter((item) => item.slug !== selectedSize.slug)
+
   return (
-    <div className="pb-16">
+    <div>
       <StructuredData data={jsonLd} />
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <nav className="text-sm font-semibold text-muted">
-            <Link href="/" className="hover:text-brand-600">Home</Link>
-            {' / '}
-            <Link href="/catalog" className="hover:text-brand-600">Catalog</Link>
-            {' / '}
-            <Link href={industryHref} className="hover:text-brand-600">{INDUSTRY_LABELS[product.industry]}</Link>
-            {' / '}
-            <Link href={getCatalogOverviewPath(product)} className="hover:text-brand-600">{product.sku}</Link>
-            {' / '}
-            <span className="text-brand-600">{selectedSize.label}</span>
-          </nav>
-          <p className="kicker mt-6">Size Detail</p>
-          <h1 className="heading-display mt-5">{product.name}</h1>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.09em] text-accent-600">
-            {product.sku} - {selectedSize.label}
-          </p>
-          <p className="mt-4 max-w-3xl text-lg muted-text">
-            {customContent ? customContent.shortPitch : product.description}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/makeyourquote?sku=${encodeURIComponent(product.sku)}`} className="btn-primary">
-                Get a Quote
-              </Link>
-            <Link href={getCatalogOverviewPath(product)} className="btn-secondary">
+      <PageHero
+        breadcrumbs={
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Catalog', href: '/catalog' },
+              { label: INDUSTRY_LABELS[product.industry], href: industryHref },
+              { label: product.sku, href: getCatalogOverviewPath(product) },
+              { label: selectedSize.label },
+            ]}
+          />
+        }
+        eyebrow={`${product.sku} - ${selectedSize.label}`}
+        title={product.name}
+        lede={customContent ? customContent.shortPitch : product.description}
+        actions={
+          <>
+            <Button size="lg" href={quoteHref} arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={getCatalogOverviewPath(product)}>
               Back to {product.sku} Sizes
-            </Link>
+            </Button>
+          </>
+        }
+        aside={
+          <div className={cx(CARD_BASE, 'relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden')}>
+            <Image
+              src={selectedImage}
+              alt={getCatalogProductAlt(product, selectedSize.label)}
+              fill
+              priority
+              className={getCatalogImageClass(product)}
+              sizes="(max-width: 1024px) 100vw, 520px"
+            />
           </div>
-          <div className="mt-8 grid gap-3 md:grid-cols-3">
-            <div className="on-light rounded-xl bg-white p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Selected Size</p>
-              <p className="mt-1 text-lg font-black text-brand-600">{selectedSize.label}</p>
-            </div>
-            <div className="on-light rounded-xl bg-white p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Starting Price</p>
-              <p className="mt-1 text-2xl font-black tracking-[-0.03em] text-brand-600">{money(pricingRows[0].price)}</p>
-              <p className="text-sm text-muted">per case</p>
-            </div>
-            <div className="on-light rounded-xl bg-white p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Per Bag</p>
-              <p className="mt-1 text-lg font-black text-brand-600">{formatPerBag(pricingRows[0].price, pricingRows[0].label)}</p>
-            </div>
-          </div>
+        }
+        asideTone="light"
+        facts={[
+          { value: selectedSize.label, label: 'Selected size' },
+          { value: money(pricingRows[0].price), label: 'Starting price per case' },
+          { value: formatPerBag(pricingRows[0].price, pricingRows[0].label), label: 'Per bag' },
+        ]}
+      />
+
+      <Section containerClassName="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="min-w-0">
+          <SectionHeading title={`Pricing for ${selectedSize.label}`} />
+          <SpecList
+            className="mt-8"
+            rows={[
+              ...(customContent
+                ? [{ label: 'Best For', value: <span className="block text-right">{customContent.bestFor}</span> }]
+                : []),
+              { label: 'Color Options', value: <span className="block text-right">{product.colorOptions.join(', ')}</span> },
+              { label: 'Default Case Count', value: product.caseCount },
+            ]}
+          />
+          {customContent && (
+            <ul className="mt-8 grid gap-y-2.5 text-[15px] text-body">
+              {customContent.rules.slice(0, 4).map((rule) => (
+                <li key={rule} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-      </section>
 
-      <section className="section-container py-20">
-        <div className="split-panel items-start">
-          <div className="surface-card overflow-hidden rounded-[10px]">
-            <div className="relative aspect-[4/3] bg-[#FAF6F0]">
-              <Image
-                src={selectedImage}
-                alt={getCatalogProductAlt(product, selectedSize.label)}
-                width={1200}
-                height={900}
-                className={getCatalogImageClass(product)}
-                style={{ width: '100%', height: '100%' }}
-                sizes="(max-width: 1024px) 100vw, 55vw"
-              />
-            </div>
-          </div>
-
-          <div className="tonal-panel">
-            <h2 className="section-title">Pricing for {selectedSize.label}</h2>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {customContent && (
-                <div className="rounded-2xl border border-kraft-300/40 bg-white p-4 md:col-span-2">
-                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Best For</p>
-                  <p className="mt-2 text-sm leading-6 text-brand-600">{customContent.bestFor}</p>
-                </div>
-              )}
-              <div className="rounded-2xl border border-kraft-300/40 bg-white p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Color Options</p>
-                <p className="mt-1 leading-6 text-brand-600">{product.colorOptions.join(', ')}</p>
-              </div>
-              <div className="rounded-2xl border border-kraft-300/40 bg-white p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-600">Default Case Count</p>
-                <p className="mt-1 font-semibold text-brand-600">{product.caseCount}</p>
-              </div>
-            </div>
-            {customContent && (
-              <div className="mt-4 grid gap-3 md:grid-cols-2">
-                {customContent.rules.slice(0, 4).map((rule) => (
-                  <div key={rule} className="rounded-2xl border border-kraft-300/40 bg-[#F6F6F3] p-4 text-sm leading-6 text-muted">
-                    {rule}
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-kraft-400/40 bg-white">
-              <table className="min-w-full text-left text-sm">
-                <thead className="bg-brand-600 text-white">
-                  <tr>
-                    <th className="px-3 py-2">Variant</th>
-                    <th className="px-3 py-2 text-right">Per Case</th>
-                    <th className="px-3 py-2 text-right">Per Bag</th>
+        <Card className="min-w-0">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[320px] text-left text-sm">
+              <caption className="pb-3 text-left text-xs font-bold uppercase tracking-[0.08em] text-muted-text">
+                {product.sku} - {selectedSize.label}
+              </caption>
+              <thead>
+                <tr className="border-b border-line text-xs font-bold uppercase tracking-[0.08em] text-muted-text">
+                  <th scope="col" className="py-2 pr-3">Variant</th>
+                  <th scope="col" className="px-3 py-2 text-right">Per Case</th>
+                  <th scope="col" className="py-2 pl-3 text-right">Per Bag</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row, idx) => (
+                  <tr key={`${row.label}-${idx}`} className="border-t border-line first:border-t-0">
+                    <th scope="row" className="py-2.5 pr-3 font-normal text-body">{row.label}</th>
+                    <td className="px-3 py-2.5 text-right font-semibold text-ink">{money(row.price)}</td>
+                    <td className="py-2.5 pl-3 text-right font-semibold text-brand">
+                      {formatPerBag(row.price, row.label)}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {pricingRows.map((row, idx) => (
-                    <tr key={`${row.label}-${idx}`} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF6F0]'}>
-                      <td className="px-3 py-2 text-muted">{row.label}</td>
-                      <td className="px-3 py-2 text-right font-bold text-brand-600">{money(row.price)}</td>
-                      <td className="px-3 py-2 text-right font-bold text-accent-500">
-                        {formatPerBag(row.price, row.label)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/makeyourquote?sku=${encodeURIComponent(product.sku)}`} className="btn-primary">
-                  Get a Quote
-                </Link>
-              <Link href={industryHref} className="btn-secondary">
-                View {INDUSTRY_LABELS[product.industry]} Catalog
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {sizes.length > 1 && (
-        <section className="section-container pt-2">
-          <div className="tonal-panel">
-            <h2 className="section-title">Other Sizes for {product.sku}</h2>
-            <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
-              {sizes
-                .filter((item) => item.slug !== selectedSize.slug)
-                .map((item) => (
-                  <Link key={item.slug} href={getCatalogSizePath(product, item.slug)} className="surface-card rounded-2xl px-4 py-4 text-sm font-semibold text-brand-600 hover:border-accent-400/60 hover:bg-white">
-                    <p className="font-black">{item.label}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.08em] text-accent-600">View pricing</p>
-                  </Link>
                 ))}
-            </div>
+              </tbody>
+            </table>
           </div>
-        </section>
-      )}
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button href={quoteHref}>Get a price</Button>
+            <Button variant="secondary" href={industryHref}>
+              View {INDUSTRY_LABELS[product.industry]} Catalog
+            </Button>
+          </div>
+        </Card>
+      </Section>
+
+      <Section tone="white" border="y">
+        {sizes.length > 1 && (
+          <>
+            <SectionHeading title={`Other Sizes for ${product.sku}`} />
+            <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {otherSizes.map((item) => (
+                <Card key={item.slug} as="li" href={getCatalogSizePath(product, item.slug)} className="flex flex-col">
+                  <span className="break-words font-semibold text-ink">{item.label}</span>
+                  <ArrowLabel className="mt-auto pt-3 text-sm">View pricing</ArrowLabel>
+                </Card>
+              ))}
+            </ul>
+          </>
+        )}
+        <Callout
+          className={sizes.length > 1 ? 'mt-12' : undefined}
+          action={<Button href={quoteHref}>Get a price</Button>}
+        >
+          {customContent
+            ? `${TRUST_FACTS.proofFirst}. ${TRUST_FACTS.freight}.`
+            : `${TRUST_FACTS.since1955}. ${TRUST_FACTS.freight}.`}
+        </Callout>
+      </Section>
     </div>
   )
 }

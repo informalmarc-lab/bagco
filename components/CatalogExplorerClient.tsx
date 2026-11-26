@@ -7,6 +7,20 @@ import FallbackImage from '@/components/FallbackImage'
 import { getCatalogImageClass } from '@/lib/catalogImagePresentation'
 import { getCatalogProductAlt } from '@/lib/seo/imageAlt'
 import {
+  ArrowLabel,
+  Button,
+  Callout,
+  Card,
+  CARD_BASE,
+  cx,
+  Heading,
+  PageHero,
+  Section,
+  SectionHeading,
+  SpecList,
+  TextLink,
+} from '@/components/ui'
+import {
   DEFAULT_CATALOG_FILTERS,
   INDUSTRY_LABELS,
   INDUSTRY_ORDER,
@@ -191,33 +205,35 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
     })
   }
 
-  return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Catalog</p>
-          <h1 className="heading-display mt-4">Wholesale paper bag catalog</h1>
-          <p className="mt-5 max-w-2xl text-lg muted-text">
-            Filter by who you sell to, bag type, or size. Every bag shows its case count and starting price.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">
-              Get a price
-            </Link>
-            <Link href="/catalog/custom" className="btn-secondary">
-              Custom printed bags
-            </Link>
-          </div>
-        </div>
-      </section>
+  const selectClass = 'w-full min-w-0 rounded-lg px-3 py-2.5'
+  const fieldLabelClass = 'grid min-w-0 gap-1.5 text-sm font-semibold text-muted-text'
+  const checkboxLabelClass =
+    'inline-flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-ink focus-within:text-brand'
 
-      <section className="section-container py-8">
-        <div className="mb-4 lg:hidden">
-          <div className="rounded-xl border border-[#E3E3DE] bg-white p-4">
+  return (
+    <div>
+      <PageHero
+        title="Wholesale paper bag catalog"
+        lede="Filter by who you sell to, bag type, or size. Every bag shows its case count and starting price."
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href="/catalog/custom">
+              Custom printed bags
+            </Button>
+          </>
+        }
+      />
+
+      <Section padding="compact" aria-label="Catalog results">
+        <div className="mb-5 lg:hidden">
+          <div className={cx(CARD_BASE, 'p-4')}>
             <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-bold text-[#1A1A1A]">Filters</p>
-                <p className="text-sm text-muted">
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-ink">Filters</p>
+                <p className="text-sm text-muted-text">
                   {filtered.length} result{filtered.length === 1 ? '' : 's'}
                 </p>
               </div>
@@ -234,34 +250,38 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
-          <aside id="catalog-filters" className={`${showMobileFilters ? 'block' : 'hidden'} lg:sticky lg:top-24 lg:block lg:self-start`}>
-            <div className="tonal-panel p-5">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
+          <aside id="catalog-filters" className={`${showMobileFilters ? 'block' : 'hidden'} min-w-0 lg:sticky lg:top-24 lg:block lg:self-start`}>
+            <div className={cx(CARD_BASE, 'p-5')}>
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-2xl text-[#1A1A1A]">Filters</h2>
-                <button type="button" onClick={resetFilters} className="text-sm font-bold text-brand-600 underline decoration-1 underline-offset-4">
+                <h2 className="text-2xl text-ink">Filters</h2>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="min-h-[44px] px-1 text-sm font-semibold text-brand underline decoration-1 underline-offset-4 hover:text-ink"
+                >
                   Clear all
                 </button>
               </div>
 
-              <label className="mt-5 grid min-w-0 gap-1 text-sm font-semibold text-muted">
+              <label className={cx(fieldLabelClass, 'mt-4')}>
                 Search catalog
                 <input
                   type="search"
                   value={filters.search}
                   onChange={(event) => updateFilters({ search: event.target.value })}
                   placeholder="SKU, bag type, size..."
-                  className="w-full min-w-0 rounded-lg px-3 py-2.5"
+                  className={selectClass}
                 />
               </label>
 
-              <div className="mt-5 grid gap-3">
-                <label className="grid min-w-0 gap-1 text-sm font-semibold text-muted">
+              <div className="mt-4 grid gap-4">
+                <label className={fieldLabelClass}>
                   Industry
                   <select
                     value={filters.industry}
                     onChange={(event) => updateFilters({ industry: parseIndustry(event.target.value) })}
-                    className="w-full min-w-0 rounded-lg px-3 py-2.5"
+                    className={selectClass}
                   >
                     <option value="all">All Industries</option>
                     {INDUSTRY_ORDER.map((industry) => (
@@ -272,12 +292,12 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                   </select>
                 </label>
 
-                <label className="grid min-w-0 gap-1 text-sm font-semibold text-muted">
+                <label className={fieldLabelClass}>
                   Bag Type
                   <select
                     value={filters.bagType}
                     onChange={(event) => updateFilters({ bagType: event.target.value || 'all' })}
-                    className="w-full min-w-0 rounded-lg px-3 py-2.5"
+                    className={selectClass}
                   >
                     <option value="all">All Bag Types</option>
                     {options.bagTypes.map((bagType) => (
@@ -288,12 +308,12 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                   </select>
                 </label>
 
-                <label className="grid min-w-0 gap-1 text-sm font-semibold text-muted">
+                <label className={fieldLabelClass}>
                   Size
                   <select
                     value={filters.size}
                     onChange={(event) => updateFilters({ size: event.target.value || 'all' })}
-                    className="w-full min-w-0 rounded-lg px-3 py-2.5"
+                    className={selectClass}
                   >
                     <option value="all">All Sizes</option>
                     {options.sizes.map((size) => (
@@ -304,12 +324,12 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                   </select>
                 </label>
 
-                <label className="grid min-w-0 gap-1 text-sm font-semibold text-muted">
+                <label className={fieldLabelClass}>
                   Color
                   <select
                     value={filters.color}
                     onChange={(event) => updateFilters({ color: event.target.value || 'all' })}
-                    className="w-full min-w-0 rounded-lg px-3 py-2.5"
+                    className={selectClass}
                   >
                     <option value="all">All Colors</option>
                     {options.colors.map((color) => (
@@ -320,12 +340,12 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                   </select>
                 </label>
 
-                <label className="grid min-w-0 gap-1 text-sm font-semibold text-muted">
+                <label className={fieldLabelClass}>
                   Availability
                   <select
                     value={filters.availability}
                     onChange={(event) => updateFilters({ availability: parseAvailability(event.target.value) })}
-                    className="w-full min-w-0 rounded-lg px-3 py-2.5"
+                    className={selectClass}
                   >
                     <option value="all">All</option>
                     <option value="stock">In Stock</option>
@@ -334,8 +354,8 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                 </label>
               </div>
 
-              <div className="mt-4 grid gap-1 border-t border-[#E3E3DE] pt-3">
-                <label className="inline-flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-[#1A1A1A]">
+              <div className="mt-4 grid gap-1 border-t border-line pt-3">
+                <label className={checkboxLabelClass}>
                   <input
                     type="checkbox"
                     checked={filters.usaMadeOnly}
@@ -343,7 +363,7 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                   />
                   USA-Made Collection
                 </label>
-                <label className="inline-flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-[#1A1A1A]">
+                <label className={checkboxLabelClass}>
                   <input
                     type="checkbox"
                     checked={filters.seasonalOnly}
@@ -364,22 +384,17 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
           <div className="min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl text-[#1A1A1A]">
+                <Heading level={2} size="band">
                   {filtered.length} bag{filtered.length === 1 ? '' : 's'}
-                </h2>
+                </Heading>
                 <p className="sr-only" aria-live="polite">
                   {filtered.length} product{filtered.length === 1 ? '' : 's'} found.
                 </p>
               </div>
-              <Link
-                href="/makeyourquote"
-                className="font-semibold text-brand-600 underline decoration-1 underline-offset-4 hover:text-[#1A1A1A]"
-              >
-                Not sure which bag? Get a price
-              </Link>
+              <TextLink href="/makeyourquote">Not sure which bag? Get a price</TextLink>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by industry">
+            <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by industry">
               {INDUSTRY_ORDER.map((industry) => {
                 const active = filters.industry === industry
                 return (
@@ -388,10 +403,10 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                     type="button"
                     onClick={() => updateFilters({ industry: active ? 'all' : industry })}
                     aria-pressed={active}
-                    className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
+                    className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none ${
                       active
-                        ? 'border-brand-600 bg-brand-600 text-white'
-                        : 'border-[#C9C9C1] bg-white text-[#1A1A1A] hover:border-brand-600 hover:text-brand-600'
+                        ? 'border-brand bg-brand text-white'
+                        : 'border-line-strong bg-white text-ink hover:border-brand hover:text-brand'
                     }`}
                   >
                     {INDUSTRY_LABELS[industry]}
@@ -402,14 +417,14 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
 
             {activeChips.length > 0 && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="text-sm text-[#5F5F5A]">Showing:</span>
+                <span className="text-sm text-muted-text">Showing:</span>
                 {activeChips.map((chip) => (
                   <button
                     key={chip.key}
                     type="button"
                     onClick={chip.onRemove}
                     aria-label={`Remove ${chip.label} filter`}
-                    className="inline-flex min-h-[36px] items-center gap-2 rounded-full bg-[#EEF4EF] px-3 text-sm font-semibold text-brand-600 hover:bg-[#DFEAE1]"
+                    className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-transparent bg-tint-brand px-3 text-sm font-semibold text-brand hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     <span>{chip.label}</span>
                     <span aria-hidden="true">×</span>
@@ -418,125 +433,135 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="min-h-[36px] px-1 text-sm font-semibold text-[#3D3D39] underline decoration-1 underline-offset-4"
+                  className="min-h-[36px] px-1 text-sm font-semibold text-body underline decoration-1 underline-offset-4 hover:text-ink"
                 >
                   Clear all
                 </button>
               </div>
             )}
 
-            <section className="mt-6">
+            <section className="mt-6" aria-label="Bags">
               {filtered.length === 0 ? (
-                <div className="tonal-panel text-center">
-                  <h3 className="text-2xl text-[#1A1A1A]">No bags match those filters</h3>
-                  <p className="mt-2 text-[#3D3D39]">Try removing a filter or two.</p>
+                <div className={cx(CARD_BASE, 'p-8 text-center sm:p-10')}>
+                  <h3 className="text-2xl text-ink">No bags match those filters</h3>
+                  <p className="mt-2 text-body">Try removing a filter or two.</p>
                   <button type="button" onClick={resetFilters} className="btn-primary mt-5">
                     Clear filters
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                  {filtered.map((product) => {
+                <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                  {filtered.map((product, index) => {
                     const quoteOnly = isCatalogProductQuoteOnly(product)
                     const href = quoteOnly ? `/makeyourquote?sku=${encodeURIComponent(product.sku)}` : getCatalogOverviewPath(product)
                     return (
-                      <article key={product.sku} className="surface-card product-card flex h-full flex-col">
-                        <Link
-                          href={getCatalogOverviewPath(product)}
-                          className="relative block aspect-[4/3] border-b border-[#E3E3DE] bg-white"
-                          tabIndex={-1}
+                      <li key={product.sku} className="flex min-w-0">
+                        <article
+                          className={cx(
+                            CARD_BASE,
+                            'group flex w-full min-w-0 flex-col overflow-hidden transition-[border-color,box-shadow] hover:border-brand hover:shadow-card-hover motion-reduce:transition-none',
+                          )}
                         >
-                          <FallbackImage
-                            src={product.image}
-                            fallbackSrc="/images/catalog/placeholder.svg"
-                            alt={getCatalogProductAlt(product)}
-                            fill
-                            className={getCatalogImageClass(product)}
-                            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 300px"
-                          />
-                          <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                            <span
-                              className={`rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-[0.06em] ${
-                                product.availability === 'stock' ? 'bg-brand-600 text-white' : 'bg-[#1A1A1A] text-white'
-                              }`}
-                            >
-                              {product.availability === 'stock' ? 'In stock' : 'Custom print'}
+                          <Link
+                            href={getCatalogOverviewPath(product)}
+                            className="relative block aspect-[4/3] overflow-hidden border-b border-line bg-white"
+                            tabIndex={-1}
+                          >
+                            <FallbackImage
+                              src={product.image}
+                              fallbackSrc="/images/catalog/placeholder.svg"
+                              alt={getCatalogProductAlt(product)}
+                              fill
+                              priority={index === 0}
+                              className={cx(
+                                getCatalogImageClass(product),
+                                'transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none',
+                              )}
+                              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 300px"
+                            />
+                            <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                              <span
+                                className={`rounded-md px-2 py-1 text-xs font-bold ${
+                                  product.availability === 'stock' ? 'bg-brand text-white' : 'bg-surface-dark text-white'
+                                }`}
+                              >
+                                {product.availability === 'stock' ? 'In stock' : 'Custom print'}
+                              </span>
+                              {product.collections.includes('seasonal') && (
+                                <span className="rounded-md border border-line-strong bg-white px-2 py-1 text-xs font-bold text-ink">
+                                  Seasonal
+                                </span>
+                              )}
                             </span>
-                            {product.collections.includes('seasonal') && (
-                              <span className="rounded-md border border-[#C9C9C1] bg-white px-2 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#1A1A1A]">
-                                Seasonal
-                              </span>
-                            )}
-                          </span>
-                        </Link>
+                          </Link>
 
-                        <div className="flex flex-1 flex-col p-4 sm:p-5">
-                          <h3 className="text-[1.35rem] leading-tight text-[#1A1A1A]">
-                            <Link href={getCatalogOverviewPath(product)} className="hover:text-brand-600">
-                              {product.name}
-                            </Link>
-                          </h3>
-                          <p className="mt-1 text-sm text-[#5F5F5A]">
-                            SKU {product.sku} · {product.bagType}
-                          </p>
-
-                          <dl className="mt-4 space-y-1.5 text-sm text-[#3D3D39]">
-                            <div className="flex justify-between gap-4 border-b border-[#E3E3DE] pb-1.5">
-                              <dt>Sizes</dt>
-                              <dd className="text-right font-semibold text-[#1A1A1A]">
-                                {product.sizeOptions.length} size{product.sizeOptions.length === 1 ? '' : 's'}
-                              </dd>
-                            </div>
-                            <div className="flex justify-between gap-4 border-b border-[#E3E3DE] pb-1.5">
-                              <dt>Per case</dt>
-                              <dd className="text-right font-semibold text-[#1A1A1A]">{product.caseCount}</dd>
-                            </div>
-                            <div className="flex justify-between gap-4">
-                              <dt>Ships</dt>
-                              <dd className="text-right font-semibold text-[#1A1A1A]">
-                                {product.availability === 'stock' ? 'Same day' : '3-4 weeks after proof'}
-                              </dd>
-                            </div>
-                          </dl>
-
-                          <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-                            <p className="text-sm text-[#3D3D39]">
-                              from
-                              <span className="block font-display text-2xl font-extrabold leading-none text-brand-600" style={{ fontStretch: '78%' }}>
-                                {money(product.startingPrice)}
-                              </span>
-                              a case
+                          <div className="flex flex-1 flex-col p-5 sm:p-6">
+                            <h3 className="break-words text-2xl leading-tight text-ink">
+                              <Link
+                                href={getCatalogOverviewPath(product)}
+                                className="hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                              >
+                                {product.name}
+                              </Link>
+                            </h3>
+                            <p className="mt-1 text-sm text-muted-text">
+                              SKU {product.sku} · {product.bagType}
                             </p>
-                            <Link href={href} className="btn-primary px-4" aria-label={`${quoteOnly ? 'Get a quote for' : 'See sizes and prices for'} ${product.name}`}>
-                              {quoteOnly ? 'Get a quote' : 'See sizes'}
-                            </Link>
+
+                            <SpecList
+                              className="mt-4"
+                              rows={[
+                                {
+                                  label: 'Sizes',
+                                  value: `${product.sizeOptions.length} size${product.sizeOptions.length === 1 ? '' : 's'}`,
+                                },
+                                { label: 'Per case', value: product.caseCount },
+                                {
+                                  label: 'Ships',
+                                  value: product.availability === 'stock' ? 'Same day' : '3-4 weeks after proof',
+                                },
+                              ]}
+                            />
+
+                            <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-5">
+                              <p className="text-sm text-body">
+                                from
+                                <span className="block font-display text-2xl font-extrabold leading-none text-brand" style={{ fontStretch: '78%' }}>
+                                  {money(product.startingPrice)}
+                                </span>
+                                a case
+                              </p>
+                              <Link href={href} className="btn-primary px-4" aria-label={`${quoteOnly ? 'Get a quote for' : 'See sizes and prices for'} ${product.name}`}>
+                                {quoteOnly ? 'Get a quote' : 'See sizes'}
+                              </Link>
+                            </div>
                           </div>
-                        </div>
-                      </article>
+                        </article>
+                      </li>
                     )
                   })}
-                </div>
+                </ul>
               )}
             </section>
-
-            <div className="mt-12 border-t border-[#E3E3DE] pt-8">
-              <h2 className="text-2xl text-[#1A1A1A]">Browse by who you sell to</h2>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {BUYER_PATHS.map((path) => (
-                  <Link
-                    key={path.href}
-                    href={path.href}
-                    className="rounded-xl border border-[#E3E3DE] bg-white p-4 hover:border-brand-600"
-                  >
-                    <p className="font-bold text-[#1A1A1A]">{path.title}</p>
-                    <p className="mt-1 text-sm leading-6 text-[#3D3D39]">{path.detail}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
-      </section>
+      </Section>
+
+      <Section tone="white" border="top">
+        <SectionHeading title="Browse by who you sell to" />
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {BUYER_PATHS.map((path) => (
+            <Card key={path.href} as="li" href={path.href} className="flex flex-col">
+              <h3 className="text-2xl text-ink">{path.title}</h3>
+              <p className="mt-2 text-body">{path.detail}</p>
+              <ArrowLabel className="mt-auto pt-5">See bags</ArrowLabel>
+            </Card>
+          ))}
+        </ul>
+        <Callout className="mt-12" action={<Button href="/makeyourquote">Get a price</Button>}>
+          Pick a size, quantity, and number of colors. The quote tool shows your price right away.
+        </Callout>
+      </Section>
     </div>
   )
 }

@@ -6,6 +6,8 @@ import { money } from '@/lib/catalogProducts'
 import { getAllRetailProducts, getRetailStartingPrice } from '@/lib/retailCatalog'
 import { getRetailProductAlt } from '@/lib/seo/imageAlt'
 import { buildPageMetadata } from '@/lib/seo/pageMetadata'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { Breadcrumbs, Button, Callout, CARD_BASE, cx, Heading, PageHero, Section, SpecList } from '@/components/ui'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Wholesale Retail Bags',
@@ -20,75 +22,93 @@ export default function RetailBagsPage() {
   const startingPrice = getRetailStartingPrice()
 
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <Link href="/catalog" className="btn-secondary">Back to Catalog</Link>
-          <p className="kicker mt-6">Retail Bags</p>
-          <h1 className="heading-display mt-5">Wholesale Retail Checkout Bags</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            Stocked checkout bag options for convenience stores, gift shops, and everyday retail counters with clear
-            case pricing and shipping breakpoints.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <span className="rounded-full bg-white px-3 py-2 text-sm font-black text-brand-600">
-              Starting at {money(startingPrice)} / case
-            </span>
-            <span className="rounded-full bg-white px-3 py-2 text-sm font-black text-brand-600">
-              Free shipping on 2+ cases
-            </span>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        breadcrumbs={<Breadcrumbs items={[{ label: 'Catalog', href: '/catalog' }, { label: 'Retail Bags' }]} />}
+        title="Wholesale Retail Checkout Bags"
+        lede="Stocked checkout bag options for convenience stores, gift shops, and everyday retail counters with clear case pricing and shipping breakpoints."
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+        note={
+          <>
+            Starting at {money(startingPrice)} / case · Free shipping on 2+ cases
+          </>
+        }
+      />
 
-      <section className="section-container py-20">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {products.map((product) => (
-            <article key={product.slug} className="surface-card product-card flex h-full flex-col">
-              <Link href={`/catalog/retail-bags/${product.slug}`} className="relative block aspect-[4/3] bg-[#FAF6F0]">
-                <FallbackImage
-                  src={product.image}
-                  fallbackSrc="/images/catalog/placeholder.svg"
-                  alt={getRetailProductAlt(product)}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                />
-              </Link>
+      <Section aria-label="Retail bags">
+        <ul className="grid grid-cols-1 gap-6">
+          {products.map((product, index) => (
+            <li key={product.slug} className="min-w-0">
+              <article
+                className={cx(
+                  CARD_BASE,
+                  'group grid grid-cols-1 overflow-hidden transition-[border-color,box-shadow] hover:border-brand hover:shadow-card-hover motion-reduce:transition-none md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]',
+                )}
+              >
+                <Link
+                  href={`/catalog/retail-bags/${product.slug}`}
+                  className="relative block aspect-[4/3] overflow-hidden border-b border-line bg-white md:aspect-auto md:min-h-[320px] md:border-b-0 md:border-r"
+                  tabIndex={-1}
+                >
+                  <FallbackImage
+                    src={product.image}
+                    fallbackSrc="/images/catalog/placeholder.svg"
+                    alt={getRetailProductAlt(product)}
+                    fill
+                    priority={index === 0}
+                    className="absolute inset-0 object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    sizes="(max-width: 768px) 100vw, 600px"
+                  />
+                </Link>
 
-              <div className="flex flex-1 flex-col p-4">
-                <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">SKU {product.sku}</p>
-                <h2 className="mt-2 font-serif text-xl text-ink">
-                  <Link href={`/catalog/retail-bags/${product.slug}`} className="hover:text-accent-500">
-                    {product.name}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-sm text-muted">{product.description}</p>
-                <div className="mt-3 space-y-1 text-sm text-muted">
-                  {product.variants.map((variant) => (
-                    <p key={variant.slug}>
-                      <span className="font-semibold text-brand-600">{variant.label}:</span>{' '}
-                      {variant.caseCount.toLocaleString('en-US')}/case at {money(variant.price)}
-                    </p>
-                  ))}
+                <div className="flex min-w-0 flex-col p-6 md:p-8">
+                  <p className="text-sm font-semibold text-muted-text">SKU {product.sku}</p>
+                  <Heading level={2} size="band" className="mt-2 break-words">
+                    <Link
+                      href={`/catalog/retail-bags/${product.slug}`}
+                      className="hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      {product.name}
+                    </Link>
+                  </Heading>
+                  <p className="mt-3 text-body">{product.description}</p>
+                  <SpecList
+                    className="mt-5"
+                    rows={product.variants.map((variant) => ({
+                      label: variant.label,
+                      value: `${variant.caseCount.toLocaleString('en-US')}/case at ${money(variant.price)}`,
+                    }))}
+                  />
+                  <p className="mt-5 text-sm text-body">
+                    From{' '}
+                    <span className="font-display text-2xl font-extrabold text-brand" style={{ fontStretch: '78%' }}>
+                      {money(Math.min(...product.variants.map((variant) => variant.price)))}
+                    </span>{' '}
+                    / case
+                  </p>
+                  <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                    <Button href={`/catalog/retail-bags/${product.slug}`} arrow>
+                      View product
+                    </Button>
+                  </div>
                 </div>
-                <p className="mt-2 product-card-price">From {money(Math.min(...product.variants.map((variant) => variant.price)))} / case</p>
-                <div className="mt-auto flex flex-wrap gap-2 pt-5">
-                  <Link href={`/catalog/retail-bags/${product.slug}`} className="btn-primary">
-                    View Product
-                  </Link>
-                  <Link href="/makeyourquote" className="btn-secondary">
-                    Build a Quote
-                  </Link>
-                </div>
-              </div>
-            </article>
+              </article>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </Section>
 
       <RelatedIndustryLinks
-        title="Related retail and smoke shop bag pages."
+        title="Related retail and smoke shop bag pages"
         intro="Use these industry pages when you want buying guidance for specific retail environments before choosing a checkout bag SKU."
         links={[
           {
@@ -102,7 +122,21 @@ export default function RetailBagsPage() {
             description: 'Compare a specialty retail bag program with discreet paper and add-on packaging options.',
           },
         ]}
-      />
+      >
+        <Callout
+          className="mt-12"
+          action={
+            <div className="flex flex-wrap gap-3">
+              <Button href="/makeyourquote">Get a price</Button>
+              <Button variant="secondary" href={contactTextHref}>
+                Text {contactPhone}
+              </Button>
+            </div>
+          }
+        >
+          Not sure which bag? Text us or get a price online.
+        </Callout>
+      </RelatedIndustryLinks>
     </div>
   )
 }

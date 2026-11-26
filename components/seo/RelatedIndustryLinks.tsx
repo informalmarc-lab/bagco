@@ -1,4 +1,5 @@
-import Link from 'next/link'
+import type { ReactNode } from 'react'
+import { ArrowLabel, Card, Section, SectionHeading } from '@/components/ui'
 
 type RelatedIndustryLink = {
   href: string
@@ -10,35 +11,33 @@ type RelatedIndustryLinksProps = {
   title: string
   intro: string
   links: RelatedIndustryLink[]
+  /** Optional closing content under the cards (usually a <Callout> to /makeyourquote). */
+  children?: ReactNode
+  /** white (default, hairline on top) or cream, so pages can keep sections alternating. */
+  tone?: 'white' | 'cream'
 }
 
+/** "Related pages" link cards in the homepage pattern: white section, hairline on top, flat cards with an arrow label. */
 export default function RelatedIndustryLinks({
   title,
   intro,
   links,
+  children,
+  tone = 'white',
 }: RelatedIndustryLinksProps) {
   return (
-    <section className="section-container pt-2">
-      <div className="border-t border-[#E3E3DE] pt-10">
-        <h2 className="section-title">{title}</h2>
-        <p className="mt-3 max-w-3xl text-lg muted-text">{intro}</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="group rounded-xl border border-[#E3E3DE] bg-white p-5 hover:border-[#1E4D2B]"
-            >
-              <h3 className="text-xl text-[#1A1A1A]">{link.label}</h3>
-              <p className="mt-2 text-[#3D3D39]">{link.description}</p>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#1E4D2B]">
-                View
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section tone={tone} border={tone === 'white' ? 'top' : 'none'}>
+      <SectionHeading title={title} lede={intro} />
+      <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {links.map((link) => (
+          <Card key={link.href} as="li" href={link.href} className="flex flex-col">
+            <h3 className="text-2xl text-ink">{link.label}</h3>
+            <p className="mt-2 text-body">{link.description}</p>
+            <ArrowLabel className="mt-auto pt-5">View</ArrowLabel>
+          </Card>
+        ))}
+      </ul>
+      {children}
+    </Section>
   )
 }

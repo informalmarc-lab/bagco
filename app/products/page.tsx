@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import Image from 'next/image'
 import { getAllCatalogProducts, getCatalogOverviewPath, INDUSTRY_LABELS, money } from '@/lib/catalogProducts'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
+import { getCatalogImageClass } from '@/lib/catalogImagePresentation'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { ArrowLabel, Button, Callout, Card, cx, PageHero, Section, SectionHeading } from '@/components/ui'
 
 export const metadata: Metadata = buildMetaWithCanonical({
   title: 'Paper Bag Product Catalog | Bag Supply Co',
@@ -18,67 +20,76 @@ export default function ProductsIndexPage() {
   )
 
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Product Directory</p>
-          <h1 className="heading-display mt-5">All Product Designs</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            Browse every catalog design by SKU with pricing anchors and direct quote actions.
-          </p>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        title="All Product Designs"
+        lede="Browse every catalog design by SKU with pricing anchors and direct quote actions."
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+      />
 
-      <section className="section-container py-20">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {products.map((product) => (
-            <article key={product.slug} className="surface-card product-card">
-              <Link href={getCatalogOverviewPath(product)} className="relative block aspect-[4/3] bg-[#FAF6F0]">
+      <Section aria-label="Product designs">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {products.map((product, index) => (
+            <Card
+              key={product.slug}
+              as="li"
+              href={getCatalogOverviewPath(product)}
+              padding="none"
+              className="flex flex-col overflow-hidden"
+            >
+              <span className="relative block aspect-[4/3] overflow-hidden border-b border-line bg-white">
                 <Image
                   src={product.image}
                   alt={`${product.name} bag product image`}
                   fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  priority={index === 0}
+                  className={cx(
+                    getCatalogImageClass(product),
+                    'transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none',
+                  )}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 380px"
                 />
-              </Link>
-              <div className="p-4">
-                <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">
+              </span>
+              <span className="flex flex-1 flex-col p-5 sm:p-6">
+                <span className="text-sm font-semibold text-muted-text">
                   {INDUSTRY_LABELS[product.industry]} | SKU {product.sku}
-                </p>
-                <h2 className="mt-2 font-serif text-lg text-ink">{product.name}</h2>
-                <p className="mt-1 product-card-price">From {money(product.startingPrice)}/case</p>
-                <Link href={getCatalogOverviewPath(product)} className="btn-secondary mt-4">
-                  View Product
-                </Link>
-              </div>
-            </article>
+                </span>
+                <h2 className="mt-1 break-words text-2xl leading-tight text-ink">{product.name}</h2>
+                <span className="mt-2 text-sm text-body">
+                  From <span className="font-semibold text-brand">{money(product.startingPrice)}/case</span>
+                </span>
+                <ArrowLabel className="mt-auto pt-5">View Product</ArrowLabel>
+              </span>
+            </Card>
           ))}
-        </div>
-      </section>
+        </ul>
+      </Section>
 
-      <section className="section-container py-20">
-        <div className="tonal-panel">
-          <h2 className="section-title text-2xl md:text-3xl">All Bags (Plain Text)</h2>
-          <p className="mt-2 text-sm text-muted">
-            Copy or download the full list in plain text for quick sharing.
-          </p>
-          <div className="mt-5 grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
-            <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap rounded-2xl border border-kraft-400/40 bg-white p-4 text-sm font-mono text-brand-600">
-              {bagLines.join('\n')}
-            </pre>
-            <div className="grid content-start gap-3">
-              <p className="text-sm text-muted">
-                Direct text file link:
-              </p>
-              <a href="/bags.txt" className="btn-secondary w-fit">
-                Download Plain Text
-              </a>
-            </div>
-          </div>
+      <Section tone="white" border="y" containerClassName="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div className="min-w-0">
+          <SectionHeading title="All Bags (Plain Text)" lede="Copy or download the full list in plain text for quick sharing." />
+          <p className="mt-6 text-sm text-muted-text">Direct text file link:</p>
+          {/* Plain <a> (not next/link): /bags.txt is a static file, not a page. */}
+          <a href="/bags.txt" className="btn-secondary mt-3 w-fit">
+            Download Plain Text
+          </a>
         </div>
-      </section>
+        <pre className="max-h-[420px] min-w-0 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-surface-cream p-5 font-sans text-sm leading-relaxed text-body">
+          {bagLines.join('\n')}
+        </pre>
+        <Callout className="lg:col-span-2" action={<Button href="/makeyourquote">Get a price</Button>}>
+          Pick a size, quantity, and number of colors. The quote tool shows your price right away.
+        </Callout>
+      </Section>
     </div>
   )
 }
-

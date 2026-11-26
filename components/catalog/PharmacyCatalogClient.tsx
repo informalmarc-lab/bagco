@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import type { PharmacyCatalogImages, PharmacyImage } from '@/lib/catalogImages'
+import { CARD_BASE, CARD_LINK, cx, Section, SectionHeading } from '@/components/ui'
 
 const PRODUCT_INFO = {
   ty: {
@@ -50,11 +51,24 @@ type PharmacyCatalogClientProps = {
   images: PharmacyCatalogImages
 }
 
-function getPharmacyImageAlt(type: 'ty' | 'gs' | 'plastic-gs', name: string) {
+const DESIGN_LABEL: Record<'ty' | 'gs' | 'plastic-gs', string> = {
+  ty: 'TY (thank you) design',
+  gs: 'GS design',
+  'plastic-gs': 'GS design',
+}
+
+/** Overview page for each design (/catalog/[folder]/[sku]), where every size has its own price page. */
+const OVERVIEW_HREF: Record<'ty' | 'gs' | 'plastic-gs', string> = {
+  ty: '/catalog/pharmacy/ty',
+  gs: '/catalog/pharmacy/gs',
+  'plastic-gs': '/catalog/pharmacy/pfcgsp',
+}
+
+function getPharmacyImageAlt(type: 'ty' | 'gs' | 'plastic-gs', index: number) {
   if (type === 'plastic-gs') {
-    return `${name}, white plastic pharmacy bag`
+    return `White plastic pharmacy bag, ${DESIGN_LABEL[type]}, photo ${index + 1}`
   }
-  return `${name}, white paper pharmacy bag`
+  return `White paper pharmacy bag, ${DESIGN_LABEL[type]}, photo ${index + 1}`
 }
 
 export default function PharmacyCatalogClient({ images }: PharmacyCatalogClientProps) {
@@ -76,78 +90,105 @@ export default function PharmacyCatalogClient({ images }: PharmacyCatalogClientP
     }
   }, [selected])
 
-  const renderSection = (type: 'ty' | 'gs' | 'plastic-gs') => {
+  const renderSection = (type: 'ty' | 'gs' | 'plastic-gs', tone: 'cream' | 'white') => {
     const info = PRODUCT_INFO[type]
     const list = images[type]
 
     return (
-      <section key={type} className="section-container py-20 md:py-24">
-        <div className="tonal-panel">
-          <h2 className="font-serif text-3xl tracking-[-0.01em] text-ink">{info.title} for wholesale pharmacy ordering</h2>
-          <p className="mt-2 muted-text">{info.description}</p>
+      <Section key={type} tone={tone} border={tone === 'white' ? 'y' : 'none'} aria-labelledby={`pharmacy-${type}`}>
+        <SectionHeading
+          id={`pharmacy-${type}`}
+          title={`${info.title} for wholesale pharmacy ordering`}
+          lede={info.description}
+          action={{ href: OVERVIEW_HREF[type], label: 'See every size' }}
+        />
 
-          {list.length > 0 && (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {list.map((img) => (
+        {list.length > 0 && (
+          <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {list.map((img, index) => (
+              <li key={img.src} className="min-w-0">
                 <button
-                  key={img.src}
                   type="button"
                   onClick={() => setSelected(img)}
-                  className="surface-card overflow-hidden rounded-2xl"
+                  aria-label={`View larger: ${getPharmacyImageAlt(type, index)}`}
+                  className={cx(CARD_BASE, CARD_LINK, 'block w-full overflow-hidden')}
                 >
-                  <div className="relative aspect-square bg-[#FAF6F0]">
+                  <span className="relative block aspect-square bg-white">
                     <Image
                       src={img.src}
-                      alt={getPharmacyImageAlt(type, img.name)}
-                      width={1200}
-                      height={1200}
-                      loading="lazy"
-                      className="object-cover"
-                      style={{ width: '100%', height: '100%' }}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                      alt={getPharmacyImageAlt(type, index)}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                      sizes="(max-width: 1024px) 50vw, 280px"
                     />
-                  </div>
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-2 right-2 rounded-md bg-white px-2 py-1 text-xs font-bold text-ink"
+                    >
+                      + Zoom
+                    </span>
+                  </span>
                 </button>
-              ))}
-            </div>
-          )}
-
-          <div className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {info.sizes.map((size) => (
-              <div key={size.id} className="surface-card rounded-2xl p-4 text-sm">
-                <p className="font-black text-brand-600">#{size.id}</p>
-                <p className="mt-1 text-muted">{size.dims}</p>
-                <p className="text-muted">{size.qty}</p>
-                <p className="mt-2 font-black text-brand-600">{size.price} / case</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
+        )}
+
+        <div className={cx(CARD_BASE, 'mt-8 overflow-x-auto')}>
+          <table className="w-full min-w-[480px] text-left text-sm">
+            <caption className="sr-only">{info.title}: sizes, case quantities, and price per case</caption>
+            <thead>
+              <tr className="border-b border-line text-xs font-bold uppercase tracking-[0.08em] text-muted-text">
+                <th scope="col" className="px-5 py-3">Size</th>
+                <th scope="col" className="px-5 py-3">Dimensions</th>
+                <th scope="col" className="px-5 py-3">Case</th>
+                <th scope="col" className="px-5 py-3 text-right">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {info.sizes.map((size) => (
+                <tr key={size.id} className="border-t border-line first:border-t-0">
+                  <th scope="row" className="px-5 py-3 font-display text-xl font-extrabold text-ink" style={{ fontStretch: '78%' }}>
+                    #{size.id}
+                  </th>
+                  <td className="px-5 py-3 text-body">{size.dims}</td>
+                  <td className="px-5 py-3 text-body">{size.qty}</td>
+                  <td className="whitespace-nowrap px-5 py-3 text-right font-semibold text-brand">{size.price} / case</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </section>
+      </Section>
     )
   }
 
   return (
     <>
-      {renderSection('ty')}
-      {renderSection('gs')}
-      {renderSection('plastic-gs')}
+      {renderSection('ty', 'cream')}
+      {renderSection('gs', 'white')}
+      {renderSection('plastic-gs', 'cream')}
 
       {selected && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-600/85 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Larger photo"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4"
           onClick={(event) => {
             if (event.target === event.currentTarget) setSelected(null)
           }}
         >
           <button
             type="button"
-            className="absolute right-4 top-4 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-sm font-bold text-white"
+            // eslint-disable-next-line jsx-a11y/no-autofocus
+            autoFocus
+            className="absolute right-4 top-4 z-10 min-h-[44px] rounded-lg border border-white/25 bg-black/40 px-4 text-sm font-bold text-white hover:bg-black/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             onClick={() => setSelected(null)}
           >
             Close
           </button>
-          <div className="relative h-[86vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/20 bg-black/30">
+          <div className="relative h-[86vh] w-full max-w-6xl overflow-hidden rounded-xl border border-white/15 bg-black/30">
             <Image src={selected.src} alt={selected.name} fill className="object-contain" sizes="100vw" unoptimized />
           </div>
         </div>
