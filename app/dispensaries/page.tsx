@@ -157,7 +157,7 @@ export default function DispensariesLandingPage() {
           lede="Choose from 24 stock inks, or match your brand color for a one-time ink charge."
           action={{ href: '/catalog/custom', label: 'See every custom size' }}
         />
-        <ul className="mt-10 grid gap-5 sm:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {customProducts.map((product) => {
             const level = printLevels[product.sku] || { title: product.colorOptions[0] || 'Custom print', detail: '' }
             return (

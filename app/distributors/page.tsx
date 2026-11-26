@@ -341,7 +341,7 @@ export default function DistributorsPage() {
         />
 
         <details className={cx(CARD_BASE, 'group mt-10 overflow-hidden')}>
-          <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand sm:px-6 [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand sm:px-6 summary-plain">
             <span className="text-lg font-bold text-ink">View Pallet Pricing</span>
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand">
               Expand table

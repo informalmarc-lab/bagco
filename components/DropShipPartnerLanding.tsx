@@ -259,6 +259,7 @@ const faqs = [
 export default function DropShipPartnerLanding() {
   const [heroVisible, setHeroVisible] = useState(false)
   const [timelineStep, setTimelineStep] = useState(0)
+  const [hasScrolled, setHasScrolled] = useState(false)
 
   const sectionPromise = useRevealOnScroll<HTMLElement>()
   const sectionPillars = useRevealOnScroll<HTMLElement>()
@@ -284,31 +285,54 @@ export default function DropShipPartnerLanding() {
     return () => timers.forEach((timer) => window.clearTimeout(timer))
   }, [sectionTimeline.isVisible, timelineStep])
 
+  useEffect(() => {
+    const onScroll = () => setHasScrolled(window.scrollY > 50)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <div>
-      <PageHero
-        eyebrow="Drop Ship Partner Program"
-        title={<RevealWords text="You Sell. We Ship. Your Brand Gets the Credit." isVisible={heroVisible} />}
-        lede="BagSupplyCo powers drop ship programs for pharmacies, dispensaries, veterinary clinics, wineries, event companies, and retailers of every kind — completely behind the scenes."
-        actions={
-          <>
-            {/* Plain <a>: this is an API route that returns the application file, not a page. */}
-            <a href="/api/partners/dropship-application" className="btn-primary min-h-[54px] px-7 text-[17px]">
-              Download Partner Application
-            </a>
-            <Button size="lg" variant="secondary" href="mailto:dropship@bagsupplyco.com">
-              dropship@bagsupplyco.com
-            </Button>
-          </>
-        }
-        note={
-          <>
-            {/* Unverified claim kept from the existing copy; see .redesign-notes/industry.md. */}
-            Trusted by pharmacies, dispensaries, veterinary clinics, and retailers across 40+ states. No contracts.
-            No minimums. No complexity. Just a supplier that shows up for you every time.
-          </>
-        }
-      />
+      <div className="relative">
+        <PageHero
+          eyebrow="Drop Ship Partner Program"
+          title={<RevealWords text="You Sell. We Ship. Your Brand Gets the Credit." isVisible={heroVisible} />}
+          lede="BagSupplyCo powers drop ship programs for pharmacies, dispensaries, veterinary clinics, wineries, event companies, and retailers of every kind — completely behind the scenes."
+          actions={
+            <>
+              {/* Plain <a>: this is an API route that returns the application file, not a page. */}
+              <a href="/api/partners/dropship-application" className="btn-primary min-h-[54px] px-7 text-[17px]">
+                Download Partner Application
+              </a>
+              <Button size="lg" variant="secondary" href="mailto:dropship@bagsupplyco.com">
+                dropship@bagsupplyco.com
+              </Button>
+            </>
+          }
+          note={
+            <>
+              {/* Unverified claim kept from the existing copy; see .redesign-notes/industry.md. */}
+              Trusted by pharmacies, dispensaries, veterinary clinics, and retailers across 40+ states. No contracts.
+              No minimums. No complexity. Just a supplier that shows up for you every time.
+            </>
+          }
+        />
+        {/* Scroll cue (decorative; logic kept from the original). Desktop only so it never overlaps the hero copy,
+            and it only bounces for motion-safe users. */}
+        <div
+          aria-hidden="true"
+          className={cx(
+            'pointer-events-none absolute bottom-2 left-1/2 hidden -translate-x-1/2 text-center text-white transition-opacity duration-300 motion-reduce:transition-none lg:block [html.a11y-high-contrast_&]:text-ink',
+            hasScrolled ? 'opacity-0' : 'opacity-70 motion-safe:animate-bounce [html.a11y-reduce-motion_&]:animate-none',
+          )}
+        >
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em]">Scroll</p>
+          <div className="mx-auto mt-1 h-8 w-5 rounded-full border border-current p-1">
+            <span className="block h-2 w-2 rounded-full bg-current" />
+          </div>
+        </div>
+      </div>
 
       <section ref={sectionPromise.ref}>
         <div className="section-container grid grid-cols-1 gap-8 py-16 md:grid-cols-2 md:gap-14 md:py-24">

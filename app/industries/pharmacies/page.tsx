@@ -75,6 +75,7 @@ export default function PharmaciesIndustryPage() {
       <StructuredData data={buildFaqJsonLd(faqItems)} />
       <PageHero
         eyebrow="Pharmacy Programs"
+        titleSize="section"
         title="Pharmacy bag programs built for independent counters that need stock now and branded carry-out later."
         lede="Keep prescription pickup moving with stocked paper pharmacy bags, then layer in custom print when you are ready to tighten up patient-facing branding across your locations."
         actions={

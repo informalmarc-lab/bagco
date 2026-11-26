@@ -45,7 +45,7 @@ export default function DropShipPartnerLayout({ children }: { children: React.Re
           display: none;
         }
 
-        body.dropship-partner-page footer .section-container > .rounded-3xl {
+        body.dropship-partner-page footer .footer-cta {
           display: none;
         }
 

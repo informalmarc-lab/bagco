@@ -72,6 +72,7 @@ export default function SmokeShopsIndustryPage() {
       <StructuredData data={buildFaqJsonLd(faqItems)} />
       <PageHero
         eyebrow="Smoke Shop Programs"
+        titleSize="section"
         title="Stocked dispensary style paper bags for smoke shops that need discreet carryout fast."
         lede="Give your front counter a cleaner paper handoff with stocked bag designs built for smoke shops, vape counters, and specialty retailers. The lineup stays simple: 15 designs, two proven sizes, and predictable case pricing."
         actions={
@@ -174,7 +175,7 @@ export default function SmokeShopsIndustryPage() {
               image={{ src: product.image, alt: getCatalogProductAlt(product) }}
               title={product.name}
               meta={`SKU ${product.sku}`}
-              details={[product.sizeOptions.join(' / ')]}
+              details={[product.caseCount, product.sizeOptions.join(' / ')]}
               price={`From ${money(product.startingPrice)} / case`}
               cta="View product"
             />
