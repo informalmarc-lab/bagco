@@ -10,6 +10,8 @@ type PageHeroProps = {
   /** Optional small label above the H1. The homepage has none; use only when it adds information. */
   eyebrow?: ReactNode
   lede?: ReactNode
+  /** Short block under the lede, before the actions (e.g. a TrustList or a 3-item list). Not for buttons. */
+  meta?: ReactNode
   /** Usually <Button size="lg" href="/makeyourquote" arrow>Get a price</Button> + <Button size="lg" variant="secondary" ...>. */
   actions?: ReactNode
   /** Microcopy under the actions. */
@@ -23,6 +25,14 @@ type PageHeroProps = {
   /** Facts row along the bottom (only true facts). */
   facts?: Fact[]
   titleId?: string
+  /**
+   * Heading scale for the H1. page (default) = 40 -> 48 -> 60px, max 22ch. For very long H1s that must stay word for
+   * word (they wrap to 5-6 lines at "page"): section = 36 -> 48px, band = 30 -> 36px, both at max 30ch.
+   * Prefer the default; use the smaller sizes only for H1s of roughly 60+ characters.
+   */
+  titleSize?: 'page' | 'section' | 'band'
+  /** Extra classes for the H1 (spacing, text-balance). Don't use it to set a new font size. */
+  titleClassName?: string
   className?: string
 }
 
@@ -35,6 +45,7 @@ export default function PageHero({
   title,
   eyebrow,
   lede,
+  meta,
   actions,
   note,
   breadcrumbs,
@@ -42,6 +53,8 @@ export default function PageHero({
   asideTone = 'dark',
   facts,
   titleId,
+  titleSize = 'page',
+  titleClassName,
   className,
 }: PageHeroProps) {
   return (
@@ -55,10 +68,17 @@ export default function PageHero({
         <div className="min-w-0">
           {breadcrumbs ? <div className="mb-6">{breadcrumbs}</div> : null}
           {eyebrow ? <Eyebrow className="mb-4">{eyebrow}</Eyebrow> : null}
-          <Heading level={1} size="page" tone="inherit" id={titleId} className="max-w-[22ch]">
+          <Heading
+            level={1}
+            size={titleSize}
+            tone="inherit"
+            id={titleId}
+            className={cx(titleSize === 'page' ? 'max-w-[22ch]' : 'max-w-[30ch] leading-[0.98]', titleClassName)}
+          >
             {title}
           </Heading>
           {lede ? <p className="muted-text mt-6 max-w-[34rem] text-lg leading-relaxed">{lede}</p> : null}
+          {meta ? <div className="mt-6">{meta}</div> : null}
           {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
           {note ? <p className="muted-text mt-5 text-sm">{note}</p> : null}
         </div>

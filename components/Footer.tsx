@@ -46,7 +46,8 @@ export default function Footer() {
   return (
     <footer className="edge-serrated-top print-hide bg-brand-600 text-white">
       <div className="section-container py-14 md:py-20">
-        <div className="grid items-end gap-8 border-b border-white/15 pb-12 lg:grid-cols-[1.4fr_1fr]">
+        {/* footer-cta: stable hook for pages that hide the closing band (app/partners/dropship/layout.tsx). */}
+        <div className="footer-cta grid items-end gap-8 border-b border-white/15 pb-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2
               className="font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.02em] text-white md:text-6xl"

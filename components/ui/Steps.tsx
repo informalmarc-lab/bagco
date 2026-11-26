@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import Heading from './Heading'
 import { cx } from './cx'
 
-export type Step = { title: ReactNode; detail: ReactNode }
+/** `detail` is optional: a title-only step renders no empty <p>. */
+export type Step = { title: ReactNode; detail?: ReactNode }
 
 type StepsProps = {
   steps: Step[]
@@ -32,7 +33,7 @@ export default function Steps({ steps, columns = 3, numberSize = 'lg', reveal = 
           <Heading level={headingLevel} size="step" className="mt-3">
             {step.title}
           </Heading>
-          <p className="mt-2 max-w-sm text-body">{step.detail}</p>
+          {step.detail ? <p className="mt-2 max-w-sm text-body">{step.detail}</p> : null}
         </li>
       ))}
     </ol>

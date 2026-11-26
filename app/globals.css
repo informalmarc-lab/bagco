@@ -393,6 +393,27 @@ html.a11y-high-contrast [class*='text-accent-'] {
   .muted-text {
     color: rgb(var(--muted-rgb));
   }
+
+  /* Display-face value on a non-heading element (stat values, big numbers): Archivo 800 at the homepage's 78% width.
+     Tailwind 3 has no font-stretch utility, so this replaces inline style={{ fontStretch: '78%' }}. */
+  .display-value {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-weight: 800;
+    font-stretch: 78%;
+  }
+
+  .font-stretch-display {
+    font-stretch: 78%;
+  }
+
+  /* <summary> without the browser's disclosure triangle (custom +/chevron toggles). */
+  .summary-plain {
+    list-style: none;
+  }
+
+  .summary-plain::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @layer components {

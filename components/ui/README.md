@@ -8,6 +8,7 @@ import { PageHero, Section, SectionHeading, Button, Steps, FaqAccordion, Callout
 ```
 
 All of them are server components (no `'use client'`, no hooks), so they also work inside client components.
+The one exception is `Lightbox` (client component: focus trap); importing it from the barrel is still fine in server files.
 None of them contain copy or data: text, prices and links come in as props.
 
 ## Tokens
@@ -145,6 +146,20 @@ Props: `href?` (whole card is the link: green border + `shadow-card-hover` on ho
 `as?: 'div'|'li'|'article'`, `padding?: 'md'|'none'` (`p-5 sm:p-6`), `className?`. Base `rounded-xl border border-line bg-white`.
 `CARD_BASE` and `CARD_LINK` class strings are exported for custom layouts.
 
+```tsx
+// Option / toggle cards (quote configurator). Pair with aria-pressed or a native radio so state isn't colour-only.
+<button aria-pressed={on} className={cx(CARD_SELECTABLE.base, on ? CARD_SELECTABLE.selected : CARD_SELECTABLE.idle, 'p-4')}>…</button>
+
+// Stretched link: only the title is the link (short link names on index pages); the whole card stays clickable.
+<article className={cx(CARD_BASE, CARD_STRETCHED.card, 'p-5 sm:p-6')}>
+  <h2><Link href={href} className={CARD_STRETCHED.link}>{title}</Link></h2>
+  …other links inside need `relative z-10`
+</article>
+```
+`CARD_SELECTABLE`: `{ base, selected, idle }` (selected = `border-brand bg-tint-brand ring-1 ring-brand`; idle = `border-line`,
+hover green border + `shadow-card-hover`; keyboard focus ring via `has-[:focus-visible]`).
+`CARD_STRETCHED`: `{ card, link }` (`link` adds an `after:inset-0` overlay; hover border and focus ring sit on the card).
+
 ### ProductCard
 ```tsx
 <ul className="mt-10 grid gap-5 sm:grid-cols-3">
@@ -158,8 +173,27 @@ Props: `href?` (whole card is the link: green border + `shadow-card-hover` on ho
   />
 </ul>
 ```
-Props: `href`, `image: {src, alt, objectPosition?, maxWidth?, sizes?}`, `title`, `meta?`, `description?`, `cta`,
-`reveal?` (default true), `headingLevel?: 2|3|4`, `as?: 'li'|'div'`, `className?`.
+Props: `href`, `image: {src, alt, objectPosition?, maxWidth?, sizes?, frame?, fit?}`, `title`, `titleSize?: 'card'|'step'`
+(default card = 30px; step = 24px for long catalog names), `meta?`, `description?`, `details?: ReactNode[]` (small muted lines),
+`price?` (green semibold line above the arrow; build it from data), `cta`, `reveal?` (default true), `headingLevel?: 2|3|4`,
+`as?: 'li'|'div'`, `className?`.
+
+Catalog bag photos (square) and landscape DS artwork: pass `image={{ src, alt, frame: 'square', fit: 'contain' }}` so nothing
+is cropped. The defaults (3:5 frame, cover) are the homepage print-option cards; don't change them there.
+
+```tsx
+<ProductCard
+  href={getCatalogProductPath(product)}
+  image={{ src: product.image, alt: getCatalogProductAlt(product), frame: 'square', fit: 'contain' }}
+  title={product.name}
+  titleSize="step"
+  meta={product.sku}
+  details={[`${product.caseQty} per case`]}
+  price={priceLine}            // from data, never typed in
+  cta="Choose a size"
+/>
+```
+(`ProductPhoto` does not do an image fallback; cards that need `FallbackImage` keep a local component for now.)
 
 ### ProductPhoto / GalleryPhoto
 ```tsx
@@ -167,10 +201,17 @@ Props: `href`, `image: {src, alt, objectPosition?, maxWidth?, sizes?}`, `title`,
 <GalleryPhoto src="/catalog/college/….JPG" alt="Pharmacy bag printed in blue" />
 ```
 `ProductPhoto`: 3:5 frame, `next/image fill` + `object-cover`, hover zoom on a `group` parent. Props `src`, `alt`,
-`maxWidth?` (210), `objectPosition?`, `sizes?` (`(min-width: 640px) 30vw, 80vw`), `zoomOnHover?` (true),
+`frame?: 'portrait'|'square'` (default portrait = 3:5), `fit?: 'cover'|'contain'` (default cover),
+`maxWidth?` (210 portrait / 260 square; 190, 210, 240, 260 map to classes), `objectPosition?`, `sizes?` (`(min-width: 640px) 30vw, 80vw`), `zoomOnHover?` (true),
 `framed?` (true: white well with bottom hairline), `priority?` (only for the first above-the-fold image), `className?`.
 `GalleryPhoto`: real photo, `rounded-lg object-cover`, fixed `width`/`height` (260×340), `sizes?` ("260px"),
 `className?` (display size; default the photo strip's 200×260 → 260×340).
+
+### HeroImage
+`<HeroImage src={src} alt={alt} variant?="product"|"photo" priority? sizes? className? />` for the PageHero `aside`.
+Fixed-aspect box (no layout shift), 280 → 340 → 400px wide, `rounded-card`. `product` = square white well, `object-contain p-6`
+(catalog renders); `photo` = 3:4 `object-cover`. `priority` defaults to true (it is the above-the-fold image).
+Replaces `components/pages/seo-landing/HeroPhoto.tsx` (now a re-export).
 
 ### PriceTable / SpecList
 ```tsx
@@ -180,11 +221,35 @@ Props: `href`, `image: {src, alt, objectPosition?, maxWidth?, sizes?}`, `title`,
 `PriceTable` props: `bands: {quantity, price}[]`, `caption?` ("Price per 1,000 bags"), `highlightLast?` (true), `unit?` ("bags"), `className?`.
 Build `bands` from `data/makeYourQuoteProducts.json` the same way SizeLineup does; never type prices into a page.
 `SpecList` props: `rows: {label, value}[]`, `className?`.
+
+### DataTable
+```tsx
+<DataTable
+  caption={`${product.sku} - ${selectedSize.label}`}
+  columns={[{ header: 'Variant' }, { header: 'Per case', align: 'right' }, { header: 'Per bag', align: 'right', tone: 'brand' }]}
+  rows={pricingRows.map((row, i) => ({ key: i, cells: [row.label, money(row.price), formatPerBag(row.price, row.label)] }))}
+/>
+```
+Hairline table for anything that isn't a quantity/price band list (catalog variants, shipping zones). Small uppercase muted
+header, 1px rows, first cell `<th scope="row">`, caption **sr-only** by default (`captionVisible` shows it as a small uppercase
+label). Wrapped in a white hairline card (`p-5 sm:p-6`) that scrolls sideways and is keyboard-focusable.
+Props: `caption`, `captionVisible?`, `columns: {header, align?: 'left'|'right', tone?: 'body'|'ink'|'brand'}[]`,
+`rows: {key, cells}[]`, `rowHeaders?` (true), `frame?: 'card'|'none'`, `minWidthClassName?` (`min-w-[280px]`), `className?`.
+
+### CheckList
+`<CheckList items={prepare} />`, `<CheckList items={details} columns={2} size="lg" className="mt-10 max-w-4xl" />`.
+Ruled list (1px hairlines) with a decorative green `✓` before each item. `columns?: 1|2`, `size?: 'md'|'lg'` (lg = 18px, more padding).
+
+### StatCard
+`<StatCard label="Delivery window" value={delivery.timeline} detail={delivery.distanceLabel} size?="md"|"lg" as?="li"|"div" />`.
+Flat card: green Eyebrow label, display-face value (24px, `lg` 36px), one muted line. Renders an `<li>` by default.
+Values come from data or `trustFacts.ts`. For a display-face value elsewhere use the `.display-value` utility (Archivo 800,
+`font-stretch: 78%`) instead of an inline `style={{ fontStretch: '78%' }}`; `.font-stretch-display` sets only the stretch.
 The full size/price card stays in `components/home/SizeLineup.tsx` (`SizeLineup`, `DISPENSARY_LINEUP`): import it, don't copy it.
 
 ### FactsBand
 `<FactsBand facts={[{ value: 'Since 1955', label: 'Family-made paper bags' }]} tone?="green"|"hero" />`. The fact row
-along the bottom of a green hero (2 columns, 4 from md). `green` for a `bg-brand` band, `hero` inside `.page-hero`.
+along the bottom of a green hero (2 columns, 4 from md). Long values wrap (`min-w-0` + `break-words`) instead of overflowing. `green` for a `bg-brand` band, `hero` inside `.page-hero`.
 Only true facts (see TrustList).
 
 ### Callout
@@ -193,7 +258,22 @@ Only true facts (see TrustList).
   Our white paper is 45% post-consumer recycled.
 </Callout>
 ```
-Props: `children` (inline content; rendered in a `<p>`), `action?`, `className?`. White card, text left, button right.
+Props: `children` (inline content; rendered in a `<p>`), `title?` (24px heading above the text), `titleLevel?: 2|3|4` (3),
+`body?: 'p'|'block'` (`block` renders children in a `<div>` so they may hold lists or several `<p>`), `action?` (one element,
+rendered as is), `actions?` (two buttons; wrapped in `flex flex-wrap gap-3` for you), `className?`. White card, text left, buttons right.
+
+```tsx
+<Callout
+  className="mt-12"
+  title="Ready to price a custom run?"
+  actions={<>
+    <Button href="/makeyourquote">Get a price</Button>
+    <Button variant="secondary" href="/contact">Contact our team</Button>
+  </>}
+>
+  Send your logo and sizes and we'll send a proof before anything prints.
+</Callout>
+```
 **The Footer already renders the big green closing CTA band on every page** ("See your price in about 2 minutes."
 with Get a price / Text buttons). Never add a page-level closing CTA band; end the last section with a Callout instead.
 
@@ -215,7 +295,24 @@ string answers render in `<p>`, nodes in `<div>`. **Neither component emits JSON
 
 ### Steps
 `<Steps className="mt-10" steps={[{ title: 'Get a price', detail: '…' }]} columns?={3} numberSize?="lg" reveal? headingLevel?={3} />`.
-Big green numeral over a 2px ink rule.
+Big green numeral over a 2px ink rule. `detail` is optional (a title-only step renders no empty `<p>`).
+
+### Alert
+`<Alert tone="error">{error}</Alert>`, `<Alert tone="notice" title="Sent">We'll text you within the hour.</Alert>`.
+`error` = red hairline + red text on white (token colours can't take opacity, so no tinted red background); `notice` = green
+hairline on `bg-tint-brand`. `role` defaults to `alert` (error) / `status` (notice); pass `role={null}` for a box that is on the
+page from the start. Props: `tone?`, `title?`, `children?`, `role?`, `id?` (for `aria-describedby`), `className?`.
+
+### Lightbox (client)
+```tsx
+<Lightbox open={Boolean(selected)} onClose={() => setSelected(null)} label="Larger photo">
+  {selected ? <Image src={selected.src} alt={selected.name} fill className="object-contain" sizes="100vw" /> : null}
+</Lightbox>
+```
+Full-screen photo dialog: `role="dialog" aria-modal`, Close button (focused on open), Escape and backdrop click close,
+Tab/Shift+Tab trapped inside, focus returns to the opener on close, body scroll locked. Props: `open`, `onClose`, `label`,
+`closeLabel?` ("Close"), `children`, `frameClassName?` (default `h-[86vh] w-full max-w-6xl`). The catalog and gallery clients still
+have their own copies; switch them to this when they are next touched.
 
 ### PageHero
 ```tsx
@@ -231,8 +328,11 @@ Big green numeral over a 2px ink rule.
   aside={<ProductPhoto src="…" alt="…" framed={false} priority />}
 />
 ```
-Props: `title`, `eyebrow?`, `lede?`, `actions?`, `note?`, `breadcrumbs?`, `aside?`, `asideTone?: 'dark'|'light'`
-(`light` wraps the aside in `.on-light`), `facts?`, `titleId?`, `className?`.
+Props: `title`, `eyebrow?`, `lede?`, `meta?` (short block under the lede, before the actions: e.g. `<TrustList tone="hero" />`;
+not for buttons), `actions?`, `note?`, `breadcrumbs?`, `aside?`, `asideTone?: 'dark'|'light'`
+(`light` wraps the aside in `.on-light`), `facts?`, `titleId?`, `titleSize?: 'page'|'section'|'band'`, `titleClassName?`, `className?`.
+`titleSize` is only for very long H1s that must stay word for word (≈60+ characters, e.g. /industries/pharmacies): `section`
+(36 → 48px) or `band` (30 → 36px), both at max 30ch. `titleClassName` adds classes (spacing, `text-balance`), not a new size.
 Built on `.page-hero` (green band, serrated bottom edge, colour flips, high-contrast overrides), with the homepage hero
 padding (`pb-12 pt-8 md:pb-16 md:pt-12`) and a `lg:grid-cols-[1.1fr_0.9fr]` split when there is an aside.
 Inner-page H1 uses `size="page"` (40 → 48 → 60px, max 22ch); see DECISIONS.md. Lede and note use `.muted-text`
@@ -260,6 +360,11 @@ The strings live in `trustFacts.ts` (`TRUST_FACTS`) and are the **only** trust c
 - Blind dropship available
 
 Never invent testimonials, ratings, review counts, customer logos, awards or other stats.
+
+### Utilities in globals.css
+`.display-value` (display face, 800, 78% stretch on any element), `.font-stretch-display` (78% stretch only),
+`.summary-plain` (hides the `<details>` disclosure marker in every browser; use on custom `<summary>` toggles),
+`.footer-cta` (on the Footer's closing CTA band, so a layout can hide it: see `app/partners/dropship/layout.tsx`).
 
 ### Helpers
 `cx(...classes)` joins class names (no conflict resolution, so don't pass two values for one property).

@@ -2,11 +2,21 @@ import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { cx } from './cx'
 
+export type PhotoFit = 'cover' | 'contain'
+export type PhotoFrame = 'portrait' | 'square'
+
 type ProductPhotoProps = {
   src: string
   alt: string
-  /** Max width of the 3:5 frame in px. 210 (default) and 190 map to classes; other values are set inline. */
+  /**
+   * Max width of the frame in px. Default 210 for the 3:5 portrait frame, 260 for the square frame.
+   * 190, 210, 240 and 260 map to classes; other values are set inline.
+   */
   maxWidth?: number
+  /** portrait (default) = 3:5 frame (homepage bag renders). square = 1:1 (catalog photos, landscape artwork). */
+  frame?: PhotoFrame
+  /** cover (default) fills the frame and may crop. contain shows the whole image (catalog shots, landscape artwork). */
+  fit?: PhotoFit
   /** CSS object-position, e.g. "64% 50%". */
   objectPosition?: string
   sizes?: string
@@ -19,13 +29,20 @@ type ProductPhotoProps = {
   className?: string
 }
 
-const MAX_WIDTH_CLASS: Record<number, string> = { 190: 'max-w-[190px]', 210: 'max-w-[210px]' }
+const MAX_WIDTH_CLASS: Record<number, string> = {
+  190: 'max-w-[190px]',
+  210: 'max-w-[210px]',
+  240: 'max-w-[240px]',
+  260: 'max-w-[260px]',
+}
 
-/** A product render (white bag on white) in a 3:5 frame, next/image `fill` so there is no layout shift. */
+/** A product render (white bag on white) in a 3:5 (or square) frame, next/image `fill` so there is no layout shift. */
 export default function ProductPhoto({
   src,
   alt,
-  maxWidth = 210,
+  frame = 'portrait',
+  fit = 'cover',
+  maxWidth = frame === 'square' ? 260 : 210,
   objectPosition,
   sizes = '(min-width: 640px) 30vw, 80vw',
   zoomOnHover = true,
@@ -35,8 +52,16 @@ export default function ProductPhoto({
 }: ProductPhotoProps) {
   const widthClass = MAX_WIDTH_CLASS[maxWidth]
   const frameStyle: CSSProperties | undefined = widthClass ? undefined : { maxWidth }
-  const frame = (
-    <div className={cx('relative mx-auto aspect-[3/5] w-full overflow-hidden', widthClass, !framed && className)} style={frameStyle}>
+  const box = (
+    <div
+      className={cx(
+        'relative mx-auto w-full overflow-hidden',
+        frame === 'square' ? 'aspect-square' : 'aspect-[3/5]',
+        widthClass,
+        !framed && className,
+      )}
+      style={frameStyle}
+    >
       <Image
         src={src}
         alt={alt}
@@ -45,14 +70,14 @@ export default function ProductPhoto({
         priority={priority}
         style={objectPosition ? { objectPosition } : undefined}
         className={cx(
-          'object-cover',
+          fit === 'contain' ? 'object-contain' : 'object-cover',
           zoomOnHover && 'transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none',
         )}
       />
     </div>
   )
-  if (!framed) return frame
-  return <div className={cx('border-b border-line bg-white px-5 py-5', className)}>{frame}</div>
+  if (!framed) return box
+  return <div className={cx('border-b border-line bg-white px-5 py-5', className)}>{box}</div>
 }
 
 type GalleryPhotoProps = {
