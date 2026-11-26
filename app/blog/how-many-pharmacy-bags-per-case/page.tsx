@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import BlogPostTemplate, { type BlogPostInternalLink, type BlogPostSection } from '@/components/BlogPostTemplate'
+import { BLOG_POST_MEDIA } from '@/components/pages/blog/postMedia'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -68,6 +69,7 @@ export default function HowManyPharmacyBagsPerCasePage() {
       intro="Case quantity planning is one of the fastest ways to improve pharmacy bag purchasing. This guide covers standard size ranges, common case counts, and a clear formula for estimating monthly demand from prescription volume."
       sections={sections}
       internalLinks={internalLinks}
+      media={BLOG_POST_MEDIA['how-many-pharmacy-bags-per-case']}
     />
   )
 }

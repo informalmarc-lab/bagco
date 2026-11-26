@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import BlogPostTemplate, { type BlogPostInternalLink, type BlogPostSection } from '@/components/BlogPostTemplate'
+import { BLOG_POST_MEDIA } from '@/components/pages/blog/postMedia'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -75,6 +76,7 @@ export default function HowToOrderCustomPrintedPaperBagsPage() {
       intro="Custom printed bag programs run smoothly when every step is connected. This guide covers size planning, artwork prep, proofing, production scheduling, and the fastest way to start with a complete quote."
       sections={sections}
       internalLinks={internalLinks}
+      media={BLOG_POST_MEDIA['how-to-order-custom-printed-paper-bags']}
     />
   )
 }

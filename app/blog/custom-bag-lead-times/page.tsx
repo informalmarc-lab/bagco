@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import BlogPostTemplate, { type BlogPostInternalLink, type BlogPostSection } from '@/components/BlogPostTemplate'
+import { BLOG_POST_MEDIA } from '@/components/pages/blog/postMedia'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -75,6 +76,7 @@ export default function CustomBagLeadTimesPage() {
       intro="Lead times are predictable when planning is structured. This guide explains what affects custom timing, how stock and custom lanes should work together, and how to schedule reorders before inventory risk appears."
       sections={sections}
       internalLinks={internalLinks}
+      media={BLOG_POST_MEDIA['custom-bag-lead-times']}
     />
   )
 }

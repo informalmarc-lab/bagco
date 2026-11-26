@@ -1,6 +1,7 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
+import { Heading } from '@/components/ui'
 
 type NewsletterSignupProps = {
   heading: string
@@ -57,42 +58,47 @@ export default function NewsletterSignup({
   }
 
   return (
-    <div className="tonal-panel">
-      <h2 className={`${compact ? 'text-xl md:text-2xl' : 'section-title'} font-black text-[#1E4D2B]`}>{heading}</h2>
-      <p className="mt-3 text-sm leading-7 text-[#3D3D39] md:text-base">{subheading}</p>
+    <div className="grid grid-cols-1 gap-8 rounded-xl border border-line bg-white p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:p-8">
+      <div className="min-w-0">
+        <Heading level={2} size={compact ? 'step' : 'band'} className="max-w-[28ch] break-words">
+          {heading}
+        </Heading>
+        <p className="mt-3 max-w-2xl text-body">{subheading}</p>
+      </div>
 
-      <form onSubmit={submit} className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
-        <label className="grid w-full gap-1 text-sm font-semibold text-[#3D3D39]">
-          Email address
-          <input
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-md border border-[#E3E3DE] bg-white px-3 py-2 text-sm text-[#1E4D2B]"
-            required
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={status === 'loading'}
-          className="btn-primary whitespace-nowrap disabled:pointer-events-none disabled:opacity-70"
-        >
-          {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
-        </button>
-      </form>
+      <div className="min-w-0">
+        <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <label className="grid w-full min-w-0 gap-1.5 text-sm font-semibold text-ink">
+            Email address
+            <input
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="min-h-[48px] w-full rounded-lg border border-line-strong bg-white px-4 text-base font-normal text-ink focus-visible:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              required
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="btn-primary whitespace-nowrap disabled:pointer-events-none disabled:opacity-70"
+          >
+            {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
+          </button>
+        </form>
 
-      <p className="mt-3 text-xs text-[#3D3D39]">{microcopy}</p>
-      {message && (
-        <p
-          className={`mt-2 text-xs font-semibold ${status === 'success' ? 'text-[#1E4D2B]' : 'text-[#A44A3F]'}`}
-          role="status"
-          aria-live="polite"
-        >
-          {message}
-        </p>
-      )}
+        <p className="mt-3 text-sm text-muted-text">{microcopy}</p>
+        {message && (
+          <p
+            className={`mt-2 text-sm font-semibold ${status === 'success' ? 'text-brand' : 'text-error'}`}
+            role="status"
+            aria-live="polite"
+          >
+            {message}
+          </p>
+        )}
+      </div>
     </div>
   )
 }
-

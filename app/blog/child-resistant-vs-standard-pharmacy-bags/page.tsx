@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import BlogPostTemplate, { type BlogPostInternalLink, type BlogPostSection } from '@/components/BlogPostTemplate'
+import { BLOG_POST_MEDIA } from '@/components/pages/blog/postMedia'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -68,6 +69,7 @@ export default function ChildResistantVsStandardPharmacyBagsPage() {
       intro="Choosing between standard and child-resistant pharmacy bag formats is mostly an operational decision. This guide explains where each format fits, how compliance usually drives usage, and how to manage purchasing without creating workflow friction."
       sections={sections}
       internalLinks={internalLinks}
+      media={BLOG_POST_MEDIA['child-resistant-vs-standard-pharmacy-bags']}
     />
   )
 }

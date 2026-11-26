@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import BlogPostTemplate, { type BlogPostInternalLink, type BlogPostSection } from '@/components/BlogPostTemplate'
+import { BLOG_POST_MEDIA } from '@/components/pages/blog/postMedia'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -68,6 +69,7 @@ export default function DispensaryExitBagRequirementsPage() {
       intro="Dispensary packaging compliance is easier when you separate requirements into clear categories and tie purchasing to approved standards. This guide covers opacity, closure, child-resistant planning, and bulk ordering strategy."
       sections={sections}
       internalLinks={internalLinks}
+      media={BLOG_POST_MEDIA['dispensary-exit-bag-requirements']}
     />
   )
 }

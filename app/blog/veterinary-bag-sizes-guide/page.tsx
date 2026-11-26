@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import BlogPostTemplate, { type BlogPostInternalLink, type BlogPostSection } from '@/components/BlogPostTemplate'
+import { BLOG_POST_MEDIA } from '@/components/pages/blog/postMedia'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -75,6 +76,7 @@ export default function VeterinaryBagSizesGuidePage() {
       intro="Veterinary clinics can simplify packaging operations by aligning bag sizes to real dispensing patterns. This guide covers practical size roles, product matching, and a reorder model that keeps supply stable."
       sections={sections}
       internalLinks={internalLinks}
+      media={BLOG_POST_MEDIA['veterinary-bag-sizes-guide']}
     />
   )
 }
