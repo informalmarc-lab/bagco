@@ -1,6 +1,18 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Image from 'next/image'
 import DistributorRequestForm from '@/components/DistributorRequestForm'
+import {
+  Button,
+  CARD_BASE,
+  Callout,
+  Eyebrow,
+  Heading,
+  PageHero,
+  Section,
+  SectionHeading,
+  Steps,
+  cx,
+} from '@/components/ui'
 import StructuredData from '@/components/seo/StructuredData'
 import { buildPageMetadata } from '@/lib/seo/pageMetadata'
 import { buildDistributorServiceJsonLd } from '@/lib/seo/structuredData'
@@ -191,7 +203,7 @@ const domesticReasons = [
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5 text-accent-500" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" className="mt-0.5 h-5 w-5 flex-none text-brand" aria-hidden="true">
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
       <path
         d="M8.7 12.2 10.9 14.4 15.6 9.7"
@@ -204,318 +216,275 @@ function CheckIcon() {
   )
 }
 
+const tableCell = 'border-t border-line px-4 py-3'
+
 export default function DistributorsPage() {
   return (
-    <div className="pb-16">
+    <div>
       <StructuredData data={buildDistributorServiceJsonLd()} />
-      <section className="overflow-hidden border-b border-kraft-400/40 bg-brand-600 text-[#FAF6F0]">
-        <div className="section-container py-20 md:py-28">
-          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-            <div>
-              <p className="inline-flex rounded-full border border-[#F4E8D899] bg-[#F4E8D81A] px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#F4E8D8]">
-                Distributor Program
-              </p>
-              <h1 className="heading-serif mt-5 max-w-4xl text-4xl tracking-[-0.01em] text-[#FAF6F0] md:text-6xl">
-                Wholesale bag pricing for distributors and drop-ship programs.
-              </h1>
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-[#F4E8D8] md:text-xl">
-                BagSupplyCo partners with distributors to supply stock and custom bags for pharmacies,
-                dispensaries, veterinary clinics, and retailers - by the case or by the pallet.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#request-form" className="btn-secondary-inverse">
-                  Request a Pricing Sheet
-                </a>
-              </div>
-            </div>
+      <PageHero
+        eyebrow="Distributor Program"
+        title="Wholesale bag pricing for distributors and drop-ship programs."
+        lede="BagSupplyCo partners with distributors to supply stock and custom bags for pharmacies, dispensaries, veterinary clinics, and retailers - by the case or by the pallet."
+        actions={
+          <>
+            <Button size="lg" href="#request-form" arrow>
+              Request a pricing sheet
+            </Button>
+            <Button size="lg" variant="secondary" href="/makeyourquote">
+              Get a price
+            </Button>
+          </>
+        }
+        asideTone="light"
+        aside={
+          <aside className="rounded-panel bg-white p-6 sm:p-7">
+            <Eyebrow tone="brand">Featured Category</Eyebrow>
+            <p className="mt-3 text-sm font-semibold text-muted-text">
+              <span className="text-ink">Rx Bags</span> <span aria-hidden="true">·</span> Top distributor mover
+            </p>
+            <Heading level={2} size="card" className="mt-3">
+              Fast-moving pharmacy essentials.
+            </Heading>
+            <p className="mt-3 text-body">
+              Stock white and kraft Rx bag programs are ideal for pharmacy supply distributors that need dependable
+              turns, low minimums, and a clean path into private label.
+            </p>
+            <ul className="mt-5 space-y-3 border-t border-line pt-5 text-body">
+              <li className="flex items-start gap-3">
+                <CheckIcon />
+                Stock sizes with no minimums
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckIcon />
+                Custom print available with one-time $75 setup fee
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckIcon />
+                Same-day shipping on in-stock orders before 1PM ET
+              </li>
+            </ul>
+          </aside>
+        }
+      />
 
-            <aside className="rounded-[2.5rem] border border-kraft-400/60 bg-[#FAF6F0] p-6 text-brand-600 shadow-[0_20px_44px_rgba(0,0,0,0.2)] md:p-7">
-              <p className="text-xs font-black uppercase tracking-[0.14em] text-accent-500">Featured Category</p>
-              <div className="mt-4 flex items-center gap-3">
-                <span className="inline-flex rounded-full bg-brand-600 px-3 py-1 text-xs font-black uppercase tracking-[0.12em] text-[#FAF6F0]">
-                  Rx Bags
-                </span>
-                <span className="text-sm font-semibold text-muted">Top distributor mover</span>
-              </div>
-              <h2 className="mt-4 font-serif text-3xl text-ink">Fast-moving pharmacy essentials.</h2>
-              <p className="mt-3 text-sm leading-7 text-muted">
-                Stock white and kraft Rx bag programs are ideal for pharmacy supply distributors that need
-                dependable turns, low minimums, and a clean path into private label.
-              </p>
-              <div className="mt-5 grid gap-2">
-                <p className="surface-card rounded-2xl px-4 py-3 text-sm font-semibold text-muted">
-                  Stock sizes with no minimums
-                </p>
-                <p className="surface-card rounded-2xl px-4 py-3 text-sm font-semibold text-muted">
-                  Custom print available with one-time $75 setup fee
-                </p>
-                <p className="surface-card rounded-2xl px-4 py-3 text-sm font-semibold text-muted">
-                  Same-day shipping on in-stock orders before 1PM ET
-                </p>
-              </div>
-            </aside>
+      <Section>
+        <SectionHeading
+          title="Wholesale stock and private label bag programs for distributors."
+          lede="Built for pharmacy supply, vet supply, dispensary supply, and broader wholesale accounts that need reliable fill rates and cleaner vendor consolidation."
+        />
+
+        <article className={cx(CARD_BASE, 'mt-10 grid grid-cols-1 overflow-hidden md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]')}>
+          <div className="relative aspect-square border-b border-line bg-white md:aspect-auto md:min-h-[320px] md:border-b-0 md:border-r">
+            <Image
+              src="/catalog/pharmacy/gs/GS-22-FRONT.webp"
+              alt="White paper GS pharmacy Rx bag, front view"
+              fill
+              sizes="(min-width: 768px) 35vw, 90vw"
+              className="object-contain p-6"
+            />
           </div>
-        </div>
-      </section>
-
-      <section className="section-container py-20">
-        <div className="max-w-3xl">
-          <p className="kicker">What We Carry</p>
-          <h2 className="section-title mt-4">Wholesale stock and private label bag programs for distributors.</h2>
-          <p className="mt-4 text-base leading-8 text-muted md:text-lg">
-            Built for pharmacy supply, vet supply, dispensary supply, and broader wholesale accounts that
-            need reliable fill rates and cleaner vendor consolidation.
-          </p>
-        </div>
-
-        <article className="mt-8 rounded-[2.5rem] border border-kraft-400/60 bg-[linear-gradient(135deg,#FFF8EA,#FAF6F0)] p-6 shadow-[0_18px_40px_rgba(30,77,43,0.12)] md:p-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex rounded-full bg-accent-500 px-3 py-1 text-xs font-black uppercase tracking-[0.14em] text-white">
-              Featured Product
-            </span>
-            <span className="inline-flex rounded-full border border-brand-600 px-3 py-1 text-xs font-black uppercase tracking-[0.14em] text-brand-600">
-              Rx Bags
-            </span>
-          </div>
-          <div className="mt-5 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
-              <h3 className="font-serif text-3xl text-ink md:text-4xl">Rx bags that make reordering simple.</h3>
-              <p className="mt-4 text-base leading-8 text-muted">
-                Rx bags are the anchor item for many wholesale programs because they move consistently,
-                support independent and regional pharmacy accounts, and give distributors an easy path into
-                stock plus custom private label supply.
-              </p>
-            </div>
-            <div className="grid gap-3">
-              <div className="surface-card rounded-2xl p-4">
-                <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-600">Stock Options</p>
-                <p className="mt-2 text-sm font-semibold text-muted">
-                  White and kraft pharmacy sizes with no minimums.
-                </p>
+          <div className="min-w-0 p-6 sm:p-8">
+            <Eyebrow tone="brand">Featured Product · Rx Bags</Eyebrow>
+            <Heading level={3} size="card" className="mt-3">
+              Rx bags that make reordering simple.
+            </Heading>
+            <p className="mt-3 max-w-2xl text-body">
+              Rx bags are the anchor item for many wholesale programs because they move consistently, support
+              independent and regional pharmacy accounts, and give distributors an easy path into stock plus custom
+              private label supply.
+            </p>
+            <dl className="mt-6 grid grid-cols-1 gap-5 border-t border-line pt-5 sm:grid-cols-2">
+              <div>
+                <dt className="font-bold text-ink">Stock Options</dt>
+                <dd className="mt-1 text-body">White and kraft pharmacy sizes with no minimums.</dd>
               </div>
-              <div className="surface-card rounded-2xl p-4">
-                <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-600">Custom Options</p>
-                <p className="mt-2 text-sm font-semibold text-muted">
+              <div>
+                <dt className="font-bold text-ink">Custom Options</dt>
+                <dd className="mt-1 text-body">
                   Logo, address, and compliance messaging for private label pharmacy programs.
-                </p>
+                </dd>
               </div>
-            </div>
+            </dl>
           </div>
         </article>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
-            <article key={product.title} className="tonal-panel h-full">
-              <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-500">{product.note}</p>
-              <h3 className="mt-3 font-serif text-2xl text-ink">{product.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-muted">{product.copy}</p>
-            </article>
+            <li key={product.title} className={cx(CARD_BASE, 'p-5 sm:p-6')}>
+              <Eyebrow tone="muted">{product.note}</Eyebrow>
+              <Heading level={3} size="step" className="mt-2">
+                {product.title}
+              </Heading>
+              <p className="mt-2 text-body">{product.copy}</p>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </Section>
 
-      <section className="bg-white py-20">
-        <div className="section-container">
-          <div className="max-w-3xl">
-            <p className="kicker">Order Volume</p>
-            <h2 className="section-title mt-4">Programs sized for emerging distributors and high-volume wholesale buyers.</h2>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-            {volumeOptions.map((item) => (
-              <article key={item} className="surface-card rounded-2xl p-5">
-                <p className="text-base font-semibold leading-7 text-muted">{item}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-container py-20">
-        <div className="rounded-[2.5rem] border border-kraft-400/40 bg-[#FAF6F0] p-6 shadow-[0_14px_34px_rgba(30,77,43,0.12)] md:p-8">
-          <div className="max-w-3xl">
-            <p className="kicker">Wholesale Pricing</p>
-            <h2 className="section-title mt-4">Wholesale pallet pricing for distributor bag programs.</h2>
-            <p className="mt-4 text-base leading-8 text-muted md:text-lg">
-              The more you order, the more you save - up to 20% off on high-volume orders.
-            </p>
-          </div>
-
-          <details className="group mt-8 overflow-hidden rounded-[1.6rem] border border-kraft-400/40 bg-white">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left">
-              <span className="inline-flex items-center gap-3 text-base font-black text-brand-600 md:text-lg">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm text-[#FAF6F0]">
-                  $
-                </span>
-                View Pallet Pricing
-              </span>
-              <span className="text-xs font-black uppercase tracking-[0.14em] text-accent-500">
-                Expand table
-              </span>
-            </summary>
-
-            <div className="border-t border-kraft-400/40 px-4 py-5 md:px-5 md:py-6">
-              <div className="overflow-x-auto rounded-2xl border border-kraft-400/40">
-                <table className="min-w-[980px] bg-[#FAF6F0] text-left text-sm text-[#2B2B28]">
-                  <thead className="bg-brand-600 text-[#FAF6F0]">
-                    <tr>
-                      <th className="px-4 py-3 font-black">Product</th>
-                      <th className="px-4 py-3 font-black">Size</th>
-                      <th className="px-4 py-3 font-black">List Price</th>
-                      <th className="px-4 py-3 font-black">Min Qty</th>
-                      <th className="px-4 py-3 font-black">15% Off</th>
-                      <th className="px-4 py-3 font-black">16% Off</th>
-                      <th className="px-4 py-3 font-black">17% Off</th>
-                      <th className="px-4 py-3 font-black">18% Off</th>
-                      <th className="px-4 py-3 font-black">19% Off</th>
-                      <th className="px-4 py-3 font-black">20% Off</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {pricingRows.map((row, index) => (
-                      <tr
-                        key={row.product}
-                        className={index % 2 === 0 ? 'bg-[#FAF6F0]' : 'bg-white'}
-                      >
-                        <td className="border-t border-kraft-400/30 px-4 py-3 font-bold text-brand-600">
-                          {row.product}
-                        </td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3">{row.size}</td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3 font-bold text-accent-500">
-                          {row.listPrice}
-                        </td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3">{row.minQty}</td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3">{row.discount15}</td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3">{row.discount16}</td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3">{row.discount17}</td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3">{row.discount18}</td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3">{row.discount19}</td>
-                        <td className="border-t border-kraft-400/30 px-4 py-3">{row.discount20}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <p className="mt-4 text-sm font-semibold text-muted">
-                Prices shown per case. Contact us for custom volume quotes or mixed pallet pricing.
-              </p>
-              <a href="#request-form" className="btn-primary mt-5">
-                Request a Quote
-              </a>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section className="bg-white py-20">
-        <div className="section-container">
-          <div className="max-w-3xl">
-            <p className="kicker">Why Partner With Us</p>
-            <h2 className="section-title mt-4">A cleaner wholesale bag supply partner for distributor accounts.</h2>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {partnerReasons.map((reason) => (
-              <article key={reason} className="surface-card flex items-start gap-3 rounded-2xl p-5">
-                <span className="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F6F3]">
-                  <CheckIcon />
-                </span>
-                <p className="text-sm font-semibold leading-7 text-muted">{reason}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-container py-20">
-        <div className="max-w-3xl">
-          <p className="kicker">How It Works</p>
-          <h2 className="section-title mt-4">A simple first wholesale bag order for distributor teams.</h2>
-        </div>
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article key={step.number} className="tonal-panel h-full">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-lg font-black text-[#FAF6F0]">
-                {step.number}
-              </div>
-              <h3 className="mt-5 font-serif text-2xl text-ink">{step.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-muted">{step.copy}</p>
-            </article>
+      <Section tone="white" border="y" containerClassName="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <SectionHeading title="Programs sized for emerging distributors and high-volume wholesale buyers." />
+        <ul className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-4 self-center sm:grid-cols-2">
+          {volumeOptions.map((item) => (
+            <li key={item} className="flex items-start gap-3 border-b border-line pb-4 text-lg text-body">
+              <CheckIcon />
+              <span className="min-w-0">{item}</span>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </Section>
 
-      <section className="section-container pb-20">
-        <div className="overflow-hidden rounded-[2.5rem] border border-kraft-400/60 bg-[linear-gradient(135deg,#1E4D2B,#225935_58%,#3A2A19)] p-6 text-[#FAF6F0] shadow-[0_22px_46px_rgba(30,77,43,0.22)] md:p-8">
-          <div className="max-w-3xl">
-            <p className="inline-flex rounded-full border border-[#F4E8D899] bg-[#F4E8D81A] px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#F4E8D8]">
-              Domestic Advantage
-            </p>
-            <h2 className="heading-serif mt-4 text-3xl text-[#FAF6F0] md:text-5xl">
-              Why Source Domestic?
-            </h2>
-            <p className="mt-4 text-base leading-8 text-[#F4E8D8] md:text-lg">
-              Give your customers a supply program that moves faster, carries less risk, and does not force
-              oversized commitments just to get started.
-            </p>
-          </div>
+      <Section>
+        <SectionHeading
+          title="Wholesale pallet pricing for distributor bag programs."
+          lede="The more you order, the more you save - up to 20% off on high-volume orders."
+        />
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {domesticReasons.map((reason) => (
-              <article
-                key={reason.title}
-                className="rounded-2xl border border-kraft-400/50 bg-[#FAF6F0] p-5 text-brand-600 shadow-[0_14px_30px_rgba(0,0,0,0.16)]"
+        <details className={cx(CARD_BASE, 'group mt-10 overflow-hidden')}>
+          <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand sm:px-6 [&::-webkit-details-marker]:hidden">
+            <span className="text-lg font-bold text-ink">View Pallet Pricing</span>
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand">
+              Expand table
+              <span
+                aria-hidden="true"
+                className="text-xl leading-none transition-transform group-open:rotate-45 motion-reduce:transition-none"
               >
-                <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-500">{reason.title}</p>
-                <p className="mt-3 text-sm font-semibold leading-7 text-muted">{reason.copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+                +
+              </span>
+            </span>
+          </summary>
 
-      <section id="request-form" className="section-container scroll-mt-28 py-20">
-        <div className="grid gap-6 lg:grid-cols-[1fr_0.95fr]">
-          <div className="tonal-panel">
-            <p className="kicker">Request Pricing</p>
-            <h2 className="section-title mt-4">Tell us what your wholesale distributor program needs.</h2>
-            <p className="mt-4 text-base leading-8 text-muted">
-              Share your volume, product mix, and private label goals. We will respond with the right mix of
-              case pricing, pallet pricing, and custom print guidance for your team.
+          <div className="border-t border-line px-4 py-5 sm:px-6 sm:py-6">
+            <div className="overflow-x-auto rounded-button border border-line">
+              <table className="w-full min-w-[860px] bg-white text-left text-sm text-body">
+                <caption className="sr-only">Wholesale pallet pricing per case by product and order quantity</caption>
+                <thead className="bg-surface-cream text-ink">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-bold">Product</th>
+                    <th scope="col" className="px-4 py-3 font-bold">Size</th>
+                    <th scope="col" className="px-4 py-3 font-bold">List Price</th>
+                    <th scope="col" className="px-4 py-3 font-bold">Min Qty</th>
+                    <th scope="col" className="px-4 py-3 font-bold">15% Off</th>
+                    <th scope="col" className="px-4 py-3 font-bold">16% Off</th>
+                    <th scope="col" className="px-4 py-3 font-bold">17% Off</th>
+                    <th scope="col" className="px-4 py-3 font-bold">18% Off</th>
+                    <th scope="col" className="px-4 py-3 font-bold">19% Off</th>
+                    <th scope="col" className="px-4 py-3 font-bold">20% Off</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pricingRows.map((row) => (
+                    <tr key={row.product}>
+                      <th scope="row" className={cx(tableCell, 'font-bold text-ink')}>
+                        {row.product}
+                      </th>
+                      <td className={tableCell}>{row.size}</td>
+                      <td className={cx(tableCell, 'font-bold text-brand')}>{row.listPrice}</td>
+                      <td className={tableCell}>{row.minQty}</td>
+                      <td className={tableCell}>{row.discount15}</td>
+                      <td className={tableCell}>{row.discount16}</td>
+                      <td className={tableCell}>{row.discount17}</td>
+                      <td className={tableCell}>{row.discount18}</td>
+                      <td className={tableCell}>{row.discount19}</td>
+                      <td className={tableCell}>{row.discount20}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="mt-6 text-sm text-muted-text">
+              Prices shown per case. Contact us for custom volume quotes or mixed pallet pricing.
             </p>
-            <div className="mt-6 grid gap-3">
-              <div className="surface-card rounded-2xl p-4">
-                <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-600">Best Fit</p>
-                <p className="mt-2 text-sm font-semibold text-muted">
-                  Pharmacy supply, veterinary supply, dispensary supply, and general retail wholesale teams.
-                </p>
-              </div>
-              <div className="surface-card rounded-2xl p-4">
-                <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-600">Response Focus</p>
-                <p className="mt-2 text-sm font-semibold text-muted">
-                  Stock assortment guidance, pallet breakpoints, and private label opportunities.
-                </p>
-              </div>
+            <div className="mt-5">
+              <Button href="#request-form">Request a quote</Button>
             </div>
           </div>
+        </details>
+      </Section>
 
+      <Section tone="white" border="y">
+        <SectionHeading title="A cleaner wholesale bag supply partner for distributor accounts." />
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {partnerReasons.map((reason) => (
+            <li key={reason} className={cx(CARD_BASE, 'flex items-start gap-3 p-5')}>
+              <CheckIcon />
+              <span className="min-w-0 font-semibold text-ink">{reason}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section>
+        <SectionHeading title="A simple first wholesale bag order for distributor teams." />
+        <Steps
+          className="mt-10"
+          steps={steps.map((step) => ({ title: step.title, detail: step.copy }))}
+        />
+      </Section>
+
+      <Section tone="green">
+        <Eyebrow tone="onDark">Domestic Advantage</Eyebrow>
+        <SectionHeading
+          className="mt-4"
+          tone="white"
+          title="Why Source Domestic?"
+          lede="Give your customers a supply program that moves faster, carries less risk, and does not force oversized commitments just to get started."
+        />
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {domesticReasons.map((reason) => (
+            <li key={reason.title} className="rounded-xl border border-white/15 bg-brand-deep p-5 sm:p-6">
+              <Heading level={3} size="step" tone="white">
+                {reason.title}
+              </Heading>
+              <p className="mt-2 text-white/85">{reason.copy}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        id="request-form"
+        className="scroll-mt-28"
+        containerClassName="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16"
+      >
+        <div className="min-w-0">
+          <SectionHeading
+            title="Tell us what your wholesale distributor program needs."
+            lede="Share your volume, product mix, and private label goals. We will respond with the right mix of case pricing, pallet pricing, and custom print guidance for your team."
+          />
+          <dl className="mt-8 space-y-5 border-t border-line pt-6">
+            <div>
+              <dt className="font-bold text-ink">Best Fit</dt>
+              <dd className="mt-1 text-body">
+                Pharmacy supply, veterinary supply, dispensary supply, and general retail wholesale teams.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-bold text-ink">Response Focus</dt>
+              <dd className="mt-1 text-body">
+                Stock assortment guidance, pallet breakpoints, and private label opportunities.
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="min-w-0">
           <DistributorRequestForm />
         </div>
-      </section>
 
-      <section className="section-container pt-2">
-        <div className="rounded-[2.5rem] border border-kraft-400/60 bg-brand-600 p-6 text-center text-[#FAF6F0] shadow-[0_20px_44px_rgba(30,77,43,0.22)] md:p-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#F4E8D8]">Footer CTA</p>
-          <h2 className="heading-serif mt-3 text-3xl text-[#FAF6F0] md:text-4xl">
-            Already a customer?
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-[#F4E8D8]">
-            Access your account tools and customer portal here.
-          </p>
-          <Link href="/admin" className="btn-secondary-inverse mt-6">
-            Log in to your account
-          </Link>
-        </div>
-      </section>
+        <Callout
+          className="lg:col-span-2"
+          action={
+            <Button variant="secondary" href="/admin">
+              Log in to your account
+            </Button>
+          }
+        >
+          <strong className="text-ink">Already a customer?</strong> Access your account tools and customer portal
+          here.
+        </Callout>
+      </Section>
     </div>
   )
 }

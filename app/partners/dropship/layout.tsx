@@ -11,14 +11,30 @@ export default function DropShipPartnerLayout({ children }: { children: React.Re
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#C4935A66] bg-[#1E4D2B]">
+      <header className="sticky top-0 z-50 border-b border-line bg-white">
         <div className="section-container">
-          <div className="flex min-h-[74px] items-center">
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="Bag Supply Co">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#B5813A] text-sm font-black text-white shadow-lg">
-                BS
+          <div className="flex min-h-[68px] items-center xl:min-h-[76px]">
+            <Link
+              href="/"
+              className="inline-flex min-w-0 items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:gap-2.5"
+              aria-label="Bag Supply Co"
+            >
+              <svg
+                viewBox="0 0 22 26"
+                className="h-7 w-6 flex-shrink-0 text-brand sm:h-8 sm:w-7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 9V7a4 4 0 018 0v2" />
+                <rect x="2" y="9" width="18" height="15" rx="2" />
+              </svg>
+              <span className="font-display text-[21px] font-extrabold leading-none tracking-[-0.01em] text-ink" style={{ fontStretch: '82%' }}>
+                Bag Supply Co
               </span>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F4E8D8]">Bag Supply Co</p>
             </Link>
           </div>
         </div>

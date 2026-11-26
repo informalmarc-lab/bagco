@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import IndustrySolutionsSection from '@/components/IndustrySolutionsSection'
+import { ArrowLabel, Button, Card, Heading, PageHero, Section } from '@/components/ui'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -45,44 +45,38 @@ const segments = [
 
 export default function IndustriesPage() {
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Industries</p>
-          <h1 className="heading-display mt-4">Bags for your kind of business.</h1>
-          <p className="mt-5 max-w-2xl text-lg muted-text">
-            Pick your industry to see the sizes, designs, and prices most stores like yours order.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Get a price</Link>
-            <Link href="/catalog" className="btn-secondary">Browse the catalog</Link>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Industries"
+        title="Bags for your kind of business."
+        lede="Pick your industry to see the sizes, designs, and prices most stores like yours order."
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href="/catalog">
+              Browse the catalog
+            </Button>
+          </>
+        }
+      />
 
-      <section className="section-container py-12 md:py-16">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <Section aria-label="Industries">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {segments.map((item) => (
-            <li key={item.title} className="flex">
-              <Link
-                href={item.href}
-                className="group flex w-full flex-col rounded-xl border border-[#E3E3DE] bg-white p-6 hover:border-[#1E4D2B] hover:shadow-[0_14px_34px_rgba(26,26,26,0.08)]"
-              >
-                <h2 className="text-3xl text-ink">{item.title}</h2>
-                <p className="mt-3 text-[#3D3D39]">{item.copy}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-bold text-[#1E4D2B]">
-                  See bags
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
-                </span>
-              </Link>
-            </li>
+            <Card key={item.title} as="li" href={item.href} className="flex flex-col">
+              <Heading level={2} size="card">
+                {item.title}
+              </Heading>
+              <p className="mt-3 text-body">{item.copy}</p>
+              <ArrowLabel className="mt-auto pt-5">See bags</ArrowLabel>
+            </Card>
           ))}
         </ul>
-      </section>
+      </Section>
 
       <IndustrySolutionsSection />
     </div>
   )
 }
-
-

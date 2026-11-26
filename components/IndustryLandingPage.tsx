@@ -1,6 +1,4 @@
-import Link from 'next/link'
-import FallbackImage from '@/components/FallbackImage'
-import FaqSection from '@/components/seo/FaqSection'
+import IndustryProductCard from '@/components/pages/industry/IndustryProductCard'
 import StructuredData from '@/components/seo/StructuredData'
 import {
   INDUSTRY_LABELS,
@@ -13,7 +11,8 @@ import {
   type CatalogProduct,
   type CatalogIndustryKey,
 } from '@/lib/catalogProducts'
-import { contactTextHref } from '@/components/siteConfig'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { Button, CARD_BASE, Callout, FaqSection, PageHero, Section, SectionHeading, cx } from '@/components/ui'
 import { getCatalogProductAlt } from '@/lib/seo/imageAlt'
 import type { FaqItem } from '@/lib/seo/structuredData'
 import { buildFaqJsonLd } from '@/lib/seo/structuredData'
@@ -73,99 +72,130 @@ export default function IndustryLandingPage({
   const startingPrice = startingPriceOverride ?? getStartingPriceByIndustry(industry)
 
   return (
-    <div className="pb-16">
+    <div>
       {faqItems && faqItems.length > 0 && <StructuredData data={buildFaqJsonLd(faqItems)} />}
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">{heroLabel}</p>
-          <h1 className="heading-display mt-5">{title}</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">{description}</p>
-          <p className="mt-4 text-sm font-semibold text-muted">
-            Starting stock pricing from {money(startingPrice)}/case.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2 text-xs font-black uppercase tracking-[0.08em] text-muted">
-            {badges.map((badge) => (
-              <span key={badge} className="rounded-full bg-white px-3 py-1.5">
-                {badge}
-              </span>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/catalog?industry=${industry}`} className="btn-secondary">
+      <PageHero
+        eyebrow={heroLabel}
+        title={title}
+        lede={description}
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={`/catalog?industry=${industry}`}>
               {heroCatalogLabel}
-            </Link>
-            <Link href="/makeyourquote" className="btn-primary">
-              Build a Quote
-            </Link>
-            <a href={contactTextHref} className="btn-quiet">
-              Text Our Team
+            </Button>
+          </>
+        }
+        note={
+          <>
+            Starting stock pricing from {money(startingPrice)}/case.{' '}
+            <a href={contactTextHref} className="font-semibold underline decoration-1 underline-offset-4 hover:no-underline">
+              Text our team
             </a>
+          </>
+        }
+        asideTone="light"
+        aside={
+          badges.length > 0 ? (
+            <div className="rounded-panel bg-white p-6 sm:p-7">
+              {/* Badge wording is unchanged; see .redesign-notes/industry.md for the claims the owner should confirm. */}
+              <ul className="grid gap-3 text-body sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                {badges.map((badge) => (
+                  <li key={badge} className="flex items-start gap-3">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      className="mt-0.5 h-5 w-5 flex-none text-brand"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M4 10.5 8 14.5 16 5.5" />
+                    </svg>
+                    <span className="min-w-0">{badge}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : undefined
+        }
+      />
+
+      {/* Keep cream/white alternating whether or not the optional deep-dive section renders. */}
+      <Section tone={deepDiveSection ? 'cream' : 'white'} border={deepDiveSection ? 'none' : 'bottom'}>
+        <SectionHeading
+          title={`${INDUSTRY_LABELS[industry]} products for wholesale reorder planning.`}
+          action={{ href: `/catalog?industry=${industry}`, label: heroCatalogLabel }}
+        />
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((product) => (
+            <IndustryProductCard
+              key={product.sku}
+              href={getCatalogOverviewPath(product)}
+              image={{ src: product.image, alt: getCatalogProductAlt(product) }}
+              title={product.name}
+              meta={`SKU ${product.sku}`}
+              price={`From ${money(product.startingPrice)}/case`}
+              cta="View product"
+            />
+          ))}
+        </ul>
+      </Section>
+
+      <Section
+        tone={deepDiveSection ? 'white' : 'cream'}
+        border={deepDiveSection ? 'y' : 'none'}
+        containerClassName="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16"
+      >
+        <div className="min-w-0">
+          <SectionHeading
+            title="Most Ordered Sizes"
+            lede="Need a different format? Filter by size and bag type in the main catalog."
+          />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button variant="secondary" href={`/catalog?industry=${industry}`}>
+              Open filtered catalog view
+            </Button>
           </div>
         </div>
-      </section>
-
-      <section className="section-container py-20">
-        <div className="split-panel items-start">
-          <div className="tonal-panel">
-            <h2 className="section-title">{INDUSTRY_LABELS[industry]} products for wholesale reorder planning.</h2>
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((product) => (
-                <article key={product.sku} className="surface-card product-card flex h-full flex-col">
-                  <div className="relative aspect-[4/3] bg-[#FAF6F0]">
-                    <FallbackImage
-                      src={product.image}
-                      fallbackSrc="/images/catalog/placeholder.svg"
-                      alt={getCatalogProductAlt(product)}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-3">
-                    <p className="text-xs font-black uppercase tracking-[0.08em] text-accent-600">SKU {product.sku}</p>
-                    <p className="mt-1 font-serif text-sm text-ink">{product.name}</p>
-                    <p className="mt-1 product-card-price">From {money(product.startingPrice)}/case</p>
-                    <Link href={getCatalogOverviewPath(product)} className="btn-secondary mt-auto pt-3">
-                      View Product
-                    </Link>
-                  </div>
-                </article>
-              ))}
+        <ul className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3 lg:self-center">
+          {sizes.map((size) => (
+            <li key={size} className={cx(CARD_BASE, 'p-5')}>
+              <p className="break-words font-display text-2xl font-extrabold text-ink" style={{ fontStretch: '78%' }}>
+                {size}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <Callout
+          className="lg:col-span-2"
+          action={
+            <div className="flex flex-wrap gap-3">
+              <Button href="/makeyourquote">Get a price</Button>
+              <Button variant="secondary" href={bottomCatalogHref}>
+                {bottomCatalogLabel}
+              </Button>
             </div>
-          </div>
-
-          <aside className="tonal-panel">
-            <h2 className="section-title">Most Ordered Sizes</h2>
-            <div className="mt-5 grid gap-2">
-              {sizes.map((size) => (
-                <p key={size} className="surface-card rounded-xl px-3 py-2 text-sm font-semibold text-muted">
-                  {size}
-                </p>
-              ))}
-            </div>
-            <p className="mt-4 text-sm text-muted">
-              Need a different format? Filter by size and bag type in the main catalog.
-            </p>
-            <Link href={`/catalog?industry=${industry}`} className="btn-primary mt-5">
-              Open Filtered Catalog View
-            </Link>
-          </aside>
-        </div>
-      </section>
+          }
+        >
+          <strong className="text-ink">Ready to order from this wholesale bag program?</strong> Browse the most
+          relevant catalog and move straight into case-level quote building.
+        </Callout>
+      </Section>
 
       {deepDiveSection && (
-        <section className="section-container pt-2">
-          <div className="tonal-panel">
-            <h2 className="section-title">{deepDiveSection.title}</h2>
-            <div className="mt-5 grid gap-4">
-              {deepDiveSection.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-sm leading-7 text-muted md:text-base">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+        <Section>
+          <SectionHeading title={deepDiveSection.title} />
+          <div className="mt-6 max-w-2xl space-y-4 text-lg text-body">
+            {deepDiveSection.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-        </section>
+        </Section>
       )}
 
       {faqItems && faqItems.length > 0 && (
@@ -173,22 +203,13 @@ export default function IndustryLandingPage({
           title={faqTitle}
           intro={faqIntro}
           items={faqItems}
+          action={
+            <Button variant="secondary" href={contactTextHref} className="mt-6">
+              Text {contactPhone}
+            </Button>
+          }
         />
       )}
-
-      <section className="section-container pt-2">
-        <div className="tonal-panel">
-          <h2 className="section-title">Ready to order from this wholesale bag program?</h2>
-          <p className="mt-3 muted-text">
-            Browse the most relevant catalog and move straight into case-level quote building.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href={bottomCatalogHref} className="btn-secondary">
-              {bottomCatalogLabel}
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

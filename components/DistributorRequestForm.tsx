@@ -134,10 +134,10 @@ export default function DistributorRequestForm() {
 
   if (status === 'success') {
     return (
-      <section className="tonal-panel text-center">
-        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1E4D2B]">Request Received</p>
-        <h3 className="mt-4 text-3xl font-black text-[#1E4D2B]">Your pricing request was sent.</h3>
-        <p className="mt-3 text-sm leading-7 text-[#3D3D39]">
+      <section className="rounded-xl border border-line bg-white p-6 text-center sm:p-8">
+        <p className="kicker text-brand">Request Received</p>
+        <h3 className="mt-4 text-3xl text-ink">Your pricing request was sent.</h3>
+        <p className="mt-3 text-body">
           Thanks for reaching out. We will review your distributor requirements and follow up with the right
           pricing sheet and next steps.
         </p>
@@ -157,13 +157,13 @@ export default function DistributorRequestForm() {
 
   if (status === 'fallback') {
     return (
-      <section className="tonal-panel">
-        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1E4D2B]">Email Fallback</p>
-        <h3 className="mt-4 text-3xl font-black text-[#1E4D2B]">We could not submit online.</h3>
-        <p className="mt-3 text-sm leading-7 text-[#3D3D39]">
+      <section className="rounded-xl border border-line bg-white p-6 sm:p-8">
+        <p className="kicker text-brand">Email Fallback</p>
+        <h3 className="mt-4 text-3xl text-ink">We could not submit online.</h3>
+        <p className="mt-3 text-body">
           Your email app should open with a prefilled request to
           {' '}
-          <span className="font-semibold text-[#1E4D2B]">info@bagsupplyco.com</span>
+          <span className="break-words font-semibold text-brand">info@bagsupplyco.com</span>
           . If it does not, use the button below.
         </p>
         <a href={fallbackHref || buildMailto(form)} className="btn-primary mt-6">
@@ -174,56 +174,56 @@ export default function DistributorRequestForm() {
   }
 
   return (
-    <section className="tonal-panel">
-      <h3 className="text-2xl font-black text-[#1E4D2B]">Request a Pricing Sheet</h3>
-      <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
+    <section className="rounded-xl border border-line bg-white p-6 sm:p-8">
+      <h3 className="text-3xl text-ink">Request a Pricing Sheet</h3>
+      <p className="mt-2 text-body">
         Share your company details and the product categories you want to source.
       </p>
 
-      <form onSubmit={submit} className="mt-5 grid gap-4">
-        <div className="grid gap-4 md:grid-cols-2">
-          <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
+      <form onSubmit={submit} className="mt-6 grid gap-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink">
             Name *
             <input
               required
               type="text"
               value={form.name}
               onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
-              className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
+              className="min-h-[48px] w-full min-w-0 rounded-button border border-line-strong bg-white px-3 py-2 font-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             />
           </label>
-          <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
+          <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink">
             Company *
             <input
               required
               type="text"
               value={form.company}
               onChange={(event) => setForm((prev) => ({ ...prev, company: event.target.value }))}
-              className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
+              className="min-h-[48px] w-full min-w-0 rounded-button border border-line-strong bg-white px-3 py-2 font-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             />
           </label>
-          <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
+          <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink">
             Email *
             <input
               required
               type="email"
               value={form.email}
               onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
-              className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
+              className="min-h-[48px] w-full min-w-0 rounded-button border border-line-strong bg-white px-3 py-2 font-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             />
           </label>
-          <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
+          <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink">
             Phone
             <input
               type="tel"
               value={form.phone}
               onChange={(event) => setForm((prev) => ({ ...prev, phone: event.target.value }))}
-              className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
+              className="min-h-[48px] w-full min-w-0 rounded-button border border-line-strong bg-white px-3 py-2 font-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             />
           </label>
         </div>
 
-        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
+        <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink">
           Estimated monthly volume
           <select
             value={form.monthlyVolume}
@@ -233,7 +233,7 @@ export default function DistributorRequestForm() {
                 monthlyVolume: event.target.value as DistributorFormState['monthlyVolume'],
               }))
             }
-            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
+            className="min-h-[48px] w-full min-w-0 rounded-button border border-line-strong bg-white px-3 py-2 font-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {VOLUME_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -243,18 +243,19 @@ export default function DistributorRequestForm() {
           </select>
         </label>
 
-        <fieldset className="grid gap-3 text-sm font-semibold text-[#3D3D39]">
+        <fieldset className="grid min-w-0 gap-3 text-sm font-semibold text-ink">
           <legend>What products are you interested in?</legend>
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#1E4D2B]">{selectedProductsLabel}</p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <p className="text-sm font-normal text-muted-text">{selectedProductsLabel}</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {PRODUCT_OPTIONS.map((option) => {
               const checked = form.interestedProducts.includes(option)
               return (
                 <label
                   key={option}
-                  className="flex items-center gap-3 rounded-2xl border border-[#E3E3DE] bg-white px-4 py-3"
+                  className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-button border border-line bg-white px-4 py-3 font-normal text-body hover:border-brand"
                 >
                   <input
+                    className="h-4 w-4 flex-none"
                     type="checkbox"
                     checked={checked}
                     onChange={(event) => {
@@ -273,13 +274,13 @@ export default function DistributorRequestForm() {
           </div>
         </fieldset>
 
-        <label className="grid gap-1 text-sm font-semibold text-[#3D3D39]">
+        <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-ink">
           Message
           <textarea
             rows={5}
             value={form.message}
             onChange={(event) => setForm((prev) => ({ ...prev, message: event.target.value }))}
-            className="rounded-md border border-[#E3E3DE] bg-white px-3 py-2"
+            className="min-h-[48px] w-full min-w-0 rounded-button border border-line-strong bg-white px-3 py-2 font-normal text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           />
         </label>
 
@@ -300,7 +301,7 @@ export default function DistributorRequestForm() {
         >
           {status === 'submitting' ? (
             <span className="inline-flex items-center gap-2">
-              <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+              <span className="inline-block h-4 w-4 animate-spin rounded-full motion-reduce:animate-none border-2 border-white border-t-transparent" />
               Sending...
             </span>
           ) : (
@@ -309,7 +310,7 @@ export default function DistributorRequestForm() {
         </button>
 
         {status === 'error' && (
-          <p className="text-sm font-semibold text-red-700" role="status" aria-live="polite">
+          <p className="text-sm font-semibold text-error" role="status" aria-live="polite">
             {errorMessage}
           </p>
         )}

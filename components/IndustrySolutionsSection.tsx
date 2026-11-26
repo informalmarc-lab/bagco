@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { useMemo, useRef, useState } from 'react'
+import { CARD_BASE, CARD_LINK, Eyebrow, Heading, Section, SectionHeading, SmartLink, cx } from '@/components/ui'
 
 type IndustryPanel = {
   id: string
@@ -90,14 +90,14 @@ const INDUSTRIES: IndustryPanel[] = [
 function Icon({ id }: { id: string }) {
   if (id === 'dispensaries') {
     return (
-      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth="1.8">
         <path d="M12 3L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7l-8-4z" />
       </svg>
     )
   }
   if (id === 'pharmacies') {
     return (
-      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth="1.8">
         <path d="M12 5v14M5 12h14" />
         <rect x="4" y="4" width="16" height="16" rx="2" />
       </svg>
@@ -105,7 +105,7 @@ function Icon({ id }: { id: string }) {
   }
   if (id === 'veterinary') {
     return (
-      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth="1.8">
         <circle cx="7.5" cy="9" r="1.2" />
         <circle cx="12" cy="7.5" r="1.2" />
         <circle cx="16.5" cy="9" r="1.2" />
@@ -114,7 +114,7 @@ function Icon({ id }: { id: string }) {
     )
   }
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth="1.8">
       <rect x="4" y="6" width="16" height="14" rx="2" />
       <path d="M9 6V4h6v2" />
     </svg>
@@ -130,13 +130,17 @@ export default function IndustrySolutionsSection() {
   )
 
   return (
-    <section id="industry-solutions" className="section-container border-t border-[#E3E3DE] py-12 md:py-16">
-      <h2 className="section-title">What each industry orders</h2>
-      <p className="mt-4 max-w-2xl text-lg muted-text">
-        Pick one to see the bags, lead times, and catalogs that fit.
-      </p>
+    <Section id="industry-solutions" tone="white" border="top">
+      <SectionHeading
+        title="What each industry orders"
+        lede="Pick one to see the bags, lead times, and catalogs that fit."
+      />
 
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Choose an industry">
+      <div
+        className="mt-10 inline-flex max-w-full flex-wrap gap-1 rounded-lg border border-line bg-surface-cream p-1"
+        role="group"
+        aria-label="Choose an industry"
+      >
         {INDUSTRIES.map((industry) => {
           const isActive = industry.id === activeId
           return (
@@ -144,12 +148,12 @@ export default function IndustrySolutionsSection() {
               key={industry.id}
               type="button"
               aria-pressed={isActive}
+              aria-controls="industry-solutions-panel"
               onClick={() => setActiveId(industry.id)}
-              className={`inline-flex min-h-[48px] items-center gap-2.5 rounded-full border px-5 text-[15px] font-bold ${
-                isActive
-                  ? 'border-brand-600 bg-brand-600 text-white'
-                  : 'border-[#C9C9C1] bg-white text-[#1A1A1A] hover:border-brand-600 hover:text-brand-600'
-              }`}
+              className={cx(
+                'inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-4 sm:text-[15px]',
+                isActive ? 'bg-brand text-white' : 'text-ink hover:bg-tint-strong',
+              )}
             >
               <Icon id={industry.id} />
               {industry.title}
@@ -160,43 +164,52 @@ export default function IndustrySolutionsSection() {
 
       <div
         ref={panelRef}
-        className="mt-5 overflow-hidden rounded-xl border border-[#E3E3DE] bg-white p-6 md:p-8"
+        id="industry-solutions-panel"
+        aria-live="polite"
+        className={cx(CARD_BASE, 'mt-5 overflow-hidden p-5 sm:p-6 md:p-8')}
       >
         <div key={active.id} className="industry-panel">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h3 className="text-3xl text-ink">{active.title}</h3>
-              <p className="mt-1 text-sm text-muted">{active.examples}</p>
+            <div className="min-w-0">
+              <Heading level={3} size="card">
+                {active.title}
+              </Heading>
+              <p className="mt-1 text-sm text-muted-text">{active.examples}</p>
             </div>
-            <p className="rounded-md bg-[#EEF4EF] px-3 py-1.5 text-sm font-semibold text-brand-600">{active.leadTime}</p>
+            <p className="max-w-full rounded-button bg-tint-brand px-3 py-1.5 text-sm font-semibold text-brand">
+              {active.leadTime}
+            </p>
           </div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_280px]">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10">
             <ul className="space-y-4">
               {active.facts.map((fact) => (
-                <li key={fact} className="flex gap-3 leading-7 text-muted">
-                  <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent-500" aria-hidden="true" />
-                  {fact}
+                <li key={fact} className="flex gap-3 leading-7 text-body">
+                  <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                  <span className="min-w-0">{fact}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="space-y-2">
-              <p className="text-xs font-black uppercase tracking-wider text-brand-600">Catalogs</p>
+            <div className="min-w-0 space-y-2">
+              <Eyebrow tone="muted">Catalogs</Eyebrow>
               {active.catalogs.map((catalog) => (
-                <Link
+                <SmartLink
                   key={catalog.href}
                   href={catalog.href}
-                  className="flex min-h-[48px] items-center justify-between rounded-lg border border-[#E3E3DE] bg-white px-4 py-3 hover:border-brand-600"
+                  className={cx(
+                    CARD_LINK,
+                    'flex min-h-[48px] items-center justify-between gap-3 rounded-button border border-line bg-white px-4 py-3',
+                  )}
                 >
-                  <span className="text-sm font-bold text-brand-600">{catalog.label}</span>
-                  <span className="ml-3 text-xs text-muted">{catalog.note}</span>
-                </Link>
+                  <span className="text-sm font-bold text-brand">{catalog.label}</span>
+                  <span className="text-right text-xs text-muted-text">{catalog.note}</span>
+                </SmartLink>
               ))}
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }
