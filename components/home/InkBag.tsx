@@ -24,7 +24,7 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
   const nameSize = shown.length <= 15 ? 25 : Math.max(11, Math.round((25 * 15) / shown.length))
 
   return (
-    <div className="mx-auto w-full max-w-[440px] rounded-2xl border border-white/10 bg-[#173C22] px-6 pb-6 pt-7 sm:px-8 sm:pb-7 sm:pt-8">
+    <div className="mx-auto w-full max-w-[440px] rounded-2xl border border-white/10 bg-brand-deep px-6 pb-6 pt-7 sm:px-8 sm:pb-7 sm:pt-8">
       <svg
         viewBox="0 0 300 432"
         className="mx-auto block h-auto w-[210px] sm:w-[250px]"
@@ -103,7 +103,10 @@ export default function InkBag({ name, lines, mark }: InkBagProps) {
         />
       </label>
 
-      <fieldset className="mt-4">
+      {/* A fieldset defaults to min-inline-size: min-content, so the 8 swatches (316px + 50px card padding/border)
+          forced the hero grid column to 366px and pushed it 7px past a 375px screen. Below 390px the fieldset may
+          shrink, so the swatches narrow slightly instead. Scoped so nothing changes at 390px and up. */}
+      <fieldset className="mt-4 max-[389px]:min-w-0">
         <legend className="sr-only">Try a stock ink color</legend>
         <p className="flex items-baseline justify-between gap-3 text-sm text-white/75">
           <span>Try a stock ink</span>

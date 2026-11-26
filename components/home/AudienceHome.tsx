@@ -1,10 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import InkBag from '@/components/home/InkBag'
 import SizeLineup, { DISPENSARY_LINEUP, type LineupBag } from '@/components/home/SizeLineup'
 import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { Button, FactsBand, Heading, Section, SectionHeading } from '@/components/ui'
 
 type AudienceKey = 'dispensary' | 'pharmacy' | 'vet'
 
@@ -98,7 +98,7 @@ export default function AudienceHome() {
 
   return (
     <>
-      <section className="edge-serrated bg-[#1E4D2B] text-white">
+      <section className="edge-serrated bg-brand text-white">
         <div className="section-container grid items-center gap-10 pb-12 pt-8 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -115,7 +115,7 @@ export default function AudienceHome() {
                       aria-pressed={selected}
                       onClick={() => choose(item.key)}
                       className={`min-h-[44px] whitespace-nowrap rounded-md px-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4 sm:text-[15px] ${
-                        selected ? 'bg-white text-[#1E4D2B]' : 'text-white/80 hover:bg-white/10 hover:text-white'
+                        selected ? 'bg-white text-brand' : 'text-white/80 hover:bg-white/10 hover:text-white'
                       }`}
                     >
                       {item.tab}
@@ -124,76 +124,38 @@ export default function AudienceHome() {
                 })}
               </div>
             </div>
-            <h1
-              className="mt-8 font-display text-[2.9rem] font-extrabold leading-[0.94] tracking-[-0.02em] sm:text-6xl md:mt-10 lg:text-[4.75rem]"
-              style={{ fontStretch: '78%', color: '#FFFFFF' }}
-            >
+            <Heading level={1} size="hero" tone="white" className="mt-8 md:mt-10">
               Your logo on every bag that leaves the counter.
-            </h1>
+            </Heading>
             <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-white/85" aria-live="polite">
               {audience.intro} Made in Monroe, North Carolina by a family that has been making bags since 1955.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/makeyourquote"
-                className="inline-flex min-h-[54px] items-center gap-2 rounded-lg bg-white px-7 text-[17px] font-bold text-[#1E4D2B] shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:bg-[#F1F1EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
+              <Button variant="heroPrimary" href="/makeyourquote" arrow>
                 Get a price
-                <span aria-hidden="true">→</span>
-              </Link>
-              <a
-                href={contactTextHref}
-                className="inline-flex min-h-[54px] items-center rounded-lg border-2 border-white/60 px-7 text-[17px] font-bold text-white hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
+              </Button>
+              <Button variant="heroSecondary" href={contactTextHref}>
                 Text {contactPhone}
-              </a>
+              </Button>
             </div>
             <p className="mt-5 text-sm text-white/75">Prices online, no sales call needed. Most quotes take 2 minutes.</p>
           </div>
           <InkBag name={audience.bagName} lines={audience.bagLines} mark={audience.mark} />
         </div>
 
-        <div className="border-t border-white/15">
-          <dl className="section-container grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-4 md:gap-x-10 md:py-8">
-            {FACTS.map((fact) => (
-              <div key={fact.label}>
-                <dt className="sr-only">{fact.label}</dt>
-                <dd>
-                  <span className="block font-display text-2xl font-extrabold text-white sm:text-[1.75rem]" style={{ fontStretch: '78%' }}>
-                    {fact.value}
-                  </span>
-                  <span className="mt-1 block text-sm leading-snug text-white/75">{fact.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <FactsBand facts={FACTS} />
       </section>
 
-      <section className="section-container py-16 md:py-24">
-        <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
-          <div>
-            <h2
-              className="font-display text-4xl font-extrabold tracking-[-0.01em] text-[#1A1A1A] sm:text-5xl"
-              style={{ fontStretch: '78%' }}
-            >
-              {audience.sizesTitle}
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg text-[#3D3D39]">
-              Drawn to scale, so you can see what fits your counter.
-            </p>
-          </div>
-          <Link
-            href={audience.moreHref}
-            className="font-semibold text-[#1E4D2B] underline decoration-1 underline-offset-4 hover:text-[#1A1A1A]"
-          >
-            {audience.moreLabel}
-          </Link>
-        </div>
+      <Section>
+        <SectionHeading
+          title={audience.sizesTitle}
+          lede="Drawn to scale, so you can see what fits your counter."
+          action={{ href: audience.moreHref, label: audience.moreLabel }}
+        />
         <div className="mt-10">
           <SizeLineup lineup={audience.lineup} />
         </div>
-      </section>
+      </Section>
     </>
   )
 }

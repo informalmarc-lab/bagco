@@ -19,6 +19,9 @@ module.exports = {
           700: '#173c22',
           800: '#112b19',
           900: '#0b1c10',
+          // Design-system tokens (values live in app/globals.css :root). The numbered shades above are legacy.
+          DEFAULT: 'var(--bsc-green)',
+          deep: 'var(--bsc-green-deep)',
         },
         // The gold accent scale is retired (it failed contrast as text). These names now map to brand greens
         // and the kraft border names map to neutral greys, so older pages pick up the homepage palette.
@@ -39,9 +42,45 @@ module.exports = {
           400: '#b4b4aa',
           500: '#8c8c86',
         },
+        // Legacy aliases: keep these values as they are (older pages rely on them).
+        // cream = --bsc-cream, ink = --bsc-ink. `muted` follows --muted-rgb, which flips inside .page-hero.
         cream: '#faf6f0',
         ink: '#1a1a1a',
         muted: 'rgba(var(--muted-rgb), <alpha-value>)',
+
+        // Design-system tokens. Values live in app/globals.css :root (--bsc-*); see components/ui/README.md.
+        // They are CSS variables, so opacity modifiers (text-body/50) do not apply; use white/xx on dark bands.
+        body: 'var(--bsc-body)',
+        'muted-text': 'var(--bsc-muted)',
+        line: {
+          DEFAULT: 'var(--bsc-line)',
+          strong: 'var(--bsc-line-strong)',
+        },
+        surface: {
+          DEFAULT: 'var(--bsc-white)',
+          cream: 'var(--bsc-cream)',
+          dark: 'var(--bsc-dark)',
+        },
+        tint: {
+          DEFAULT: 'var(--bsc-tint)',
+          strong: 'var(--bsc-tint-strong)',
+          'on-green': 'var(--bsc-tint-on-green)',
+          brand: 'var(--bsc-tint-brand)',
+        },
+        error: 'var(--bsc-error)',
+      },
+      boxShadow: {
+        'card-hover': 'var(--bsc-shadow-card-hover)',
+        menu: 'var(--bsc-shadow-menu)',
+        'hero-button': 'var(--bsc-shadow-hero-button)',
+      },
+      borderRadius: {
+        card: 'var(--bsc-radius-card)',
+        panel: 'var(--bsc-radius-panel)',
+        button: 'var(--bsc-radius-button)',
+      },
+      maxWidth: {
+        container: 'var(--bsc-container)',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'sans-serif'],

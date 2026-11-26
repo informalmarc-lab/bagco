@@ -26,6 +26,46 @@
   --btn2-border: rgb(30, 77, 43);
   --btn2-bg-hover: #eef4ef;
   --kicker: rgb(30, 77, 43);
+
+  /* ------------------------------------------------------------------
+     Design-system tokens (the homepage palette, type and spacing).
+     This is the ONE place these values live. tailwind.config.js exposes
+     them as theme tokens (text-ink, text-body, text-muted-text,
+     border-line, bg-brand, shadow-card-hover, rounded-card ...).
+     The token table is in components/ui/README.md.
+     These are constants: unlike --ink-rgb / --muted-rgb they do not
+     flip inside .page-hero.
+     ------------------------------------------------------------------ */
+  /* Text */
+  --bsc-ink: #1a1a1a; /* headings, strong text */
+  --bsc-body: #3d3d39; /* paragraphs on light backgrounds */
+  --bsc-muted: #5f5f5a; /* footnotes, meta, captions, labels */
+  /* Lines */
+  --bsc-line: #e3e3de; /* every 1px hairline: cards, dividers, tables */
+  --bsc-line-strong: #d9d9d2; /* input and hamburger borders */
+  /* Brand */
+  --bsc-green: #1e4d2b; /* hero band, links, prices, step numbers, focus */
+  --bsc-green-deep: #173c22; /* primary hover, InkBag panel */
+  /* Surfaces */
+  --bsc-cream: #faf6f0; /* page background (alternating "off-white" sections) */
+  --bsc-white: #ffffff; /* alternating white sections, cards, header */
+  --bsc-dark: #1a1a1a; /* top trust bar, photo strip band */
+  /* Hover tints */
+  --bsc-tint: #f3f3ef; /* dropdown / mobile link hover */
+  --bsc-tint-strong: #efefea; /* nav chip hover */
+  --bsc-tint-on-green: #f1f1ec; /* white button hover on green */
+  --bsc-tint-brand: #eef4ef; /* .btn-secondary hover */
+  --bsc-error: #c0392b;
+  /* Radius */
+  --bsc-radius-card: 12px; /* cards and panels (= rounded-xl) */
+  --bsc-radius-panel: 16px; /* InkBag-style feature panel (= rounded-2xl) */
+  --bsc-radius-button: 8px; /* buttons, inputs, photos (= rounded-lg) */
+  /* Shadows (cards are flat at rest) */
+  --bsc-shadow-card-hover: 0 14px 34px rgba(26, 26, 26, 0.1);
+  --bsc-shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --bsc-shadow-hero-button: 0 8px 24px rgba(0, 0, 0, 0.18);
+  /* Layout */
+  --bsc-container: 1200px;
 }
 
 html {
@@ -895,7 +935,8 @@ html.a11y-high-contrast [class*='text-accent-'] {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
-    border: 1px solid rgba(196, 147, 90, 0.45);
+    /* Was legacy gold rgba(196, 147, 90, 0.45); now the shared hairline. */
+    border: 1px solid var(--bsc-line);
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.95);
     padding: 0.45rem;
@@ -1267,4 +1308,113 @@ html.a11y-reduce-motion .photo-strip {
 
 html.a11y-reduce-motion .photo-strip-track {
   animation: none !important;
+}
+
+/* ----------------------------------------------------------------------
+   Shared CSS fixes (design-system step, see DESIGN_AUDIT.md "Shared CSS
+   fixes"). Unlayered on purpose so they are always emitted. Every rule
+   here is scoped to .page-hero, legacy green-gradient panels, or new token
+   classes, none of which the homepage uses. (The .mobile-sticky-cta border
+   above is chrome and is the one exception.)
+   ---------------------------------------------------------------------- */
+
+/* 1. Brand-green text inside the green .page-hero was green on green.
+      Map the legacy green text classes to the hero ink (white); light
+      cards nested in the hero (and white chips) keep the green. */
+.page-hero {
+  --hero-accent-text: #fff;
+}
+
+.page-hero :is(.surface-card, .tonal-panel, .hero-panel, .on-light, .bg-white) {
+  --hero-accent-text: rgb(30, 77, 43);
+}
+
+html.a11y-high-contrast .page-hero,
+html.a11y-high-contrast .page-hero :is(.surface-card, .tonal-panel, .hero-panel, .on-light, .bg-white) {
+  --hero-accent-text: #000;
+}
+
+.page-hero :is(.text-accent-500, .text-accent-600, .text-accent-700, .text-brand, .text-brand-500, .text-brand-600, .text-brand-700),
+.page-hero :is(.hover\:text-accent-600, .hover\:text-accent-700, .hover\:text-brand-600, .hover\:text-brand-700):hover {
+  color: var(--hero-accent-text);
+}
+
+/* 2. White chips (`rounded-full bg-white text-muted`) inside .page-hero
+      inherited the flipped light --muted-rgb / --ink-rgb and vanished.
+      A white surface inside the hero gets the light-section colours back
+      (same values as .on-light). */
+.page-hero .bg-white {
+  --ink-rgb: 26, 26, 26;
+  --muted-rgb: 61, 61, 57;
+  --kicker: rgb(30, 77, 43);
+  --btn-bg: rgb(30, 77, 43);
+  --btn-bg-hover: #173c22;
+  --btn-fg: #fff;
+  --btn2-bg: #fff;
+  --btn2-fg: rgb(30, 77, 43);
+  --btn2-border: rgb(30, 77, 43);
+  --btn2-bg-hover: #eef4ef;
+}
+
+html.a11y-high-contrast .page-hero .bg-white {
+  --ink-rgb: 0, 0, 0;
+  --muted-rgb: 35, 35, 35;
+}
+
+/*    .btn-quiet (green text, pale border) was invisible on the green hero:
+      on the hero it becomes the white outline button; on light cards in the
+      hero it keeps its normal look. */
+.page-hero .btn-quiet {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: #fff;
+}
+
+.page-hero .btn-quiet:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.page-hero :is(.surface-card, .tonal-panel, .hero-panel, .on-light, .bg-white) .btn-quiet {
+  border-color: #d9d9d2;
+  background: transparent;
+  color: rgb(var(--brand-rgb));
+}
+
+.page-hero :is(.surface-card, .tonal-panel, .hero-panel, .on-light, .bg-white) .btn-quiet:hover {
+  border-color: rgb(var(--brand-rgb));
+}
+
+html.a11y-high-contrast .page-hero .btn-quiet {
+  border-color: #000;
+  color: #000;
+}
+
+/* 3. `overflow-hidden` on .page-hero clipped the serrated ::after edge
+      (it hangs 7px below the hero). Clip sideways only, so decorative
+      glows still can't cause horizontal scroll. Browsers without
+      overflow: clip keep the old overflow: hidden. */
+.page-hero.overflow-hidden {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* 4. .btn-primary flips to white on green surfaces. The legacy CTA panels
+      use a green linear-gradient (not bg-brand-600), so they missed the
+      flip; the new bg-brand / bg-brand-deep token classes are added too. */
+.bg-brand .btn-primary,
+.bg-brand-deep .btn-primary,
+[class*='bg-[linear-gradient(135deg,#1E4D2B'] .btn-primary {
+  border-color: #fff;
+  background: #fff;
+  color: rgb(var(--brand-rgb));
+  box-shadow: none;
+}
+
+.bg-brand .btn-primary:hover,
+.bg-brand-deep .btn-primary:hover,
+[class*='bg-[linear-gradient(135deg,#1E4D2B'] .btn-primary:hover {
+  border-color: #f1f1ec;
+  background: #f1f1ec;
+  color: rgb(var(--brand-rgb));
 }

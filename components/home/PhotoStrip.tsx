@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { GalleryPhoto, Heading } from '@/components/ui'
 
 // Real printed bags from the gallery. The list is rendered twice so the strip can loop without a gap.
 const PHOTOS = [
@@ -16,14 +16,11 @@ const PHOTOS = [
 
 export default function PhotoStrip() {
   return (
-    <section aria-label="Printed bags from our gallery" className="overflow-hidden bg-[#1A1A1A] py-10 md:py-14">
+    <section aria-label="Printed bags from our gallery" className="overflow-hidden bg-surface-dark py-10 md:py-14">
       <div className="section-container flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-        <h2
-          className="font-display text-3xl font-extrabold tracking-[-0.01em] sm:text-4xl"
-          style={{ fontStretch: '78%', color: '#FFFFFF' }}
-        >
+        <Heading level={2} size="band" tone="white">
           Printed bags, straight off the press.
-        </h2>
+        </Heading>
         <p className="max-w-sm text-white/70">Photos from our gallery. One, two, and three color work on white paper.</p>
       </div>
       <div className="photo-strip mt-8">
@@ -31,14 +28,7 @@ export default function PhotoStrip() {
           {[0, 1].map((copy) =>
             PHOTOS.map((photo) => (
               <li key={`${copy}-${photo.src}`} aria-hidden={copy === 1 ? true : undefined} className="photo-strip-item">
-                <Image
-                  src={photo.src}
-                  alt={copy === 0 ? photo.alt : ''}
-                  width={260}
-                  height={340}
-                  sizes="260px"
-                  className="h-[260px] w-[200px] rounded-lg object-cover sm:h-[340px] sm:w-[260px]"
-                />
+                <GalleryPhoto src={photo.src} alt={copy === 0 ? photo.alt : ''} />
               </li>
             )),
           )}

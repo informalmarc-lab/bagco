@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import products from '@/data/makeYourQuoteProducts.json'
+import { Button, Heading, PriceTable, SpecList } from '@/components/ui'
 
 type QuoteProduct = { item: string; size: string; pack: number; prices: Record<string, number> }
 
@@ -72,7 +72,7 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
     <div>
       {/* Bags drawn to the same scale, standing on one shelf line. Each faint rule is one inch. */}
       <div
-        className="relative overflow-hidden rounded-t-xl border border-b-0 border-[#E3E3DE] bg-white px-3 pt-8 [--ppi:10px] sm:px-10 sm:pt-10 sm:[--ppi:20px]"
+        className="relative overflow-hidden rounded-t-xl border border-b-0 border-line bg-white px-3 pt-8 [--ppi:10px] sm:px-10 sm:pt-10 sm:[--ppi:20px]"
         aria-hidden="true"
       >
         <div
@@ -87,7 +87,7 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
             className="pointer-events-none absolute left-0 right-0 hidden border-t border-dashed border-[#C9C9C1] sm:block"
             style={{ bottom: `calc(var(--ppi) * ${mark})` }}
           >
-            <span className="absolute -top-2.5 left-2 bg-white px-1 text-[11px] font-semibold text-[#5F5F5A]">{mark}&quot;</span>
+            <span className="absolute -top-2.5 left-2 bg-white px-1 text-[11px] font-semibold text-muted-text">{mark}&quot;</span>
           </span>
         ))}
         <div className="relative grid grid-cols-3 items-end gap-2 sm:gap-10">
@@ -95,7 +95,7 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
             <div key={bag.item} className="flex items-end justify-center gap-2 sm:gap-3">
               <div className="flex flex-col items-center" style={{ height: `calc(var(--ppi) * ${bag.h})` }}>
                 <span className="w-px flex-1 bg-[#8C8C86]" />
-                <span className="whitespace-nowrap bg-white px-0.5 py-1 text-[11px] font-bold text-[#1A1A1A] sm:text-sm">{inches(bag.h)}&quot;</span>
+                <span className="whitespace-nowrap bg-white px-0.5 py-1 text-[11px] font-bold text-ink sm:text-sm">{inches(bag.h)}&quot;</span>
                 <span className="w-px flex-1 bg-[#8C8C86]" />
               </div>
               <BagFace w={bag.w} h={bag.h} />
@@ -103,75 +103,54 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
           ))}
         </div>
       </div>
-      <div className="border-t-2 border-[#1A1A1A]" aria-hidden="true" />
-      <p className="mt-3 text-xs text-[#5F5F5A]">Front view, drawn to scale. Each line is one inch.</p>
+      <div className="border-t-2 border-ink" aria-hidden="true" />
+      <p className="mt-3 text-xs text-muted-text">Front view, drawn to scale. Each line is one inch.</p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-3 sm:gap-10">
         {lineup.map((bag) => {
           const price = priceAtMinimum(bag.item, bag.minimum)
           const bands = priceBands(bag.item, bag.minimum)
           return (
-            <div key={bag.item} className="reveal flex flex-col rounded-xl border border-[#E3E3DE] bg-white p-5 sm:p-6">
+            <div key={bag.item} className="reveal flex flex-col rounded-xl border border-line bg-white p-5 sm:p-6">
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-display text-4xl font-extrabold text-[#1A1A1A]">{bag.item}</h3>
+                <Heading level={3} size="item">
+                  {bag.item}
+                </Heading>
                 {price !== null && (
-                  <p className="text-right text-sm text-[#3D3D39]">
+                  <p className="text-right text-sm text-body">
                     from{' '}
-                    <span className="font-display text-2xl font-extrabold text-[#1E4D2B]" style={{ fontStretch: '78%' }}>
+                    <span className="font-display text-2xl font-extrabold text-brand" style={{ fontStretch: '78%' }}>
                       ${price.toFixed(2)}
                     </span>
-                    <span className="block text-xs text-[#5F5F5A]">per 1,000 bags</span>
+                    <span className="block text-xs text-muted-text">per 1,000 bags</span>
                   </p>
                 )}
               </div>
-              <p className="mt-1 font-semibold text-[#1E4D2B]">{bag.note}</p>
-              <dl className="mt-4 space-y-1.5 text-sm text-[#3D3D39]">
-                <div className="flex justify-between gap-4 border-b border-[#E3E3DE] pb-1.5">
-                  <dt>Size</dt>
-                  <dd className="font-semibold text-[#1A1A1A]">
-                    {bag.d
+              <p className="mt-1 font-semibold text-brand">{bag.note}</p>
+              <SpecList
+                className="mt-4"
+                rows={[
+                  {
+                    label: 'Size',
+                    value: bag.d
                       ? `${inches(bag.w)}" × ${inches(bag.d)}" × ${inches(bag.h)}"`
-                      : `${inches(bag.w)}" × ${inches(bag.h)}"`}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4 border-b border-[#E3E3DE] pb-1.5">
-                  <dt>Style</dt>
-                  <dd className="font-semibold text-[#1A1A1A]">{bag.label}</dd>
-                </div>
-                <div className="flex justify-between gap-4 pb-1.5">
-                  <dt>Minimum order</dt>
-                  <dd className="font-semibold text-[#1A1A1A]">{bag.minimum.toLocaleString('en-US')} bags</dd>
-                </div>
-              </dl>
-              {bands.length > 1 && (
-                <table className="mt-4 w-full text-sm">
-                  <caption className="pb-1.5 text-left text-xs font-bold uppercase tracking-[0.08em] text-[#5F5F5A]">
-                    Price per 1,000 bags
-                  </caption>
-                  <tbody>
-                    {bands.map((band, index) => (
-                      <tr key={band.quantity} className="border-t border-[#E3E3DE]">
-                        <th scope="row" className="py-1.5 text-left font-normal text-[#3D3D39]">
-                          {band.quantity.toLocaleString('en-US')} bags
-                        </th>
-                        <td className={`py-1.5 text-right font-semibold ${index === bands.length - 1 ? 'text-[#1E4D2B]' : 'text-[#1A1A1A]'}`}>
-                          ${band.price.toFixed(2)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
+                      : `${inches(bag.w)}" × ${inches(bag.h)}"`,
+                  },
+                  { label: 'Style', value: bag.label },
+                  { label: 'Minimum order', value: `${bag.minimum.toLocaleString('en-US')} bags` },
+                ]}
+              />
+              {bands.length > 1 && <PriceTable className="mt-4" bands={bands} />}
               <div className="mt-auto pt-5">
-                <Link href={`/makeyourquote?item=${bag.item.replace(/\D/g, '')}`} className="btn-secondary w-full">
+                <Button variant="secondary" fullWidth href={`/makeyourquote?item=${bag.item.replace(/\D/g, '')}`}>
                   Price the {bag.item}
-                </Link>
+                </Button>
               </div>
             </div>
           )
         })}
       </div>
-      <p className="mt-6 text-sm text-[#5F5F5A]">
+      <p className="mt-6 text-sm text-muted-text">
         Prices are at the minimum order, for 1 or 2 colors on the front; 3 colors adds 25% on smaller runs. Add a one-time $75 plate per size. Bigger runs cost less per bag.
       </p>
     </div>
