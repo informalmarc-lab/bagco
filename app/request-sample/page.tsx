@@ -1,35 +1,53 @@
-import Link from 'next/link'
-import { contactTextHref } from '@/components/siteConfig'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { Button, Callout, PageHero, Section, SectionHeading } from '@/components/ui'
+
+const details = [
+  'Bag type and preferred size',
+  'Expected quantity and timeline',
+  'Shipping city and state',
+  'Any print or branding requirements',
+]
 
 export default function RequestSamplePage() {
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Samples</p>
-          <h1 className="heading-display mt-5">Request Samples</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            Use the contact form or quote builder so our team can confirm the right size, print path, and shipping details.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn-primary">Contact Form</Link>
-            <a href={contactTextHref} className="btn-secondary">Text Us</a>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Samples"
+        title="Request Samples"
+        lede="Use the contact form or quote builder so our team can confirm the right size, print path, and shipping details."
+        actions={
+          <>
+            <Button size="lg" href="/contact">
+              Contact form
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+      />
 
-      <section className="section-container py-20">
-        <div className="tonal-panel">
-          <h2 className="section-title text-2xl md:text-3xl">Include These Details</h2>
-          <div className="mt-5 grid gap-3 md:grid-cols-2">
-            <p className="surface-card rounded-2xl p-4 text-sm font-semibold text-muted">Bag type and preferred size</p>
-            <p className="surface-card rounded-2xl p-4 text-sm font-semibold text-muted">Expected quantity and timeline</p>
-            <p className="surface-card rounded-2xl p-4 text-sm font-semibold text-muted">Shipping city and state</p>
-            <p className="surface-card rounded-2xl p-4 text-sm font-semibold text-muted">Any print or branding requirements</p>
-          </div>
-          <Link href="/contact" className="btn-secondary mt-6">Go to Contact Form</Link>
+      <Section>
+        <SectionHeading title="Include these details" />
+        <ul className="mt-10 grid max-w-4xl grid-cols-1 gap-x-10 sm:grid-cols-2">
+          {details.map((item) => (
+            <li key={item} className="flex min-w-0 items-start gap-3 border-t border-line py-4 text-lg text-body">
+              <span aria-hidden="true" className="font-bold text-brand">
+                ✓
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button variant="secondary" href="/contact">
+            Go to contact form
+          </Button>
         </div>
-      </section>
+        <Callout className="mt-12" action={<Button href="/makeyourquote">Get a price</Button>}>
+          Just need a price? The quote tool shows it in about 2 minutes.
+        </Callout>
+      </Section>
     </div>
   )
 }

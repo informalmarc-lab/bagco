@@ -1,6 +1,7 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
+import { Heading } from '@/components/ui'
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -27,8 +28,9 @@ const initialForm = {
 
 type FormKey = keyof typeof initialForm
 
-const inputClass = 'min-h-12 w-full rounded-xl border border-kraft-400/30 bg-white px-3.5 py-3 text-base font-normal'
-const labelClass = 'grid gap-1.5 text-base font-semibold text-muted'
+// Border, focus ring and 16px text come from the global #main-content field rule.
+const inputClass = 'min-h-12 w-full min-w-0 rounded-lg bg-white px-3.5 py-3 text-base font-normal'
+const labelClass = 'grid min-w-0 gap-1.5 text-base font-semibold text-ink'
 
 export default function SampleRequestForm() {
   const [form, setForm] = useState(initialForm)
@@ -84,9 +86,11 @@ export default function SampleRequestForm() {
 
   if (status === 'success') {
     return (
-      <section className="tonal-panel text-center" role="status">
-        <h2 className="font-serif text-2xl text-ink md:text-3xl">Thank you!</h2>
-        <p className="mt-3 text-base text-muted">
+      <section className="rounded-xl border border-line bg-white p-6 text-center sm:p-8" role="status" aria-live="polite">
+        <Heading level={2} size="band">
+          Thank you!
+        </Heading>
+        <p className="mx-auto mt-3 max-w-md text-base text-body">
           Got it — Marc will reach out to confirm and get your samples in the mail.
         </p>
       </section>
@@ -94,7 +98,7 @@ export default function SampleRequestForm() {
   }
 
   return (
-    <section className="tonal-panel">
+    <section className="min-w-0 rounded-xl border border-line bg-white p-5 sm:p-7">
       <form onSubmit={submit} className="grid gap-5">
         <label className={labelClass}>
           Your name *
@@ -109,7 +113,7 @@ export default function SampleRequestForm() {
           <input required type="text" autoComplete="street-address" value={form.street} onChange={update('street')} className={inputClass} />
         </label>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-[1fr_6rem_8rem]">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-[minmax(0,1fr)_6rem_8rem]">
           <label className={`${labelClass} col-span-2 sm:col-span-1`}>
             City *
             <input required type="text" autoComplete="address-level2" value={form.city} onChange={update('city')} className={inputClass} />
@@ -132,7 +136,7 @@ export default function SampleRequestForm() {
           </label>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className={labelClass}>
             Phone
             <input type="tel" autoComplete="tel" value={form.phone} onChange={update('phone')} className={inputClass} />
@@ -142,14 +146,14 @@ export default function SampleRequestForm() {
             <input type="email" autoComplete="email" value={form.email} onChange={update('email')} className={inputClass} />
           </label>
         </div>
-        <p className="-mt-2 text-sm text-muted">Phone or email required.</p>
+        <p className="-mt-2 text-sm text-muted-text">Phone or email required.</p>
 
-        <fieldset className="grid gap-2">
-          <legend className="mb-2 text-base font-semibold text-muted">Which sizes would you like?</legend>
+        <fieldset className="grid min-w-0 gap-2">
+          <legend className="mb-2 text-base font-semibold text-ink">Which sizes would you like?</legend>
           {SAMPLE_SIZES.map((size) => (
             <label
               key={size}
-              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-kraft-400/30 bg-white px-4 py-3 text-base"
+              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line-strong bg-white px-4 py-3 text-base text-ink hover:border-brand has-[:checked]:border-brand has-[:checked]:bg-tint-brand motion-reduce:transition-none"
             >
               <input
                 type="checkbox"
@@ -187,7 +191,7 @@ export default function SampleRequestForm() {
         </button>
 
         {status === 'error' && (
-          <p className="text-base font-semibold text-red-700" role="alert">
+          <p className="text-base font-semibold text-error" role="alert">
             {errorMessage}
           </p>
         )}

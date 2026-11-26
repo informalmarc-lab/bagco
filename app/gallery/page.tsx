@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { galleryAlt, galleryLabel } from '@/components/pages/info/galleryLabels'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { Button, PageHero, Section, SectionHeading } from '@/components/ui'
 
 type GalleryImage = { src: string; folder: string; name: string }
 
@@ -36,78 +38,108 @@ export default function GalleryPage() {
   }, [selected])
 
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Gallery</p>
-          <h1 className="heading-display mt-5">Production Gallery</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            Browse real bag program imagery across catalog families and custom print work.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Build a Quote</Link>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Gallery"
+        title="Production Gallery"
+        lede="Browse real bag program imagery across catalog families and custom print work."
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+      />
 
-      <section className="section-container py-20">
+      <Section aria-label="Gallery photos">
         {loading ? (
-          <p className="tonal-panel text-center muted-text">Loading gallery...</p>
+          <p className="rounded-xl border border-line bg-white p-6 text-center text-body" role="status" aria-live="polite">
+            Loading gallery...
+          </p>
         ) : images.length === 0 ? (
-          <p className="tonal-panel text-center muted-text">No gallery images are available yet.</p>
+          <p className="rounded-xl border border-line bg-white p-6 text-center text-body" role="status" aria-live="polite">
+            No gallery images are available yet.
+          </p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
             {images.map((img, idx) => (
-              <button
-                key={`${img.src}-${idx}`}
-                type="button"
-                onClick={() => setSelected(img)}
-                className="surface-card overflow-hidden rounded-2xl text-left"
-              >
-                <div className="relative aspect-square">
-                  <Image src={img.src} alt={img.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 25vw" />
-                </div>
-                <div className="border-t border-kraft-400/40 px-3 py-2">
-                  <p className="truncate text-xs font-black uppercase tracking-[0.09em] text-accent-600">{img.folder}</p>
-                </div>
-              </button>
+              <li key={`${img.src}-${idx}`} className="min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setSelected(img)}
+                  aria-label={`View larger: ${galleryAlt(img.folder)}`}
+                  className="group block w-full overflow-hidden rounded-xl border border-line bg-white text-left transition-[border-color,box-shadow] hover:border-brand hover:shadow-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
+                >
+                  <span className="relative block aspect-square bg-white">
+                    <Image
+                      src={img.src}
+                      alt=""
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                      sizes="(min-width: 1280px) 280px, (min-width: 768px) 33vw, 50vw"
+                    />
+                  </span>
+                  <span className="block truncate border-t border-line px-3 py-2.5 text-sm font-semibold text-muted-text">
+                    {galleryLabel(img.folder)}
+                  </span>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
-      </section>
+      </Section>
 
-      <section className="section-container">
-        <div className="tonal-panel">
-          <h2 className="section-title">Need Help Choosing a Program?</h2>
-          <p className="mt-3 muted-text">Share your use case and we&apos;ll route you to the right catalog and quote path.</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/catalog" className="btn-secondary">Browse Catalogs</Link>
-          </div>
+      <Section tone="white" border="top">
+        <SectionHeading
+          title="Need help choosing a program?"
+          lede={<>Share your use case and we&apos;ll route you to the right catalog and quote path.</>}
+        />
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href="/makeyourquote">Get a price</Button>
+          <Button variant="secondary" href="/catalog">
+            Browse catalogs
+          </Button>
+          <Button variant="secondary" href={contactTextHref}>
+            Text {contactPhone}
+          </Button>
         </div>
-      </section>
+      </Section>
 
       {selected && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-600/85 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={galleryAlt(selected.folder)}
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4"
           onClick={(event) => {
             if (event.target === event.currentTarget) setSelected(null)
           }}
         >
           <button
             type="button"
-            className="absolute right-4 top-4 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-sm font-bold text-white"
+            // eslint-disable-next-line jsx-a11y/no-autofocus -- move focus into the dialog when it opens
+            autoFocus
+            className="absolute right-4 top-4 min-h-[44px] rounded-lg border border-white/25 bg-white/10 px-4 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             onClick={() => setSelected(null)}
           >
             Close
           </button>
-          <div className="relative h-[86vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/20 bg-black/30">
-            <Image src={selected.src} alt={selected.name} fill className="object-contain" sizes="100vw" unoptimized />
+          <div className="relative h-[86vh] w-full max-w-6xl overflow-hidden rounded-xl">
+            <Image
+              src={selected.src}
+              alt={galleryAlt(selected.folder)}
+              fill
+              className="object-contain"
+              sizes="100vw"
+              unoptimized
+            />
           </div>
         </div>
       )}
     </div>
   )
 }
-
-
-

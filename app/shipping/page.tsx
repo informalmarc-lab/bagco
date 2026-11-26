@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { Button, Callout, Card, Heading, PageHero, Section, SectionHeading, TextLink, TrustList } from '@/components/ui'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -21,53 +22,84 @@ const zones = [
   { label: 'UPS Zones 7-8', value: '10.0% Fuel Surcharge (FSC)' },
 ]
 
+// Short scannable labels for the three rules above (presentation only; the rule wording is unchanged).
+const ruleLabels = ['Under 8 cases', '8 cases or more', 'Large LTL orders']
+
 export default function ShippingPage() {
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Shipping Policy</p>
-          <h1 className="heading-display mt-5">Freight and FSC Rules</h1>
-          <p className="mt-3 max-w-3xl text-base font-semibold text-muted">
-            FSC stands for Fuel Surcharge — a percentage added to orders based on shipping zone, replacing flat freight rates on qualifying case volumes.
-          </p>
-          <p className="mt-4 max-w-3xl text-lg muted-text">
-            Shipping is calculated by case volume and destination zone. FSC here means Fuel Surcharge. Use these rules
-            when planning quote totals.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Build a Quote</Link>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Shipping Policy"
+        title="Freight and FSC Rules"
+        lede="Shipping is calculated by case volume and destination zone. Use these rules when planning quote totals."
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+      />
 
-      <section className="section-container py-20">
-        <div className="grid gap-4 md:grid-cols-3">
-          {rules.map((rule) => (
-            <article key={rule} className="tonal-panel">
-              <p className="text-sm font-semibold text-muted">{rule}</p>
-            </article>
+      <Section>
+        <SectionHeading title="How freight is charged" />
+        <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {rules.map((rule, index) => (
+            <Card as="li" key={rule} className="min-w-0">
+              <Heading level={3} size="step">
+                {ruleLabels[index]}
+              </Heading>
+              <p className="mt-3 text-body">{rule}</p>
+            </Card>
           ))}
-        </div>
+        </ul>
+      </Section>
 
-        <div className="mt-6 tonal-panel">
-          <h2 className="section-title text-2xl md:text-3xl">Fuel Surcharge Groups</h2>
-          <div className="mt-5 grid gap-3 md:grid-cols-3">
-            {zones.map((zone) => (
-              <div key={zone.label} className="surface-card rounded-2xl p-4">
-                <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-600">{zone.label}</p>
-                <p className="mt-2 font-serif text-lg text-ink">{zone.value}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn-secondary">Contact Team</Link>
-          </div>
+      <Section tone="white" border="y">
+        <SectionHeading
+          title="Fuel surcharge groups"
+          lede="FSC stands for Fuel Surcharge — a percentage added to orders based on shipping zone, replacing flat freight rates on qualifying case volumes."
+        />
+        <div className="mt-10 max-w-2xl overflow-x-auto rounded-xl border border-line bg-white">
+          <table className="w-full min-w-[18rem] border-collapse text-left">
+            <caption className="sr-only">Fuel surcharge by UPS zone group</caption>
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="px-5 py-3 text-sm font-semibold text-muted-text">
+                  Zone group
+                </th>
+                <th scope="col" className="px-5 py-3 text-sm font-semibold text-muted-text">
+                  Surcharge
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {zones.map((zone) => (
+                <tr key={zone.label}>
+                  <th scope="row" className="px-5 py-4 font-semibold text-ink">
+                    {zone.label}
+                  </th>
+                  <td className="px-5 py-4 font-semibold text-brand">{zone.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </section>
+      </Section>
+
+      <Section>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading title="Good to know" />
+          <TrustList facts={['freight', 'sameDayStock', 'blindDropship']} className="min-w-0 lg:pt-3" />
+        </div>
+        <Callout className="mt-12" action={<Button href="/makeyourquote">Get a price</Button>}>
+          Questions about freight on a large order? <TextLink href="/contact">Contact our team</TextLink> or text{' '}
+          <TextLink href={contactTextHref}>{contactPhone}</TextLink>.
+        </Callout>
+      </Section>
     </div>
   )
 }
-
-
-

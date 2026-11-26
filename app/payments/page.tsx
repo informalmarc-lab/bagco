@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { Button, Callout, Card, Heading, PageHero, Section, SectionHeading, Steps, TextLink } from '@/components/ui'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -27,46 +27,66 @@ const steps = [
   'Send remittance confirmation for fastest posting.',
 ]
 
+// Short step titles over the original step sentences (presentation only).
+const stepTitles = ['Confirm', 'Pay', 'Send confirmation']
+
 export default function PaymentsPage() {
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Payments</p>
-          <h1 className="heading-display mt-5">Invoice Payment Guide</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            Use this page for accepted methods, payment flow, and billing support.
-          </p>
-          <a href={contactTextHref} className="btn-primary mt-6">Text Billing</a>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Payments"
+        title="Invoice Payment Guide"
+        lede="Use this page for accepted methods, payment flow, and billing support."
+        actions={
+          <>
+            <Button size="lg" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+            <Button size="lg" variant="secondary" href="/contact">
+              Contact billing
+            </Button>
+          </>
+        }
+      />
 
-      <section className="section-container py-20">
-        <div className="grid gap-4 md:grid-cols-2">
+      <Section>
+        <SectionHeading title="Accepted methods" />
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {methods.map((method) => (
-            <article key={method.title} className="tonal-panel">
-              <h2 className="font-serif text-2xl text-ink">{method.title}</h2>
-              <p className="mt-3 muted-text">{method.copy}</p>
-            </article>
+            <Card as="article" key={method.title} className="min-w-0 sm:p-8">
+              <Heading level={3} size="card">
+                {method.title.charAt(0) + method.title.slice(1).toLowerCase()}
+              </Heading>
+              <p className="mt-3 text-lg text-body">{method.copy}</p>
+            </Card>
           ))}
         </div>
+      </Section>
 
-        <div className="mt-6 tonal-panel">
-          <h2 className="section-title text-2xl md:text-3xl">3-Step Payment Flow</h2>
-          <div className="mt-5 grid gap-3 md:grid-cols-3">
-            {steps.map((step, idx) => (
-              <div key={step} className="surface-card rounded-2xl p-4">
-                <p className="text-xs font-black uppercase tracking-[0.1em] text-accent-500">Step {idx + 1}</p>
-                <p className="mt-2 text-sm font-semibold text-muted">{step}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn-secondary">Contact Billing</Link>
-            <Link href="/shipping" className="btn-quiet">Shipping Policy</Link>
-          </div>
-        </div>
-      </section>
+      <Section tone="white" border="y">
+        <SectionHeading title="3-step payment flow" />
+        <Steps
+          className="mt-10"
+          steps={steps.map((step, index) => ({ title: stepTitles[index], detail: step }))}
+        />
+        <Callout
+          className="mt-12"
+          action={
+            <Button variant="secondary" href="/contact">
+              Contact billing
+            </Button>
+          }
+        >
+          Questions about an invoice? Text <TextLink href={contactTextHref}>{contactPhone}</TextLink>. Freight and fuel
+          surcharge rules are on the <TextLink href="/shipping">shipping policy</TextLink> page.
+        </Callout>
+      </Section>
+
+      <Section>
+        <Callout action={<Button href="/makeyourquote">Get a price</Button>}>
+          Ready to reorder? The quote tool shows your price in about 2 minutes.
+        </Callout>
+      </Section>
     </div>
   )
 }

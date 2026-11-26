@@ -1,5 +1,4 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
 import ContactForm from '@/components/ContactForm'
 import {
   contactAddress,
@@ -10,6 +9,7 @@ import {
   contactPhoneHref,
   contactTextHref,
 } from '@/components/siteConfig'
+import { Button, Heading, PageHero, TextLink } from '@/components/ui'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -19,66 +19,79 @@ export const metadata: Metadata = buildMetaWithCanonical({
   path: '/contact',
 })
 
+const ROW = 'grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-3.5'
+const TERM = 'text-sm font-bold text-ink'
+
 export default function ContactPage() {
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Contact</p>
-          <h1 className="heading-display mt-4">Talk to a person about your bags.</h1>
-          <p className="mt-5 max-w-2xl text-lg muted-text">
-            Text or call for the fastest answer, or send a message and we will follow up within 24 hours.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href={contactTextHref} className="btn-primary">Text {contactPhone}</a>
-            <a href={contactPhoneHref} className="btn-secondary">Call us</a>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Contact"
+        title="Talk to a person about your bags."
+        lede="Text or call for the fastest answer, or send a message and we will follow up within 24 hours."
+        actions={
+          <>
+            <Button size="lg" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+            <Button size="lg" variant="secondary" href={contactPhoneHref}>
+              Call us
+            </Button>
+          </>
+        }
+      />
 
-      <section id="contact-form" className="section-container scroll-mt-24 py-12 md:py-16">
-        <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+      <section id="contact-form" className="section-container scroll-mt-24 py-16 md:py-24">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
           <ContactForm />
 
-          <aside className="self-start rounded-xl border border-[#E3E3DE] bg-white p-6 sm:p-7">
-            <h2 className="text-2xl text-[#1A1A1A]">Reach us directly</h2>
-            <dl className="mt-5 divide-y divide-[#E3E3DE] border-y border-[#E3E3DE] text-[#3D3D39]">
-              <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-3.5">
-                <dt className="text-sm font-bold text-[#1A1A1A]">Text</dt>
+          <aside className="min-w-0 self-start rounded-xl border border-line bg-white p-5 sm:p-7">
+            <Heading level={2} size="step">
+              Reach us directly
+            </Heading>
+            <dl className="mt-5 divide-y divide-line border-y border-line text-body">
+              <div className={ROW}>
+                <dt className={TERM}>Text</dt>
                 <dd>
-                  <a href={contactTextHref} className="font-semibold text-brand-600 underline decoration-1 underline-offset-4">{contactPhone}</a>
+                  <TextLink href={contactTextHref}>{contactPhone}</TextLink>
                 </dd>
               </div>
-              <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-3.5">
-                <dt className="text-sm font-bold text-[#1A1A1A]">Call</dt>
+              <div className={ROW}>
+                <dt className={TERM}>Call</dt>
                 <dd>
-                  <a href={contactPhoneHref} className="font-semibold text-brand-600 underline decoration-1 underline-offset-4">{contactPhone}</a>
+                  <TextLink href={contactPhoneHref}>{contactPhone}</TextLink>
                 </dd>
               </div>
-              <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-3.5">
-                <dt className="text-sm font-bold text-[#1A1A1A]">Email</dt>
+              <div className={ROW}>
+                <dt className={TERM}>Email</dt>
                 <dd>
-                  <a href={contactEmailHref} className="break-all font-semibold text-brand-600 underline decoration-1 underline-offset-4">{contactEmail}</a>
+                  <TextLink href={contactEmailHref} className="break-all">
+                    {contactEmail}
+                  </TextLink>
                 </dd>
               </div>
-              <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-3.5">
-                <dt className="text-sm font-bold text-[#1A1A1A]">Address</dt>
+              <div className={ROW}>
+                <dt className={TERM}>Address</dt>
                 <dd>
                   {contactAddress.map((line) => (
-                    <span key={line} className="block">{line}</span>
+                    <span key={line} className="block">
+                      {line}
+                    </span>
                   ))}
                 </dd>
               </div>
-              <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-3.5">
-                <dt className="text-sm font-bold text-[#1A1A1A]">Hours</dt>
+              <div className={ROW}>
+                <dt className={TERM}>Hours</dt>
                 <dd>
                   {contactHours[0]}
-                  <span className="block text-sm text-[#5F5F5A]">{contactHours[1]}</span>
+                  <span className="block text-sm text-muted-text">{contactHours[1]}</span>
                 </dd>
               </div>
             </dl>
-            <p className="mt-5 text-[#3D3D39]">Just need a price? The quote tool shows it in about 2 minutes.</p>
-            <Link href="/makeyourquote" className="btn-secondary mt-4 w-full">Get a price</Link>
+            <p className="mt-5 text-body">Just need a price? The quote tool shows it in about 2 minutes.</p>
+            <Button variant="secondary" href="/makeyourquote" fullWidth className="mt-4">
+              Get a price
+            </Button>
           </aside>
         </div>
       </section>

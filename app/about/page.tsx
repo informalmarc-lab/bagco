@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { contactAddress, contactEmail, contactEmailHref, contactHours, contactPhone, contactPhoneHref, contactTextHref } from '@/components/siteConfig'
+import { ArrowLabel, Button, Card, Heading, PageHero, Section, SectionHeading, SmartLink, Steps, TextLink, TrustList } from '@/components/ui'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
 
 export const metadata: Metadata = buildMetaWithCanonical({
@@ -59,120 +59,126 @@ const howWeWork = [
 export default function AboutPage() {
   return (
     <div>
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">About Bag Supply Co</p>
-          <h1 className="heading-display mt-4">A family making paper bags in Monroe, NC since 1955.</h1>
-          <p className="mt-5 max-w-2xl text-lg muted-text">
+      <PageHero
+        eyebrow="About Bag Supply Co"
+        title="A family making paper bags in Monroe, NC since 1955."
+        lede={
+          <>
             We make and print white paper bags for pharmacies, dispensaries, vet clinics, and shops. You buy
             factory-direct, from the people who make your bags.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Get a price</Link>
-            <a href={contactTextHref} className="btn-secondary">Text {contactPhone}</a>
-          </div>
-        </div>
-        <div className="border-t border-white/15">
-          <dl className="section-container grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-4 md:gap-x-10 md:py-8">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt className="sr-only">{fact.label}</dt>
-                <dd>
-                  <span className="block font-display text-2xl font-extrabold text-white sm:text-[1.75rem]" style={{ fontStretch: '78%' }}>
-                    {fact.value}
-                  </span>
-                  <span className="mt-1 block text-sm leading-snug text-white/75">{fact.label}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+          </>
+        }
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+        facts={facts}
+      />
 
-      <section className="section-container py-16 md:py-24">
-        <h2 className="section-title">What we make</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <Section>
+        <SectionHeading title="What we make" />
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {whatWeMake.map((item) => (
-            <Link
-              key={item.title}
-              href={item.href}
-              className="group flex flex-col rounded-xl border border-[#E3E3DE] bg-white p-6 hover:border-[#1E4D2B] sm:p-8"
-            >
-              <h3 className="text-3xl text-[#1A1A1A]">{item.title}</h3>
-              <p className="mt-3 text-lg text-[#3D3D39]">{item.copy}</p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-6 font-bold text-[#1E4D2B]">
-                {item.cta}
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
-              </span>
-            </Link>
+            <Card key={item.title} href={item.href} className="flex min-w-0 flex-col sm:p-8">
+              <Heading level={3} size="card">
+                {item.title}
+              </Heading>
+              <p className="mt-3 text-lg text-body">{item.copy}</p>
+              <ArrowLabel className="mt-auto pt-6">{item.cta}</ArrowLabel>
+            </Card>
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="border-y border-[#E3E3DE] bg-white">
-        <div className="section-container py-16 md:py-24">
-          <h2 className="section-title">Who we make bags for</h2>
-          <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {whoWeServe.map((item) => (
-              <li key={item.href} className="border-t border-[#E3E3DE]">
-                <Link href={item.href} className="group flex items-start justify-between gap-4 py-5">
-                  <span>
-                    <span className="block font-display text-2xl font-extrabold text-[#1A1A1A] group-hover:text-[#1E4D2B]" style={{ fontStretch: '78%' }}>
-                      {item.label}
-                    </span>
-                    <span className="mt-1 block text-[#3D3D39]">{item.copy}</span>
-                  </span>
-                  <span aria-hidden="true" className="mt-1 font-bold text-[#1E4D2B] transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Section tone="white" border="y">
+        <SectionHeading title="Who we make bags for" />
+        <ul className="mt-10 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {whoWeServe.map((item) => (
+            <li key={item.href} className="min-w-0 border-t border-line">
+              <TextLinkRow href={item.href} label={item.label} copy={item.copy} />
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <section className="section-container grid gap-12 py-16 md:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-        <div>
-          <h2 className="section-title">How we work</h2>
-          <ol className="mt-8 grid gap-8">
-            {howWeWork.map((item, index) => (
-              <li key={item.title} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t-2 border-[#1A1A1A] pt-4">
-                <span className="font-display text-5xl font-extrabold leading-none text-[#1E4D2B]" style={{ fontStretch: '78%' }}>
-                  {index + 1}
+      <Section>
+        <SectionHeading title="How we work" />
+        <Steps
+          className="mt-10"
+          steps={howWeWork.map((item) => ({ title: item.title, detail: item.copy }))}
+        />
+
+        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <Card className="min-w-0 sm:p-7">
+            <Heading level={3} size="step">
+              Find us
+            </Heading>
+            <address className="mt-4 not-italic text-body">
+              {contactAddress.map((line) => (
+                <span key={line} className="block">
+                  {line}
                 </span>
-                <div>
-                  <h3 className="text-2xl text-[#1A1A1A]">{item.title}</h3>
-                  <p className="mt-2 max-w-xl text-[#3D3D39]">{item.copy}</p>
-                </div>
+              ))}
+            </address>
+            <p className="mt-4 text-body">{contactHours.join('. ')}.</p>
+            <ul className="mt-5 space-y-2 border-t border-line pt-5">
+              <li>
+                <TextLink href={contactPhoneHref}>Call {contactPhone}</TextLink>
               </li>
-            ))}
-          </ol>
+              <li>
+                <TextLink href={contactEmailHref} className="break-all">
+                  {contactEmail}
+                </TextLink>
+              </li>
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button href={contactTextHref}>Text {contactPhone}</Button>
+              <Button variant="secondary" href="/manufacturing">
+                How we make bags
+              </Button>
+            </div>
+          </Card>
+
+          <Card className="min-w-0 sm:p-7">
+            <Heading level={3} size="step">
+              Good to know
+            </Heading>
+            <TrustList className="mt-5" />
+          </Card>
         </div>
-        <div className="self-start rounded-xl border border-[#E3E3DE] bg-white p-6 sm:p-7">
-          <h2 className="text-2xl text-[#1A1A1A]">Find us</h2>
-          <address className="mt-4 not-italic text-[#3D3D39]">
-            {contactAddress.map((line) => (
-              <span key={line} className="block">{line}</span>
-            ))}
-          </address>
-          <p className="mt-4 text-[#3D3D39]">{contactHours.join('. ')}.</p>
-          <ul className="mt-5 space-y-2 border-t border-[#E3E3DE] pt-5">
-            <li>
-              <a href={contactPhoneHref} className="font-semibold text-[#1E4D2B] underline decoration-1 underline-offset-4">
-                Call {contactPhone}
-              </a>
-            </li>
-            <li>
-              <a href={contactEmailHref} className="break-all font-semibold text-[#1E4D2B] underline decoration-1 underline-offset-4">
-                {contactEmail}
-              </a>
-            </li>
-          </ul>
-          <div className="mt-6 grid gap-3">
-            <a href={contactTextHref} className="btn-primary w-full">Text {contactPhone}</a>
-            <Link href="/manufacturing" className="btn-secondary w-full">How we make bags</Link>
-          </div>
-        </div>
-      </section>
+      </Section>
     </div>
+  )
+}
+
+/** A ruled-list row: the whole row links, label turns green and the arrow nudges on hover. */
+function TextLinkRow({ href, label, copy }: { href: string; label: string; copy: string }) {
+  return (
+    <SmartLink
+      href={href}
+      className="group flex min-h-[44px] items-start justify-between gap-4 py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    >
+      <span className="min-w-0">
+        <span
+          className="block font-display text-2xl font-extrabold text-ink group-hover:text-brand"
+          style={{ fontStretch: '78%' }}
+        >
+          {label}
+        </span>
+        <span className="mt-1 block text-body">{copy}</span>
+      </span>
+      <span
+        aria-hidden="true"
+        className="mt-1 font-bold text-brand transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+      >
+        →
+      </span>
+    </SmartLink>
   )
 }
