@@ -1,4 +1,7 @@
-import Link from 'next/link'
+import HeroPhoto from '@/components/pages/seo-landing/HeroPhoto'
+import StatCard from '@/components/pages/seo-landing/StatCard'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { ArrowLabel, Button, Callout, Card, Heading, PageHero, Section, SectionHeading, TrustList } from '@/components/ui'
 import { getDeliveryEstimate } from '@/lib/seo/delivery'
 import { getIndustryRoutesForCity, type CityCounts, type CityData } from '@/lib/seo/cities'
 
@@ -11,77 +14,91 @@ export default function CityHubPage({ city, counts }: { city: CityData; counts: 
   const industryLinks = getIndustryRoutesForCity(city.slug)
 
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Local Program Snapshot</p>
-          <h1 className="heading-display mt-5">
+    <div>
+      <PageHero
+        title={
+          <>
             Wholesale bag programs in {city.city}, {city.stateAbbr}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
+          </>
+        }
+        lede={
+          <>
             Factory-direct paper bag supply with case-level planning, fast replenishment, and reliable lead times for
             teams across {city.city}.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Build a Quote</Link>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+        aside={
+          <HeroPhoto
+            variant="photo"
+            src="/catalog/college/71cb72d0df_IMG_5764_074d3561.JPG"
+            alt="Pharmacy bag printed in blue with a message panel"
+          />
+        }
+      />
 
-      <section className="section-container py-20">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Population</p>
-            <p className="mt-3 font-serif text-3xl text-ink">{formatNumber(city.population)}</p>
-            <p className="mt-2 text-sm muted-text">2020 Census population for {city.city}.</p>
-          </div>
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Delivery window</p>
-            <p className="mt-3 font-serif text-xl text-ink">{delivery.timeline}</p>
-            <p className="mt-2 text-sm muted-text">{delivery.distanceLabel}</p>
-          </div>
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Pickup</p>
-            <p className="mt-3 font-serif text-xl text-ink">
-              {city.pickupEligible ? 'Same-day available' : 'Not available'}
-            </p>
-            <p className="mt-2 text-sm muted-text">{delivery.pickupLabel}</p>
-          </div>
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Business density</p>
-            <p className="mt-3 font-serif text-xl text-ink">
-              {city.businessDensityScore} per 1k
-            </p>
-            <p className="mt-2 text-sm muted-text">
-              {formatNumber(counts.totalEstablishments)} establishments in {counts.countyName}.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Section aria-label={`${city.city} at a glance`}>
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            size="lg"
+            label="Population"
+            value={formatNumber(city.population)}
+            detail={`2020 Census population for ${city.city}.`}
+          />
+          <StatCard label="Delivery window" value={delivery.timeline} detail={delivery.distanceLabel} />
+          <StatCard
+            label="Pickup"
+            value={city.pickupEligible ? 'Same-day available' : 'Not available'}
+            detail={delivery.pickupLabel}
+          />
+          <StatCard
+            label="Business density"
+            value={`${city.businessDensityScore} per 1k`}
+            detail={`${formatNumber(counts.totalEstablishments)} establishments in ${counts.countyName}.`}
+          />
+        </ul>
+        <TrustList facts={['since1955', 'proofFirst', 'freight', 'recycledPaper']} columns={2} className="mt-10 max-w-3xl" />
+      </Section>
 
-      <section className="section-container pb-10">
-        <h2 className="section-title">Industry programs for {city.city}</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
-          Each industry page includes local business counts, delivery timelines from Monroe, NC, and SKU-level pricing.
-        </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <Section tone="white" border="top">
+        <SectionHeading
+          title={`Industry programs for ${city.city}`}
+          lede="Each industry page includes local business counts, delivery timelines from Monroe, NC, and SKU-level pricing."
+        />
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {industryLinks.map(({ industry, href }) => (
-            <Link key={industry.slug} href={href} className="tonal-panel transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-pop)]">
-              <h3 className="font-serif text-2xl text-ink">{industry.label}</h3>
-              <p className="mt-2 text-sm text-muted">{industry.focus}</p>
-              <p className="mt-4 text-sm font-black uppercase tracking-[0.1em] text-accent-500">Open local page</p>
-            </Link>
+            <Card key={industry.slug} as="li" href={href} className="flex min-w-0 flex-col">
+              <Heading level={3} size="card" className="break-words">
+                {industry.label}
+              </Heading>
+              <p className="mt-2 text-body">{industry.focus}</p>
+              <ArrowLabel className="mt-auto pt-5">Open local page</ArrowLabel>
+            </Card>
           ))}
-        </div>
-      </section>
-
-      <section className="section-container pb-6">
-        <div className="flex flex-wrap gap-3">
-          <Link href="/contact" className="btn-secondary">
-            Contact Team
-          </Link>
-        </div>
-      </section>
+        </ul>
+        <Callout
+          className="mt-12"
+          action={
+            <div className="flex flex-wrap gap-3">
+              <Button href="/makeyourquote">Get a price</Button>
+              <Button variant="secondary" href="/contact">
+                Contact Team
+              </Button>
+            </div>
+          }
+        >
+          Share your bag size, quantity, color count, and timeline to receive production options.
+        </Callout>
+      </Section>
     </div>
   )
 }

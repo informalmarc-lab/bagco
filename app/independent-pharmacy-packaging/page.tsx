@@ -20,6 +20,8 @@ export default function IndependentPharmacyPackagingPage() {
         'Low minimums for regional independent groups',
         'Factory-direct support from Union County, NC',
       ]}
+      image={{ src: '/catalog/college/5d0fb47c15_IMG_7802_0bb307e3.JPG', alt: 'White pharmacy bag printed in blue' }}
+      trustFacts={['since1955', 'customersServed', 'proofFirst', 'freight']}
       links={[
         { href: '/custom-pharmacy-paper-bags', label: 'Custom Pharmacy Paper Bags' },
         { href: '/pharmacy-paper-bags-wholesale', label: 'Pharmacy Paper Bags Wholesale' },

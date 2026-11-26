@@ -1,5 +1,21 @@
-import Link from 'next/link'
-import { money } from '@/lib/catalogProducts'
+import HeroPhoto from '@/components/pages/seo-landing/HeroPhoto'
+import SkuCard from '@/components/pages/seo-landing/SkuCard'
+import StatCard from '@/components/pages/seo-landing/StatCard'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import {
+  Button,
+  CARD_BASE,
+  CARD_LINK,
+  Callout,
+  PageHero,
+  Section,
+  SectionHeading,
+  SmartLink,
+  TrustList,
+  cx,
+  type TrustFactKey,
+} from '@/components/ui'
+import { getCatalogOverviewPath, getIndustryCatalogHref, money } from '@/lib/catalogProducts'
 import {
   getIndustryProducts,
   getIndustryRecommendedSizes,
@@ -7,9 +23,16 @@ import {
   type IndustryMeta,
 } from '@/lib/seo/industries'
 import { getIndustryCityLinks } from '@/lib/seo/cities'
+import { getCatalogProductAlt } from '@/lib/seo/imageAlt'
 
 function formatNumber(value: number) {
   return new Intl.NumberFormat('en-US').format(value)
+}
+
+/** Verified trust facts only (components/ui/trustFacts.ts). The pharmacy/vet customer count only fits those two pages. */
+function getTrustFacts(industry: IndustryMeta): TrustFactKey[] {
+  const base: TrustFactKey[] = ['since1955', 'proofFirst', 'freight', 'recycledPaper']
+  return industry.key === 'pharmacy' || industry.key === 'veterinary' ? ['since1955', 'customersServed', ...base.slice(1)] : base
 }
 
 export default function IndustryHubPage({ industry }: { industry: IndustryMeta }) {
@@ -17,95 +40,108 @@ export default function IndustryHubPage({ industry }: { industry: IndustryMeta }
   const sizes = getIndustryRecommendedSizes(industry)
   const startingPrice = getIndustryStartingPrice(industry)
   const topCities = getIndustryCityLinks(industry.key, 20)
+  const heroProduct = products[0]
 
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Industry Program</p>
-          <h1 className="heading-display mt-5">{industry.label} programs</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">{industry.focus}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Build a Quote</Link>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        title={`${industry.label} programs`}
+        lede={industry.focus}
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+        aside={
+          heroProduct ? <HeroPhoto src={heroProduct.image} alt={getCatalogProductAlt(heroProduct)} /> : undefined
+        }
+      />
 
-      <section className="section-container py-20">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Starting price</p>
-            <p className="mt-3 font-serif text-2xl text-ink">{money(startingPrice)} per case</p>
-            <p className="mt-2 text-sm muted-text">Based on current catalog pricing.</p>
-          </div>
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Common sizes</p>
-            <p className="mt-3 font-serif text-xl text-ink">{sizes.join(', ')}</p>
-            <p className="mt-2 text-sm muted-text">Most ordered sizes for this industry.</p>
-          </div>
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Lead times</p>
-            <p className="mt-3 font-serif text-xl text-ink">Same-day or 3-4 weeks</p>
-            <p className="mt-2 text-sm muted-text">Stock before 1 PM ET, custom after proof.</p>
-          </div>
-        </div>
-      </section>
+      <Section aria-label={`${industry.label} at a glance`}>
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <StatCard
+            label="Starting price"
+            value={`${money(startingPrice)} per case`}
+            detail="Based on current catalog pricing."
+          />
+          <StatCard label="Common sizes" value={sizes.join(', ')} detail="Most ordered sizes for this industry." />
+          {/* Lead-time wording kept as is; it differs from the homepage ("2 to 3 weeks"). See .redesign-notes/seo-landing.md. */}
+          <StatCard
+            label="Lead times"
+            value="Same-day or 3-4 weeks"
+            detail="Stock before 1 PM ET, custom after proof."
+          />
+        </ul>
+        <TrustList facts={getTrustFacts(industry)} columns={2} className="mt-10 max-w-3xl" />
+      </Section>
 
-      <section className="section-container pb-10">
-        <h2 className="section-title">Top markets for {industry.label.toLowerCase()}</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
-          These are the highest-count markets based on county-level CBP establishments for NAICS {industry.naics}.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2">
+      <Section tone="white" border="y">
+        <SectionHeading
+          title="SKU highlights"
+          action={{ href: getIndustryCatalogHref(industry.catalogIndustry), label: `See all ${industry.label.toLowerCase()}` }}
+        />
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => {
+            const prices = product.sizePricing?.map((row) => row.price) || [product.startingPrice]
+            const min = Math.min(...prices)
+            const max = Math.max(...prices)
+            const label = min === max ? money(min) : `${money(min)} - ${money(max)}`
+            return (
+              <SkuCard
+                key={product.sku}
+                href={getCatalogOverviewPath(product)}
+                image={{ src: product.image, alt: getCatalogProductAlt(product) }}
+                sku={product.sku}
+                name={product.name}
+                price={`${label} per case`}
+                cta="See sizes and prices"
+              />
+            )
+          })}
+        </ul>
+      </Section>
+
+      <Section>
+        <SectionHeading
+          title={`Top markets for ${industry.label.toLowerCase()}`}
+          lede={`These are the highest-count markets based on county-level CBP establishments for NAICS ${industry.naics}.`}
+        />
+        <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {topCities.map((city) => (
-            <Link
-              key={city.slug}
-              href={`/${industry.slug}/${city.slug}`}
-              className="rounded-full border border-kraft-400/30 bg-white px-4 py-2 text-sm font-semibold text-brand-600 hover:bg-cream"
-            >
-              {city.label} ({formatNumber(city.count)})
-            </Link>
+            <li key={city.slug} className="flex min-w-0">
+              <SmartLink
+                href={`/${industry.slug}/${city.slug}`}
+                className={cx(
+                  CARD_BASE,
+                  CARD_LINK,
+                  'flex min-h-[44px] w-full min-w-0 items-center justify-between gap-3 px-4 py-3',
+                )}
+              >
+                <span className="min-w-0 break-words font-semibold text-ink">{city.label}</span>
+                <span className="shrink-0 text-sm text-muted-text">({formatNumber(city.count)})</span>
+              </SmartLink>
+            </li>
           ))}
-        </div>
-      </section>
-
-      <section className="section-container pb-8">
-        <h2 className="section-title">SKU highlights</h2>
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-kraft-300/40 shadow-[var(--shadow-soft)]">
-          <table className="min-w-[640px] w-full border-collapse text-sm">
-            <thead>
-              <tr className="bg-brand-600 text-white">
-                <th className="px-4 py-3 text-left">SKU</th>
-                <th className="px-4 py-3 text-left">Bag</th>
-                <th className="px-4 py-3 text-left">Price range</th>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((product) => {
-                const prices = product.sizePricing?.map((row) => row.price) || [product.startingPrice]
-                const min = Math.min(...prices)
-                const max = Math.max(...prices)
-                const label = min === max ? money(min) : `${money(min)} - ${money(max)}`
-                return (
-                  <tr key={product.sku} className="border-b border-kraft-400/30 bg-white">
-                    <td className="px-4 py-3 font-semibold text-brand-600">{product.sku}</td>
-                    <td className="px-4 py-3 text-[#3D3D39]">{product.name}</td>
-                    <td className="px-4 py-3 font-semibold text-brand-600">{label} per case</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="section-container pb-6">
-        <div className="flex flex-wrap gap-3">
-          <Link href="/contact" className="btn-secondary">
-            Contact Team
-          </Link>
-        </div>
-      </section>
+        </ul>
+        <Callout
+          className="mt-12"
+          action={
+            <div className="flex flex-wrap gap-3">
+              <Button href="/makeyourquote">Get a price</Button>
+              <Button variant="secondary" href="/contact">
+                Contact Team
+              </Button>
+            </div>
+          }
+        >
+          Share your bag size, quantity, color count, and timeline to receive production options.
+        </Callout>
+      </Section>
     </div>
   )
 }

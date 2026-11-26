@@ -20,6 +20,8 @@ export default function CustomPharmacyPaperBagsPage() {
         'Low minimum order programs for independents',
         '3 to 4 week lead times for most custom runs',
       ]}
+      image={{ src: '/catalog/college/0c261d4577_IMG_3100_9a36126e.JPG', alt: 'Pharmacy bag printed in two colors with a mascot logo' }}
+      trustFacts={['since1955', 'customersServed', 'proofFirst', 'recycledPaper']}
       links={[
         { href: '/pharmacy-bags', label: 'Pharmacy Bags' },
         { href: '/custom-printing', label: 'Custom Printing' },

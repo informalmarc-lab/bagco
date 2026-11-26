@@ -1,27 +1,29 @@
+import type { ReactNode } from 'react'
+import { FaqAccordion, Section, SectionHeading } from '@/components/ui'
 import type { FaqItem } from '@/lib/seo/structuredData'
 
 type FaqSectionProps = {
   title: string
-  intro: string
+  intro?: string
   items: FaqItem[]
+  /** cream (default) or white, so the caller keeps sections alternating. */
+  tone?: 'cream' | 'white'
+  /** Optional content under the accordion (usually a <Callout>). */
+  children?: ReactNode
 }
 
-export default function FaqSection({ title, intro, items }: FaqSectionProps) {
+/**
+ * FAQ block for the SEO templates in the homepage pattern: heading on the left, native <details> accordion on the right.
+ * Emits NO JSON-LD (it never did). Pages that need FAQPage schema render their own <StructuredData>.
+ */
+export default function FaqSection({ title, intro, items, tone = 'cream', children }: FaqSectionProps) {
   return (
-    <section className="section-container pt-2">
-      <div className="tonal-panel">
-        <h2 className="section-title">{title}</h2>
-        <p className="mt-3 max-w-3xl muted-text">{intro}</p>
-        <div className="mt-6 grid gap-3">
-          {items.map((item, index) => (
-            <article key={item.question} className="surface-card p-5">
-              <p className="text-xs font-semibold text-accent-500">0{index + 1}</p>
-              <h3 className="mt-1 font-serif text-lg text-ink">{item.question}</h3>
-              <p className="mt-2 text-sm muted-text">{item.answer}</p>
-            </article>
-          ))}
-        </div>
+    <Section tone={tone} border={tone === 'white' ? 'y' : 'none'}>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <SectionHeading title={title} lede={intro} className="min-w-0" />
+        <FaqAccordion items={items} className="min-w-0" />
       </div>
-    </section>
+      {children}
+    </Section>
   )
 }

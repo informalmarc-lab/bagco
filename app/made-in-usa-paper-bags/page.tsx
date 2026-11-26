@@ -20,6 +20,8 @@ export default function MadeInUsaPaperBagsPage() {
         'Low minimum order requirements',
         'Nationwide shipping and local pickup options',
       ]}
+      image={{ src: '/catalog/college/920f061697_IMG_6825_f7f9a970.JPG', alt: 'University student pharmacy bag printed in navy and orange' }}
+      trustFacts={['since1955', 'proofFirst', 'freight', 'recycledPaper']}
       links={[
         { href: '/manufacturing', label: 'Manufacturing' },
         { href: '/pharmacy-bags', label: 'Pharmacy Bags' },

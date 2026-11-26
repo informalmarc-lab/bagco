@@ -20,6 +20,8 @@ export default function PharmacyPaperBagsWholesalePage() {
         'Custom and stock options for independent pharmacies',
         'Nationwide distribution with NC pickup available',
       ]}
+      image={{ src: '/catalog/pharmacy/gs/GS-22-FRONT.webp', alt: 'Stock pharmacy bag, GS design', variant: 'product' }}
+      trustFacts={['customersServed', 'freight', 'blindDropship', 'recycledPaper']}
       links={[
         { href: '/manufacturing', label: 'Manufacturing' },
         { href: '/pharmacy-bags', label: 'Pharmacy Bags' },

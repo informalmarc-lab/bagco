@@ -1,9 +1,15 @@
-import Link from 'next/link'
-import { money, type CatalogProduct } from '@/lib/catalogProducts'
+import HeroPhoto from '@/components/pages/seo-landing/HeroPhoto'
+import SkuCard from '@/components/pages/seo-landing/SkuCard'
+import StatCard from '@/components/pages/seo-landing/StatCard'
+import FaqSection from '@/components/seo/FaqSection'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
+import { ArrowLink, Breadcrumbs, Button, Callout, Card, Heading, PageHero, Section, SectionHeading } from '@/components/ui'
+import { getCatalogOverviewPath, money, type CatalogProduct } from '@/lib/catalogProducts'
 import { getComplianceNote } from '@/lib/seo/compliance'
 import { getDeliveryEstimate } from '@/lib/seo/delivery'
 import { getIndustryProducts, getIndustryRecommendedSizes, type IndustryMeta } from '@/lib/seo/industries'
 import type { CityCounts, CityData } from '@/lib/seo/cities'
+import { getCatalogProductAlt } from '@/lib/seo/imageAlt'
 
 function formatNumber(value: number) {
   return new Intl.NumberFormat('en-US').format(value)
@@ -78,146 +84,131 @@ export default function IndustryCityPage({
     ],
   }
 
+  const faqItems = [
+    {
+      question: `How fast can you deliver ${industry.marketLabel} bags to ${city.city}?`,
+      answer: `Typical delivery is ${delivery.timeline.toLowerCase()} based on ${delivery.distanceLabel}.`,
+    },
+    {
+      question: 'Is same-day pickup available?',
+      answer: city.pickupEligible
+        ? 'Yes. Orders picked before the daily cutoff can be staged for same-day pickup in Monroe, NC.'
+        : 'Pickup is not available at this distance, but freight delivery remains fast and consistent.',
+    },
+    {
+      question: `How many ${industry.marketLabel} locations are nearby?`,
+      answer: `Census County Business Patterns reports ${formatNumber(industryCount)} NAICS ${industry.naics} establishments in ${counts.countyName}.`,
+    },
+    {
+      question: 'What sizes are most common?',
+      answer: `Most ${industry.marketLabel} orders use ${recommendedSizes.join(', ')} depending on item mix.`,
+    },
+  ]
+  const heroProduct = products[0]
+
   return (
-    <div className="pb-16">
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">City + Industry Program</p>
-          <h1 className="heading-display mt-5">
+      <PageHero
+        breadcrumbs={
+          <Breadcrumbs
+            tone="hero"
+            items={[{ label: industry.label, href: `/${industry.slug}` }, { label: `${city.city}, ${city.stateAbbr}` }]}
+          />
+        }
+        title={
+          <>
             {industry.label} in {city.city}, {city.stateAbbr}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            Factory-direct {industry.label} with fast replenishment from Monroe, North Carolina. Built
-            for teams that need predictable case planning and consistent supply.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/makeyourquote" className="btn-primary">Build a Quote</Link>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        lede={
+          <>
+            Factory-direct {industry.label} with fast replenishment from Monroe, North Carolina. Built for teams that
+            need predictable case planning and consistent supply.
+          </>
+        }
+        actions={
+          <>
+            <Button size="lg" href="/makeyourquote" arrow>
+              Get a price
+            </Button>
+            <Button size="lg" variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          </>
+        }
+        aside={
+          heroProduct ? <HeroPhoto src={heroProduct.image} alt={getCatalogProductAlt(heroProduct)} /> : undefined
+        }
+      />
 
-      <section className="section-container py-20">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Local presence</p>
-            <p className="mt-3 font-serif text-3xl text-ink">{formatNumber(industryCount)}</p>
-            <p className="mt-2 text-sm muted-text">
-              County CBP establishments for NAICS {industry.naics} in {counts.countyName}.
-            </p>
-          </div>
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Delivery timeline</p>
-            <p className="mt-3 font-serif text-xl text-ink">{delivery.timeline}</p>
-            <p className="mt-2 text-sm muted-text">{delivery.distanceLabel}</p>
-          </div>
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Pickup option</p>
-            <p className="mt-3 font-serif text-xl text-ink">
-              {city.pickupEligible ? 'Same-day pickup' : 'Pickup not available'}
-            </p>
-            <p className="mt-2 text-sm muted-text">{delivery.pickupLabel}</p>
-          </div>
-          <div className="tonal-panel">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Wholesale alternatives</p>
-            <p className="mt-3 font-serif text-xl text-ink">{competitionLabel}</p>
-            <p className="mt-2 text-sm muted-text">
-              {counts.competitionCount} paper/industrial supply wholesalers in {counts.countyName}.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Section aria-label={`${industry.label} in ${city.city} at a glance`}>
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            size="lg"
+            label="Local presence"
+            value={formatNumber(industryCount)}
+            detail={`County CBP establishments for NAICS ${industry.naics} in ${counts.countyName}.`}
+          />
+          <StatCard label="Delivery timeline" value={delivery.timeline} detail={delivery.distanceLabel} />
+          <StatCard
+            label="Pickup option"
+            value={city.pickupEligible ? 'Same-day pickup' : 'Pickup not available'}
+            detail={delivery.pickupLabel}
+          />
+          {/* Competitor count kept (CBP data, wording unchanged); owner to decide if it stays. See notes. */}
+          <StatCard
+            label="Wholesale alternatives"
+            value={competitionLabel}
+            detail={`${counts.competitionCount} paper/industrial supply wholesalers in ${counts.countyName}.`}
+          />
+        </ul>
+        {complianceNote && (
+          <Card className="mt-12">
+            <Heading level={2} size="card">
+              {city.state} compliance note
+            </Heading>
+            <p className="mt-3 max-w-3xl text-body">{complianceNote}</p>
+          </Card>
+        )}
+      </Section>
 
-      {complianceNote && (
-        <section className="section-container pb-6">
-          <div className="tonal-panel">
-            <h2 className="section-title">{city.state} compliance note</h2>
-            <p className="mt-3 text-sm leading-7 text-[#3D3D39]">{complianceNote}</p>
-          </div>
-        </section>
-      )}
+      <Section tone="white" border="y">
+        <SectionHeading
+          title="Recommended bag SKUs"
+          lede={`These are the most requested SKUs for ${industry.marketLabel} orders, with pricing pulled directly from our live catalog.`}
+        />
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <SkuCard
+              key={product.sku}
+              href={getCatalogOverviewPath(product)}
+              image={{ src: product.image, alt: getCatalogProductAlt(product) }}
+              sku={product.sku}
+              name={product.name}
+              details={<>Common sizes: {product.sizeOptions.slice(0, 3).join(', ')}</>}
+              price={getPriceRange(product)}
+              cta="See sizes and prices"
+            />
+          ))}
+        </ul>
+      </Section>
 
-      <section className="section-container pb-8">
-        <h2 className="section-title">Recommended bag SKUs</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
-          These are the most requested SKUs for {industry.marketLabel} orders, with pricing pulled directly
-          from our live catalog.
-        </p>
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-kraft-300/40 shadow-[var(--shadow-soft)]">
-          <table className="min-w-[640px] w-full border-collapse text-sm">
-            <thead>
-              <tr className="bg-brand-600 text-white">
-                <th className="px-4 py-3 text-left">SKU</th>
-                <th className="px-4 py-3 text-left">Bag</th>
-                <th className="px-4 py-3 text-left">Common sizes</th>
-                <th className="px-4 py-3 text-left">Price range</th>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((product) => (
-                <tr key={product.sku} className="border-b border-kraft-400/30 bg-white">
-                  <td className="px-4 py-3 font-semibold text-brand-600">{product.sku}</td>
-                  <td className="px-4 py-3 text-[#3D3D39]">{product.name}</td>
-                  <td className="px-4 py-3 text-[#3D3D39]">
-                    {product.sizeOptions.slice(0, 3).join(', ')}
-                  </td>
-                  <td className="px-4 py-3 font-semibold text-brand-600">{getPriceRange(product)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {/* This FAQ never emitted FAQPage JSON-LD; it still does not (the LocalBusiness/Product schema above is unchanged). */}
+      <FaqSection title={`Local ${industry.marketLabel} FAQ`} items={faqItems}>
+        <Callout
+          className="mt-12"
+          action={
+            <Button href="/makeyourquote">Get a price</Button>
+          }
+        >
+          Share your bag size, quantity, color count, and timeline to receive production options.
+        </Callout>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+          <ArrowLink href={`/${industry.slug}`}>View {industry.label} hub</ArrowLink>
+          <ArrowLink href={`/local/${city.slug}`}>Explore {city.city} market page</ArrowLink>
         </div>
-      </section>
-
-      <section className="section-container pb-10">
-        <div className="tonal-panel">
-          <h2 className="section-title">Local {industry.marketLabel} FAQ</h2>
-          <div className="mt-4 grid gap-4">
-            <div>
-              <p className="font-semibold text-brand-600">
-                How fast can you deliver {industry.marketLabel} bags to {city.city}?
-              </p>
-              <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
-                Typical delivery is {delivery.timeline.toLowerCase()} based on {delivery.distanceLabel}.
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold text-brand-600">Is same-day pickup available?</p>
-              <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
-                {city.pickupEligible
-                  ? 'Yes. Orders picked before the daily cutoff can be staged for same-day pickup in Monroe, NC.'
-                  : 'Pickup is not available at this distance, but freight delivery remains fast and consistent.'}
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold text-brand-600">
-                How many {industry.marketLabel} locations are nearby?
-              </p>
-              <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
-                Census County Business Patterns reports {formatNumber(industryCount)} NAICS {industry.naics}
-                establishments in {counts.countyName}.
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold text-brand-600">What sizes are most common?</p>
-              <p className="mt-2 text-sm leading-7 text-[#3D3D39]">
-                Most {industry.marketLabel} orders use {recommendedSizes.join(', ')} depending on item mix.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-container pb-6">
-        <div className="flex flex-wrap gap-3">
-          <Link href={`/${industry.slug}`} className="btn-secondary">
-            View {industry.label} hub
-          </Link>
-          <Link href={`/local/${city.slug}`} className="btn-secondary">
-            Explore {city.city} market page
-          </Link>
-        </div>
-      </section>
+      </FaqSection>
     </div>
   )
 }
