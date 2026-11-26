@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Button, Card, Eyebrow, Heading, PageHero, Section, SectionHeading, TextLink } from '@/components/ui'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -42,75 +42,70 @@ const sections = [
   },
 ] as const
 
+const [policy, howTo, qualifies, notQualify, resolution] = sections
+
 export default function ReturnsPage() {
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Legal</p>
-          <h1 className="heading-display mt-5">Return Policy</h1>
-          <p className="mt-4 text-base font-semibold text-accent-500 md:text-lg">
-            Defective product claims only
-          </p>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            This page explains when BagSupplyCo accepts returns, how to report a defective order, and what happens after a claim is approved.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn-primary">
+    <>
+      <PageHero
+        eyebrow="Legal"
+        title="Return Policy"
+        lede="This page explains when BagSupplyCo accepts returns, how to report a defective order, and what happens after a claim is approved."
+        actions={
+          <>
+            <Button size="lg" href="/contact">
               Contact Team
-            </Link>
-            <a href="mailto:support@bagsupplyco.com" className="btn-secondary">
+            </Button>
+            <Button size="lg" variant="secondary" href="mailto:support@bagsupplyco.com" className="max-w-full break-all">
               Email support@bagsupplyco.com
-            </a>
-          </div>
-        </div>
-      </section>
+            </Button>
+          </>
+        }
+        note={<span className="font-semibold">Defective product claims only</span>}
+      />
 
-      <section className="section-container py-20">
-        <div className="grid gap-4">
-          {sections.map((section, index) => (
-            <article
-              key={section.title}
-              className={
-                index === 0
-                  ? 'rounded-[2.5rem] border border-kraft-400/60 bg-[linear-gradient(135deg,#1E4D2B,#225935_58%,#173A21)] p-6 text-[#FAF6F0] shadow-[0_20px_44px_rgba(30,77,43,0.18)] md:p-8'
-                  : 'tonal-panel'
-              }
-            >
-              <h2
-                className={
-                  index === 0
-                    ? 'font-serif text-3xl text-[#FAF6F0] md:text-4xl'
-                    : 'font-serif text-2xl text-brand-600 md:text-3xl'
-                }
-              >
-                {section.title}
-              </h2>
-              <p
-                className={
-                  index === 0
-                    ? 'mt-4 max-w-4xl text-base leading-8 text-[#F4E8D8] md:text-lg'
-                    : 'mt-4 text-base leading-8 text-[#2B2B28] md:text-lg'
-                }
-              >
-                {section.copy}
-              </p>
+      {/* Our Return Policy → what qualifies / what does not */}
+      <Section>
+        <SectionHeading title={policy.title} lede={policy.copy} />
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {[qualifies, notQualify].map((item) => (
+            <Card key={item.title} as="article" className="min-w-0">
+              <Heading level={3} size="step">
+                {item.title}
+              </Heading>
+              <p className="mt-3 max-w-2xl text-body leading-relaxed md:text-lg">{item.copy}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* How to request a return → resolution → help */}
+      <Section tone="white" border="top">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
+          {[howTo, resolution].map((item) => (
+            <article key={item.title} className="min-w-0">
+              <Heading level={2} size="band">
+                {item.title}
+              </Heading>
+              <p className="mt-4 max-w-2xl break-words text-body leading-relaxed md:text-lg">{item.copy}</p>
             </article>
           ))}
-
-          <article className="rounded-[2.5rem] border border-accent-400/40 bg-[#FAF6F0] p-6 shadow-[0_14px_34px_rgba(30,77,43,0.08)] md:p-8">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-500">Need Help?</p>
-            <h2 className="mt-3 font-serif text-2xl text-ink md:text-3xl">Return questions or a defective shipment?</h2>
-            <p className="mt-4 max-w-3xl text-base leading-8 text-[#2B2B28] md:text-lg">
-              Send your order number, delivery details, and product photos to{' '}
-              <a href="mailto:support@bagsupplyco.com" className="font-semibold text-brand-600 underline">
-                support@bagsupplyco.com
-              </a>
-              . We will review the claim and reply within 2 business days.
-            </p>
-          </article>
         </div>
-      </section>
-    </div>
+
+        <Card as="article" className="mt-12 min-w-0 sm:p-8">
+          <Eyebrow tone="brand">Need Help?</Eyebrow>
+          <Heading level={2} size="card" className="mt-3">
+            Return questions or a defective shipment?
+          </Heading>
+          <p className="mt-4 max-w-2xl break-words text-body leading-relaxed md:text-lg">
+            Send your order number, delivery details, and product photos to{' '}
+            <TextLink href="mailto:support@bagsupplyco.com" className="break-all">
+              support@bagsupplyco.com
+            </TextLink>
+            . We will review the claim and reply within 2 business days.
+          </p>
+        </Card>
+      </Section>
+    </>
   )
 }

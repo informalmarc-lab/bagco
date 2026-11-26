@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
+import { Button, Callout, Heading, PageHero, Section } from '@/components/ui'
+import { contactPhone, contactTextHref } from '@/components/siteConfig'
 
 export const metadata: Metadata = buildMetaWithCanonical({
   title: 'Privacy Policy',
@@ -25,29 +27,41 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="pb-16">
-      <section className="page-hero">
-        <div className="page-hero-inner">
-          <p className="kicker">Legal</p>
-          <h1 className="heading-display mt-5">Privacy Policy</h1>
-          <p className="mt-5 max-w-3xl text-lg muted-text">
-            This policy explains how Bag Supply Co handles website form submissions and communication data.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        eyebrow="Legal"
+        title="Privacy Policy"
+        lede="This policy explains how Bag Supply Co handles website form submissions and communication data."
+      />
 
-      <section className="section-container py-20">
-        <div className="grid gap-4">
+      <Section>
+        {/* TODO(owner): the site loads analytics (see app/layout.tsx); this policy does not mention analytics or
+            cookies. Copy must come from the owner; logged in .redesign-notes/legal.md. */}
+        <div className="divide-y divide-line rounded-xl border border-line bg-white">
           {sections.map((item) => (
-            <article key={item.title} className="tonal-panel">
-              <h2 className="font-serif text-2xl text-ink">{item.title}</h2>
-              <p className="mt-3 muted-text">{item.copy}</p>
+            <article
+              key={item.title}
+              className="grid grid-cols-1 gap-3 p-5 sm:p-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10"
+            >
+              <Heading level={2} size="step" className="min-w-0">
+                {item.title}
+              </Heading>
+              <p className="min-w-0 max-w-2xl text-body leading-relaxed md:text-lg">{item.copy}</p>
             </article>
           ))}
         </div>
-      </section>
-    </div>
+
+        <Callout
+          className="mt-12"
+          action={
+            <Button variant="secondary" href={contactTextHref}>
+              Text {contactPhone}
+            </Button>
+          }
+        >
+          Something else on your mind? Text us and a person on our team will answer.
+        </Callout>
+      </Section>
+    </>
   )
 }
-
-
