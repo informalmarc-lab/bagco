@@ -16,6 +16,7 @@ import {
 } from '@/lib/makeYourQuote/calculate'
 import { trackQuoteEvent } from '@/lib/makeYourQuote/analytics'
 import { type PrintSides, type QuoteCategory, type QuoteProduct } from '@/lib/makeYourQuote/types'
+import { Heading, PageHero } from '@/components/ui'
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
@@ -148,7 +149,7 @@ function ProductVisual({
         layout
         whileHover={reduceMotion ? undefined : { y: -2 }}
         whileTap={reduceMotion ? undefined : { scale: 0.99 }}
-        className={classNames('relative w-full overflow-hidden rounded-xl border border-[#E3E3DE] bg-white', compact ? 'h-36 md:h-40' : 'h-52 md:h-64')}
+        className={classNames('relative w-full overflow-hidden rounded-xl border border-line bg-white', compact ? 'h-36 md:h-40' : 'h-52 md:h-64')}
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -169,10 +170,10 @@ function ProductVisual({
   return (
     <motion.div
       layout
-      className={classNames('grid place-items-center rounded-xl border border-dashed border-kraft-300/60 bg-white p-5 text-center text-brand-600', compact ? 'h-36 md:h-40' : 'h-52 md:h-64')}
+      className={classNames('grid place-items-center rounded-xl border border-dashed border-line-strong bg-white p-5 text-center text-body', compact ? 'h-36 md:h-40' : 'h-52 md:h-64')}
     >
       <div>
-        <p className="text-sm font-black text-brand-500">Image needed</p>
+        <p className="text-sm font-bold text-brand">Image needed</p>
         <p className="mt-2 text-sm leading-6">
           Add a product image for {product.item} to show this bag here.
         </p>
@@ -183,9 +184,9 @@ function ProductVisual({
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-kraft-300/40 py-3 text-sm last:border-b-0">
-      <span className="text-[#3D3D39]">{label}</span>
-      <span className="max-w-[180px] text-right font-semibold text-[#1A1A1A]">{value}</span>
+    <div className="flex items-start justify-between gap-4 border-b border-line py-3 text-sm last:border-b-0">
+      <span className="text-body">{label}</span>
+      <span className="min-w-0 max-w-[180px] break-words text-right font-semibold text-ink">{value}</span>
     </div>
   )
 }
@@ -210,18 +211,18 @@ function MiniSummary({
 
   return (
     <motion.div
-      className="hidden rounded-xl border border-[#E3E3DE] bg-white p-3 lg:grid lg:grid-cols-4 lg:gap-2 xl:hidden"
+      className="hidden rounded-xl border border-line bg-white p-3 lg:grid lg:grid-cols-4 lg:gap-2 xl:hidden"
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22 }}
     >
       {rows.map((row) => (
-        <div key={row.label} className="rounded-xl border border-kraft-300/30 bg-white px-3 py-2">
-          <p className="text-[11px] font-black uppercase text-brand-600">{row.label}</p>
+        <div key={row.label} className="min-w-0 rounded-lg border border-line bg-white px-3 py-2">
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-muted-text">{row.label}</p>
           <AnimatePresence mode="wait">
             <motion.p
               key={row.value}
-              className={classNames('mt-1 truncate text-sm font-black', row.label === 'Total' ? 'text-brand-500' : 'text-brand-600')}
+              className={classNames('mt-1 truncate text-sm font-semibold', row.label === 'Total' ? 'text-brand' : 'text-ink')}
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
@@ -397,31 +398,29 @@ export default function MakeYourQuoteConfigurator() {
 
   return (
     <motion.div
-      className="quote-web relative min-h-screen text-[#1A1A1A]"
+      className="quote-web relative min-h-screen text-ink"
       initial={reduceMotion ? undefined : { opacity: 0 }}
       animate={reduceMotion ? undefined : { opacity: 1 }}
       transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
     >
-      <section className="page-hero">
-        <div className="section-container py-8 md:py-11">
-          <h1 className="text-[2.4rem] md:text-[3.25rem]">Get your bag price</h1>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-white/85 md:text-lg">
-            Six quick steps. Your price updates as you go, and nothing is ordered until you approve a proof.
-          </p>
-          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-white">
+      <PageHero
+        title="Get your bag price"
+        lede="Six quick steps. Your price updates as you go, and nothing is ordered until you approve a proof."
+        actions={
+          <ul className="grid w-full grid-cols-1 gap-x-6 gap-y-2.5 text-sm font-semibold min-[400px]:grid-cols-2 md:flex md:flex-wrap">
             {trustItems.map((item, index) => (
-              <li key={item} className="inline-flex items-center gap-2">
-                <span className="text-white/70">
+              <li key={item} className="inline-flex min-w-0 items-center gap-2">
+                <span className="muted-text flex-none">
                   <TrustIcon index={index} />
                 </span>
                 {item}
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        }
+      />
 
-      <section className="section-container relative py-6 md:py-10">
+      <section className="section-container relative py-8 md:py-12">
         {step > 0 && !submitted && (
           <div className="mb-4">
             <MiniSummary product={product} quantity={quantity} caseCount={caseCount} estimatedTotal={estimatedTotal} />
@@ -430,18 +429,25 @@ export default function MakeYourQuoteConfigurator() {
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
           <div
             ref={flowPanelRef}
-            className="relative min-h-[560px] scroll-mt-24 rounded-xl border border-[#E3E3DE] bg-white p-4 pb-28 md:p-8 md:pb-8"
+            className="relative min-w-0 scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6 md:min-h-[560px] md:p-8"
           >
             {!submitted && step > 0 && (
-              <div className="mb-8 border-b border-[#E3E3DE] pb-5">
+              <div className="mb-8 border-b border-line pb-5">
                 {/* The step's own h2 names it, so this header only shows position and progress. */}
-                <p className="text-sm text-[#3D3D39]">
-                  <span className="font-bold text-brand-600">Step {step} of 6</span>
+                <p className="text-sm text-body">
+                  <span className="font-bold text-brand">Step {step} of 6</span>
                   <span className="sr-only">: {activeStepLabel}.</span> {activeStepDescription}
                 </p>
-                <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#E3E3DE]">
+                <div
+                  className="mt-4 h-1.5 overflow-hidden rounded-full bg-line"
+                  role="progressbar"
+                  aria-label="Quote progress"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={progress}
+                >
                   <motion.div
-                    className="h-full bg-brand-600"
+                    className="h-full bg-brand"
                     animate={{ width: `${progress}%` }}
                     transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                   />
@@ -454,9 +460,9 @@ export default function MakeYourQuoteConfigurator() {
                         key={label}
                         className={classNames(
                           'truncate',
-                          state === 'active' && 'text-brand-600',
-                          state === 'done' && 'text-brand-500',
-                          state === 'upcoming' && 'text-[#8A8A84]',
+                          state === 'active' && 'text-brand',
+                          state === 'done' && 'text-ink',
+                          state === 'upcoming' && 'text-muted-text',
                         )}
                       >
                         {label}
@@ -470,13 +476,14 @@ export default function MakeYourQuoteConfigurator() {
               {isTransitioning && (
                 <motion.div
                   className="absolute inset-0 z-20 grid place-items-center rounded-xl bg-white/90"
+                  role="status"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.12 }}
                 >
-                  <div className="grid gap-3 text-center text-sm font-black text-brand-500">
-                    <span className="mx-auto h-5 w-5 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
+                  <div className="grid gap-3 text-center text-sm font-bold text-brand">
+                    <span aria-hidden="true" className="mx-auto h-5 w-5 animate-spin rounded-full border-2 border-brand border-t-transparent motion-reduce:animate-none" />
                     <span>Preparing step</span>
                   </div>
                 </motion.div>
@@ -490,7 +497,7 @@ export default function MakeYourQuoteConfigurator() {
                         {Array.from({ length: 10 }).map((_, index) => (
                         <motion.span
                           key={index}
-                          className="absolute h-1.5 w-1.5 rounded-full bg-brand-600"
+                          className="absolute h-1.5 w-1.5 rounded-full bg-brand"
                           style={{ left: `${15 + ((index * 37) % 70)}%`, top: `${18 + ((index * 23) % 58)}%` }}
                           initial={{ opacity: 0, scale: 0.4, y: 0 }}
                           animate={{ opacity: [0, 0.85, 0], scale: [0.4, 1, 0.6], y: [-4, -38, -62] }}
@@ -501,12 +508,12 @@ export default function MakeYourQuoteConfigurator() {
                   )}
                   <div className="relative max-w-xl">
                     <motion.div
-                      className="mx-auto grid h-20 w-20 place-items-center rounded-full border border-brand-600 bg-brand-600 text-white shadow-[0_8px_24px_rgba(30,77,43,0.14)]"
+                      className="mx-auto grid h-20 w-20 place-items-center rounded-full border border-brand bg-brand text-white"
                       initial={reduceMotion ? undefined : { scale: 0.72, opacity: 0 }}
                       animate={reduceMotion ? undefined : { scale: 1, opacity: 1 }}
                       transition={{ type: 'spring', stiffness: 220, damping: 18 }}
                     >
-                      <svg viewBox="0 0 24 24" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="3">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-12 w-12" fill="none" stroke="currentColor" strokeWidth="3">
                         <motion.path
                           d="M5 12.5 10 17l9-10"
                           strokeLinecap="round"
@@ -517,8 +524,8 @@ export default function MakeYourQuoteConfigurator() {
                         />
                       </svg>
                     </motion.div>
-                    <h2 className="mt-7 font-serif text-4xl tracking-[-0.01em] text-ink md:text-5xl">Quote request received.</h2>
-                    <p className="mt-4 text-lg leading-8 text-muted">Thank you. We will contact you shortly with the next step.</p>
+                    <Heading level={2} size="section" className="mt-7">Quote request received.</Heading>
+                    <p className="mt-4 text-lg leading-relaxed text-body">Thank you. We will contact you shortly with the next step.</p>
                     <button
                       type="button"
                       onClick={() => {
@@ -537,8 +544,8 @@ export default function MakeYourQuoteConfigurator() {
                 </motion.div>
               ) : step === 1 ? (
                 <motion.div key="category" {...motionProps}>
-                  <h2 className="text-3xl text-[#1A1A1A] md:text-[2.5rem]">Select Bag Category</h2>
-                  <div className="mt-8 grid gap-3 md:grid-cols-2">
+                  <Heading level={2} size="band">Select bag category</Heading>
+                  <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
                     {quoteCategories.map((item, index) => {
                       const active = category === item
                       return (
@@ -553,21 +560,21 @@ export default function MakeYourQuoteConfigurator() {
                           onClick={() => selectCategory(item)}
                           whileTap={reduceMotion ? undefined : { scale: 0.985 }}
                           className={classNames(
-                            'flex items-center gap-4 rounded-xl border-2 p-3 pr-4 text-left transition-shadow duration-200 hover:shadow-[0_8px_22px_rgba(26,26,26,0.08)]',
-                            active ? 'border-brand-600 bg-[#EEF4EF]' : 'border-[#E3E3DE] bg-white hover:border-brand-600',
+                            'flex min-w-0 items-center gap-4 rounded-xl border p-3 pr-4 text-left transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none',
+                            active ? 'border-brand bg-tint-brand text-ink ring-1 ring-brand' : 'border-line bg-white text-ink hover:border-brand hover:shadow-card-hover',
                           )}
                         >
                           {categoryImages[item] && (
-                            <span className="relative block h-[124px] w-[78px] flex-none overflow-hidden rounded-lg border border-[#E3E3DE] bg-white">
+                            <span className="relative block h-[124px] w-[78px] flex-none overflow-hidden rounded-lg border border-line bg-white">
                               <Image src={categoryImages[item]} alt="" fill sizes="78px" className="object-cover" />
                             </span>
                           )}
                           <span className="min-w-0">
-                            <span className="block font-display text-2xl font-extrabold leading-tight text-[#1A1A1A]" style={{ fontStretch: '78%' }}>
+                            <span className="block break-words font-display text-2xl font-extrabold leading-tight text-ink" style={{ fontStretch: '78%' }}>
                               {item}
                             </span>
-                            <span className="mt-1.5 block text-sm leading-6 text-[#3D3D39]">{categoryDescriptions[item]}</span>
-                            <span className="mt-1.5 block text-sm font-semibold text-brand-600">{categorySizes[item]}</span>
+                            <span className="mt-1.5 block text-sm leading-6 text-body">{categoryDescriptions[item]}</span>
+                            <span className="mt-1.5 block text-sm font-semibold text-brand">{categorySizes[item]}</span>
                           </span>
                         </motion.button>
                       )
@@ -576,28 +583,29 @@ export default function MakeYourQuoteConfigurator() {
                 </motion.div>
               ) : step === 2 ? (
                 <motion.div key="product" {...motionProps}>
-                  <h2 className="text-3xl text-[#1A1A1A] md:text-[2.5rem]">Select Product</h2>
-                  <div className="mt-8 grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+                  <Heading level={2} size="band">Select product</Heading>
+                  <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
                     {productsForCategory.map((item) => {
                       const active = productItem === item.item
                       return (
                         <motion.button
                           key={item.item}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => selectProduct(item)}
                           whileHover={reduceMotion ? undefined : { y: -2 }}
                           whileTap={reduceMotion ? undefined : { scale: 0.985 }}
-                          className={classNames('rounded-xl border p-4 text-left transition-shadow duration-200 hover:shadow-[0_6px_18px_rgba(30,77,43,0.07)]', active ? 'border-brand-600 bg-brand-600 text-white shadow-[0_0_0_2px_rgba(30,77,43,0.18),0_8px_24px_rgba(30,77,43,0.12)]' : 'border-kraft-300/40 bg-white text-brand-600 hover:border-brand-600')}
+                          className={classNames('min-w-0 rounded-xl border p-4 text-left transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none', active ? 'border-brand bg-tint-brand text-ink ring-1 ring-brand' : 'border-line bg-white text-ink hover:border-brand hover:shadow-card-hover')}
                         >
                           <ProductVisual product={getConfiguredProduct(item, printColors)} reduceMotion={reduceMotion} />
                           <div className="mt-4 flex items-start justify-between gap-4">
-                            <div>
-                              <p className="text-2xl font-black">{item.item}</p>
-                              <p className={classNames('mt-1 text-sm', active ? 'text-[#F4E8D8]' : 'text-muted')}>{item.size}</p>
+                            <div className="min-w-0">
+                              <p className="font-display text-3xl font-extrabold leading-none text-ink" style={{ fontStretch: '78%' }}>{item.item}</p>
+                              <p className="mt-1.5 text-sm text-body">{item.size}</p>
                             </div>
-                            <p className={classNames('text-right text-sm font-bold', active ? 'text-[#F4E8D8]' : 'text-brand-500')}>{item.pack.toLocaleString()} / case</p>
+                            <p className="flex-none text-right text-sm font-semibold text-brand">{item.pack.toLocaleString()} / case</p>
                           </div>
-                          <p className={classNames('mt-3 text-sm', active ? 'text-[#F4E8D8]' : 'text-muted')}>{item.material}</p>
+                          <p className="mt-3 text-sm text-muted-text">{item.material}</p>
                         </motion.button>
                       )
                     })}
@@ -605,8 +613,8 @@ export default function MakeYourQuoteConfigurator() {
                 </motion.div>
               ) : step === 3 && product ? (
                 <motion.div key="quantity" {...motionProps}>
-                  <h2 className="text-3xl text-[#1A1A1A] md:text-[2.5rem]">Select Quantity</h2>
-                  <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                  <Heading level={2} size="band">Select quantity</Heading>
+                  <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                     {quantityTiers(product).map((tier) => {
                       const active = quantity === tier
                       const cases = Math.ceil(tier / product.pack)
@@ -617,6 +625,7 @@ export default function MakeYourQuoteConfigurator() {
                           key={tier}
                           type="button"
                           disabled={belowMinimum}
+                          aria-pressed={active}
                           aria-describedby={belowMinimum ? `min-note-${tier}` : undefined}
                           onClick={() => {
                             setQuantity(tier)
@@ -625,35 +634,35 @@ export default function MakeYourQuoteConfigurator() {
                            whileHover={reduceMotion || belowMinimum ? undefined : { y: -2 }}
                            whileTap={reduceMotion || belowMinimum ? undefined : { scale: 0.985 }}
                            className={classNames(
-                             'relative rounded-xl border p-5 text-left transition-shadow duration-200',
+                             'relative min-w-0 rounded-xl border p-5 text-left transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none',
                              belowMinimum
-                               ? 'cursor-not-allowed border-dashed border-[#D9D9D2] bg-[#F6F6F3] text-[#8A8A84]'
+                               ? 'cursor-not-allowed border-dashed border-line-strong bg-tint text-muted-text'
                                : active
-                                 ? 'border-brand-600 bg-brand-600 text-white shadow-[0_0_0_2px_rgba(30,77,43,0.18),0_8px_24px_rgba(30,77,43,0.12)]'
-                                 : 'border-[#E3E3DE] bg-white text-brand-600 hover:border-brand-600 hover:shadow-[0_6px_18px_rgba(30,77,43,0.07)]',
+                                 ? 'border-brand bg-tint-brand text-ink ring-1 ring-brand'
+                                 : 'border-line bg-white text-ink hover:border-brand hover:shadow-card-hover',
                           )}
                         >
                           {belowMinimum && (
-                            <span id={`min-note-${tier}`} className="absolute right-4 top-4 rounded-md bg-white px-2 py-1 text-xs font-semibold text-[#5F5F5A]">
+                            <span id={`min-note-${tier}`} className="absolute right-4 top-4 rounded-md border border-line bg-white px-2 py-1 text-xs font-semibold text-muted-text">
                               Below 4-case minimum
                             </span>
                           )}
                           {active && (
                             <motion.span
                               layoutId="selected-quantity"
-                              className="absolute right-4 top-4 rounded-xl border border-[#F4E8D880] px-2 py-1 text-xs font-semibold text-[#F4E8D8]"
+                              className="absolute right-4 top-4 rounded-md bg-brand px-2 py-1 text-xs font-semibold text-white"
                               initial={reduceMotion ? undefined : { opacity: 0, scale: 0.9 }}
                               animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
                             >
                               Selected
                             </motion.span>
                           )}
-                          <p className="text-3xl font-black">{tier.toLocaleString()}</p>
-                          <p className={classNames('mt-2 text-sm', active ? 'text-[#F4E8D8]' : 'text-muted')}>{cases} case{cases === 1 ? '' : 's'} estimated</p>
+                          <p className="font-display text-4xl font-extrabold leading-none" style={{ fontStretch: '78%' }}>{tier.toLocaleString()}</p>
+                          <p className={classNames('mt-2 text-sm', belowMinimum ? 'text-muted-text' : 'text-body')}>{cases} case{cases === 1 ? '' : 's'} estimated</p>
                           <AnimatePresence mode="wait">
                             <motion.p
                               key={`${tier}-${active}`}
-                              className={classNames('mt-4 text-sm font-black', active ? 'text-[#F4E8D8]' : 'text-brand-500')}
+                              className={classNames('mt-4 text-base font-bold', belowMinimum ? 'text-muted-text' : 'text-brand')}
                               initial={reduceMotion ? undefined : { opacity: 0, y: 5 }}
                               animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                               exit={reduceMotion ? undefined : { opacity: 0, y: -5 }}
@@ -667,30 +676,32 @@ export default function MakeYourQuoteConfigurator() {
                     })}
                   </div>
                   {isPaperCustomUnderMinimum && (
-                    <p className="mt-5 rounded-xl border border-[#C0392B66] bg-[#C0392B12] p-4 text-sm font-bold text-[#C0392B]">
+                    <p className="mt-5 rounded-xl border border-error bg-white p-4 text-sm font-bold text-error">
                       Custom printed bags require a minimum order of 4 cases.
                     </p>
                   )}
                 </motion.div>
               ) : step === 4 && product ? (
                 <motion.div key="print" {...motionProps}>
-                  <h2 className="text-3xl text-[#1A1A1A] md:text-[2.5rem]">Printing Options</h2>
+                  <Heading level={2} size="band">Printing options</Heading>
                   {!product.customPrintable ? (
-                    <div className="mt-8 rounded-xl border border-kraft-300/60 bg-white p-6">
-                      <p className="text-2xl font-black text-brand-500">Stock only</p>
-                      <p className="mt-3 leading-7 text-muted">Plastic bags do not use custom print options, plate fees, or print configuration.</p>
+                    <div className="mt-8 rounded-xl border border-line bg-white p-5 sm:p-6">
+                      <p className="font-display text-3xl font-extrabold text-ink" style={{ fontStretch: '78%' }}>Stock only</p>
+                      <p className="mt-3 max-w-2xl leading-relaxed text-body">Plastic bags do not use custom print options, plate fees, or print configuration.</p>
                     </div>
                   ) : (
-                    <div className="mt-8 grid gap-6 md:grid-cols-2">
+                    <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
                       <div>
-                        <p className="text-sm font-black text-brand-600">How many print colors?</p>
+                        <p className="text-sm font-bold text-ink">How many print colors?</p>
                         <div className="mt-3 grid grid-cols-3 gap-2">
                           {[1, 2, 3].map((colorCount) => (
                             <button
                               key={colorCount}
                               type="button"
+                              aria-pressed={printColors === colorCount}
+                              aria-label={`${colorCount} color${colorCount === 1 ? '' : 's'}`}
                               onClick={() => setPrintColors(colorCount as 1 | 2 | 3)}
-                              className={classNames('min-h-[92px] rounded-xl border text-3xl font-black hover:border-brand-600', printColors === colorCount ? 'border-brand-600 bg-brand-600 text-white' : 'border-kraft-300/40 bg-white text-brand-600')}
+                              className={classNames('min-h-[92px] rounded-xl border font-display text-4xl font-extrabold transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none', printColors === colorCount ? 'border-brand bg-tint-brand text-ink ring-1 ring-brand' : 'border-line bg-white text-ink hover:border-brand hover:shadow-card-hover')}
                             >
                               {colorCount}
                             </button>
@@ -698,14 +709,15 @@ export default function MakeYourQuoteConfigurator() {
                         </div>
                       </div>
                       <div>
-                        <p className="text-sm font-black text-brand-600">Print sides?</p>
+                        <p className="text-sm font-bold text-ink">Print sides?</p>
                         <div className="mt-3 grid gap-2">
                           {(['Front only', 'Front + back'] as PrintSides[]).map((side) => (
                             <button
                               key={side}
                               type="button"
+                              aria-pressed={printSides === side}
                               onClick={() => setPrintSides(side)}
-                              className={classNames('min-h-[92px] rounded-xl border px-4 text-left text-xl font-black hover:border-brand-600', printSides === side ? 'border-brand-600 bg-brand-600 text-white' : 'border-kraft-300/40 bg-white text-brand-600')}
+                              className={classNames('min-h-[92px] rounded-xl border px-4 text-left text-xl font-bold transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none', printSides === side ? 'border-brand bg-tint-brand text-ink ring-1 ring-brand' : 'border-line bg-white text-ink hover:border-brand hover:shadow-card-hover')}
                             >
                               {side}
                             </button>
@@ -717,8 +729,8 @@ export default function MakeYourQuoteConfigurator() {
                 </motion.div>
               ) : step === 5 ? (
                 <motion.div key="contact" {...motionProps}>
-                  <h2 className="text-3xl text-[#1A1A1A] md:text-[2.5rem]">Customer Information</h2>
-                  <div className="mt-8 grid gap-4 md:grid-cols-2">
+                  <Heading level={2} size="band">Customer information</Heading>
+                  <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
                     {[
                       ['name', 'Name', true],
                       ['company', 'Company Name', false],
@@ -726,13 +738,13 @@ export default function MakeYourQuoteConfigurator() {
                       ['phone', 'Phone', false],
                       ['zip', 'ZIP Code', true],
                     ].map(([key, label, required]) => (
-                      <label key={String(key)} className="grid gap-2 text-sm font-bold text-muted">
+                      <label key={String(key)} className="grid min-w-0 gap-2 text-sm font-bold text-ink">
                         {label}{required ? ' *' : ''}
                         <input
                           type={key === 'email' ? 'email' : key === 'phone' ? 'tel' : 'text'}
                           value={customer[key as keyof typeof customer]}
                           onChange={(event) => setCustomer((current) => ({ ...current, [key as string]: event.target.value }))}
-                          className="min-h-[48px] rounded-xl border border-kraft-300/60 bg-white px-3 text-base text-[#1A1A1A] outline-none focus:border-brand-600"
+                          className="min-h-[48px] w-full min-w-0 rounded-lg border border-line-strong bg-white px-3 text-base font-normal text-ink focus:border-brand"
                         />
                       </label>
                     ))}
@@ -742,55 +754,56 @@ export default function MakeYourQuoteConfigurator() {
                 <motion.div key="results" {...motionProps}>
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <h2 className="text-3xl text-[#1A1A1A] md:text-[2.5rem]">Quote Results</h2>
-                      <p className="mt-3 text-base leading-7 text-muted">Review the estimate, then send it to our team.</p>
+                      <Heading level={2} size="band">Quote results</Heading>
+                      <p className="mt-3 text-base leading-relaxed text-body">Review the estimate, then send it to our team.</p>
                     </div>
-                    <p className="text-sm font-black text-brand-500">{product.item} / {quantity.toLocaleString()} bags</p>
+                    <p className="text-sm font-semibold text-muted-text">{product.item} / {quantity.toLocaleString()} bags</p>
                   </div>
 
-                  <div className="mt-8 grid gap-5 xl:grid-cols-[360px_minmax(0,1fr)]">
+                  <div className="mt-8 grid grid-cols-1 gap-5 xl:grid-cols-[360px_minmax(0,1fr)]">
                     {configuredProduct && (
                       <motion.div
-                        className="rounded-xl border border-kraft-300/60 bg-white p-4"
+                        className="min-w-0 rounded-xl border border-line bg-white p-4"
                         initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
                         animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                         transition={{ duration: 0.26 }}
                       >
                         <ProductVisual product={configuredProduct} reduceMotion={reduceMotion} />
-                        <p className="mt-3 text-sm font-black text-brand-600">
+                        <p className="mt-3 text-sm font-semibold text-muted-text">
                           {product.customPrintable ? `${printColors}-color custom render` : 'Stock render'}
                         </p>
                       </motion.div>
                     )}
                     <motion.div
-                    className="relative overflow-hidden rounded-xl border border-kraft-400 bg-white p-6 shadow-[0_8px_24px_rgba(30,77,43,0.08)] md:p-8"
+                    className="relative min-w-0 overflow-hidden rounded-xl border border-line bg-white p-5 sm:p-6 md:p-8"
                     initial={reduceMotion ? undefined : { opacity: 0, scale: 0.98, y: 12 }}
                     animate={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
                     transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <motion.div
                       aria-hidden="true"
-                      className="absolute inset-x-8 top-0 h-px bg-brand-600"
+                      className="absolute inset-x-0 top-0 h-0.5 bg-brand"
                       initial={reduceMotion ? undefined : { scaleX: 0, opacity: 0 }}
                       animate={reduceMotion ? undefined : { scaleX: 1, opacity: 0.8 }}
                       transition={{ duration: 0.7, delay: 0.12 }}
                     />
-                    <p className="text-sm font-black text-brand-600">{totalIncludesShipping ? 'Estimated total' : 'Estimated before shipping'}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.08em] text-muted-text">{totalIncludesShipping ? 'Estimated total' : 'Estimated before shipping'}</p>
                     <motion.p
-                      className="mt-3 font-serif text-4xl tracking-[-0.01em] text-ink md:text-6xl"
+                      className="mt-3 break-words font-display text-5xl font-extrabold leading-none tracking-[-0.01em] text-brand md:text-6xl"
+                      style={{ fontStretch: '78%' }}
                       initial={reduceMotion ? undefined : { opacity: 0, y: 14 }}
                       animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                       transition={{ delay: 0.08, duration: 0.32 }}
                     >
                       <CountUpMoney value={estimatedTotal} fallback="Select quantity" />
                     </motion.p>
-                    <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
+                    <p className="mt-4 max-w-2xl text-sm leading-6 text-body">
                       {freight?.fsc === null ? `${freight.message}. Product subtotal and plate fees are shown above.` : 'Includes product subtotal, plate fees, and estimated fuel surcharge.'}
                     </p>
                     </motion.div>
                   </div>
 
-                  <div className="mt-5 grid gap-3 md:grid-cols-2">
+                  <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
                     {[
                       ['Product subtotal', money(subtotal)],
                       ['Plate fees', money(product.customPrintable ? plateFees : 0)],
@@ -803,30 +816,30 @@ export default function MakeYourQuoteConfigurator() {
                         initial={reduceMotion ? undefined : { opacity: 0, y: 10 }}
                         animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                         transition={{ delay: 0.16 + index * 0.035 }}
-                        className="rounded-xl border border-kraft-300/40 bg-white p-4"
+                        className="min-w-0 rounded-xl border border-line bg-white p-4"
                       >
-                        <p className="text-sm font-bold text-brand-600">{label}</p>
-                        <p className="mt-2 text-lg font-black text-brand-600">{value}</p>
+                        <p className="text-sm text-body">{label}</p>
+                        <p className="mt-1.5 break-words text-lg font-semibold text-ink">{value}</p>
                       </motion.div>
                     ))}
                   </div>
-                  <p className="mt-6 rounded-xl border border-kraft-300/60 bg-cream p-4 text-sm leading-6 text-muted">
+                  <p className="mt-6 rounded-xl border border-line bg-surface-cream p-4 text-sm leading-6 text-body">
                     {DISCLAIMER}
                   </p>
                 </motion.div>
               ) : null}
             </AnimatePresence>
 
-            {error && <p className="mt-6 rounded-xl border border-[#C0392B66] bg-[#C0392B12] p-3 text-sm font-bold text-[#C0392B]">{error}</p>}
+            {error && <p role="alert" className="mt-6 rounded-xl border border-error bg-white p-3 text-sm font-bold text-error">{error}</p>}
 
             {!submitted && step > 0 && (
-              <div className="mt-8 hidden flex-wrap items-center justify-between gap-3 md:flex">
+              <div className="mt-8 hidden flex-wrap items-center justify-between gap-3 border-t border-line pt-6 md:flex">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={goBack}
                     disabled={isTransitioning}
-                    className="btn-secondary disabled:pointer-events-none disabled:opacity-50"
+                    className="btn-secondary disabled:pointer-events-none disabled:opacity-60"
                   >
                     Back
                   </button>
@@ -838,7 +851,7 @@ export default function MakeYourQuoteConfigurator() {
                     type="button"
                     onClick={continueFromStep}
                     disabled={!canContinue || isTransitioning}
-                    className="btn-primary disabled:pointer-events-none disabled:opacity-50"
+                    className="btn-primary disabled:pointer-events-none disabled:opacity-60"
                   >
                     Continue
                   </button>
@@ -851,7 +864,7 @@ export default function MakeYourQuoteConfigurator() {
                   >
                     {submitting ? (
                       <span className="inline-flex items-center gap-2">
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent motion-reduce:animate-none" />
                         Submitting
                       </span>
                     ) : (
@@ -863,13 +876,11 @@ export default function MakeYourQuoteConfigurator() {
             )}
           </div>
 
-          <aside className="xl:sticky xl:top-24 xl:self-start">
-            <div
-              className="rounded-xl border border-[#E3E3DE] bg-white p-5"
-            >
+          <aside className="min-w-0 xl:sticky xl:top-24 xl:self-start">
+            <div className="rounded-xl border border-line bg-white p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-2xl text-[#1A1A1A]">Your quote</h3>
-                <span className="text-xs font-semibold text-[#5F5F5A]">Updates as you go</span>
+                <h3 className="text-2xl text-ink">Your quote</h3>
+                <span className="text-xs font-semibold text-muted-text">Updates as you go</span>
               </div>
               <AnimatePresence mode="wait">
                 {configuredProduct && (
@@ -886,7 +897,7 @@ export default function MakeYourQuoteConfigurator() {
                 )}
               </AnimatePresence>
               {!product && (
-                <div className="mt-4 rounded-xl border border-dashed border-[#C9C9C1] bg-[#FAFAF7] p-4 text-sm leading-6 text-[#3D3D39]">
+                <div className="mt-4 rounded-lg border border-dashed border-line-strong bg-surface-cream p-4 text-sm leading-6 text-body">
                   Your bag and price will show here as you choose.
                 </div>
               )}
@@ -899,9 +910,9 @@ export default function MakeYourQuoteConfigurator() {
                 <SummaryRow label="Subtotal" value={subtotal ? money(subtotal) : '$0.00'} />
                 <SummaryRow label="Estimated shipping" value={freight ? (freight.fsc === null ? freight.message : money(freight.fsc)) : 'ZIP needed'} />
               </div>
-              <div className="mt-2 flex items-baseline justify-between gap-4 border-t-2 border-[#1A1A1A] pt-4">
-                <span className="text-sm font-bold text-[#1A1A1A]">{totalIncludesShipping ? 'Estimated total' : 'Estimate before shipping'}</span>
-                <span className="font-display text-3xl font-extrabold text-brand-600" style={{ fontStretch: '78%' }}>
+              <div className="mt-2 flex items-baseline justify-between gap-4 border-t-2 border-ink pt-4">
+                <span className="text-sm font-bold text-ink">{totalIncludesShipping ? 'Estimated total' : 'Estimate before shipping'}</span>
+                <span className="font-display text-3xl font-extrabold text-brand" style={{ fontStretch: '78%' }}>
                   {estimatedTotal === null ? '$0.00' : money(estimatedTotal)}
                 </span>
               </div>
@@ -913,14 +924,14 @@ export default function MakeYourQuoteConfigurator() {
       <div className="pb-24 md:pb-6" />
 
       {!submitted && step > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-[70] border-t border-kraft-300/60 bg-white p-3 shadow-[0_-6px_20px_rgba(0,0,0,0.08)] md:hidden">
+        <div className="print-hide fixed inset-x-0 bottom-0 z-[70] border-t border-line bg-white p-3 shadow-menu md:hidden">
           <div className={classNames('mx-auto grid max-w-xl gap-2', step > 1 ? 'grid-cols-[0.65fr_1fr]' : 'grid-cols-1')}>
             {step > 1 && (
               <button
                 type="button"
                 onClick={goBack}
                 disabled={isTransitioning}
-                className="btn-secondary min-h-[52px] disabled:pointer-events-none disabled:opacity-50"
+                className="btn-secondary min-h-[52px] disabled:pointer-events-none disabled:opacity-60"
               >
                 Back
               </button>
@@ -930,7 +941,7 @@ export default function MakeYourQuoteConfigurator() {
                 type="button"
                 onClick={continueFromStep}
                 disabled={!canContinue || isTransitioning}
-                className="btn-primary min-h-[52px] disabled:pointer-events-none disabled:opacity-50"
+                className="btn-primary min-h-[52px] disabled:pointer-events-none disabled:opacity-60"
               >
                 Continue
               </button>
