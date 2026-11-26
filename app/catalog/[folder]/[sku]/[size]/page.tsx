@@ -193,7 +193,7 @@ export default async function CatalogSkuSizePage({
 
         <Card className="min-w-0">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[320px] text-left text-sm">
+            <table className="w-full min-w-[280px] text-left text-sm">
               <caption className="pb-3 text-left text-xs font-bold uppercase tracking-[0.08em] text-muted-text">
                 {product.sku} - {selectedSize.label}
               </caption>

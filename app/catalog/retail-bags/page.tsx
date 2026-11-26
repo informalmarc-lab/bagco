@@ -108,7 +108,7 @@ export default function RetailBagsPage() {
       </Section>
 
       <RelatedIndustryLinks
-        title="Related retail and smoke shop bag pages"
+        title="Related retail and smoke shop bag pages."
         intro="Use these industry pages when you want buying guidance for specific retail environments before choosing a checkout bag SKU."
         links={[
           {

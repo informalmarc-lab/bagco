@@ -33,7 +33,7 @@ export default function PharmacyCatalogPage() {
       <PharmacyCatalogClient images={images} />
 
       <RelatedIndustryLinks
-        title="Related pharmacy and clinic packaging pages"
+        title="Related pharmacy and clinic packaging pages."
         intro="Use these industry pages when you want category-specific buying guidance before choosing SKUs."
         links={[
           {

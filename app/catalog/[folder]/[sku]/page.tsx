@@ -231,6 +231,9 @@ export default async function CatalogSkuOverviewPage({
                   <span className="mt-2 text-sm text-body">
                     From <span className="font-semibold text-brand">{money(lowest)}/case</span>
                   </span>
+                  <span className="mt-1 text-sm text-muted-text">
+                    {size.pricing.length} row{size.pricing.length === 1 ? '' : 's'}
+                  </span>
                   <ArrowLabel className="mt-auto pt-5">View Size</ArrowLabel>
                 </span>
               </Card>

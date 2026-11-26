@@ -29,7 +29,7 @@ export default function VeterinaryCatalogPage() {
 
       <RelatedIndustryLinks
         tone="cream"
-        title="Related healthcare bag verticals"
+        title="Related healthcare bag verticals."
         intro="These industry pages help clinic buyers compare broader workflow guidance before selecting veterinary SKUs."
         links={[
           {
