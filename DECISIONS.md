@@ -187,3 +187,12 @@ Layout-only restyles may shorten visible UI chrome (button labels, section kicke
 - `app/partners/dropship/layout.tsx`: selector `footer .section-container > .rounded-3xl` no longer matches Footer markup, so the footer CTA now shows on the partner page.
 - **APPLIED (see (p))** `.mobile-sticky-cta` border still uses legacy gold `rgba(196,147,90,0.45)`.
 - `app/api/gallery/route.ts` (not UI): folder label renders like `../catalog/pharmacy/gs`.
+
+## Owner answers (received 2026-11-26, during the run)
+- **Lead time:** use "2–3 weeks after proof approval" everywhere (the holiday season can run longer). Remove "3–4 weeks" and "about 4 weeks" wording. → Applied in a single sweep after the parallel page work. Where the same sentence appears in visible FAQ copy and in its FAQ JSON-LD, both are updated together so the structured data keeps matching the page (owner-approved wording change; logged as the one deliberate exception to "don't change structured data / meta").
+- **Freight:** 8+ cases = no freight charge, fuel surcharge only; under 8 cases ships UPS Ground at cost. Remove "free shipping on 2+ cases" and "free freight" everywhere. → Applied in the same sweep.
+- **#25 at 8,000 cheaper than 6,000:** correct. Prices left alone.
+- **University pharmacy photos:** approved. Keep them on the homepage and use them on pharmacy pages too. → Applied after the parallel page work.
+- **Homepage:** keep the current design exactly. Only the 375px fix, the reviews section and corrected lead-time/freight wording may change it.
+- **Stock-bag same-day cutoff: STILL OPEN.** The answer arrived as the unfilled template text "[1pm or 2pm] ET". Product data says "before 1 PM ET"; the trust-fact list says "before 2pm ET". Nothing changed: product data left at 1 PM, and the same-day trust fact is not shown on pages that also show the 1 PM data. **Owner: pick one time** and it will be applied everywhere, including product data.
+- **Vet catalog clinic logos: STILL OPEN.** The answer arrived as the unfilled template text "[keep them / replace them ...]". Kept as-is for now (keeping is the reversible choice; replacing needs new artwork). **Owner: confirm keep or replace.**
