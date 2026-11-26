@@ -1,0 +1,167 @@
+# Decisions log
+
+This file records the judgment calls made during the sitewide redesign (branch `redesign/sitewide-match-home`) and every item that needs the owner's input. The redesign only changes look and layout. **No price, product data, policy wording, URL or meta tag is changed without the owner's approval**; anything that looks wrong is logged here instead of fixed.
+
+Status key: **OPEN** = needs owner input · **DONE** = decided, no action needed · **LOGGED** = noted, no change planned.
+
+Agents append to the matching section below. Each entry keeps `file:line` and the exact quote. Shared-component change requests from page agents go under "Judgment calls → Shared-component change requests".
+
+---
+
+## Cardinal mentions
+
+- **DONE — none found.** `grep -riIl cardinal` over `app components lib data public` (admin excluded) returned 0 matches in all six group audits (catalog, industry, quote, info, blog, legal). The verification pass re-runs this check after the restyle.
+
+## Removed-product pages/links (Mylar, labels, cigar, events)
+
+- **DONE — no Mylar or cigar pages or links** in any group.
+- **OPEN — labels:** `components/CatalogExplorerClient.tsx:83` — "Exit bags, labels, and compliant packaging paths." No labels product exists. Remove "labels"?
+- **OPEN — events (drop ship page, noindex):**
+  - `components/DropShipPartnerLanding.tsx:129` — "Event Companies" (industry chip)
+  - `components/DropShipPartnerLanding.tsx:274-275` — "drop ship programs for pharmacies, dispensaries, veterinary clinics, wineries, event companies, and retailers"
+  - `components/DropShipPartnerLanding.tsx:547` — "event production companies, and boutique retailers"
+  - `components/DropShipPartnerLanding.tsx:634` — "Serving pharmacies, dispensaries, vet clinics, wineries, event companies, and retailers nationwide"
+- **LOGGED — not a product:** `components/DropShipPartnerLanding.tsx:319` — "Blind labels on every box" (shipping labels).
+- **LOGGED (critic re-grep) — not a product:** `lib/seo/compliance.ts:5` — "We size pharmacy bags to fit required prescription labels, auxiliary warnings…"; `lib/seo/compliance.ts:9` — "accommodate medication labels, dosing instructions, and client handouts" (city pages; refers to prescription labels, not a labels product).
+- **LOGGED (critic re-grep) — data only, not rendered:** `data/seo/industryCounts.json:17` and per-city rows — `"event-company"` NAICS counts. `lib/seo/industries.ts` defines no event industry, so no event page or text is rendered from it.
+
+- **Critic re-grep (completeness check):** `grep -rniI` for cardinal, mylar, "6120 Old Monroe", PMB, "add to cart", checkout, "buy now", cigar, label, event over `app components lib data public` (node_modules, .next, images, admin, api excluded). Cardinal/Mylar/cigar/PMB/6120 Old Monroe/add to cart/buy now: 0 matches. Skipped as false positives: `aria-label`, `<label>`/`htmlFor`, `label:`/`.label`/`*Label` props and variables, `pointer-events`, event handlers/`CustomEvent` (e.g. `lib/makeYourQuote/analytics.ts:4`). Every other hit is already logged above or added below.
+
+## PMB address
+
+- **DONE — none found.** No "6120 Old Monroe" or "PMB" in `app components lib data public`. The address everywhere (footer, JSON-LD) is `components/siteConfig.ts:7` "912 Houston Drive, Monroe, NC 28110".
+
+## Cart/buy-now
+
+- **DONE — no cart, checkout, buy-now or add-to-cart flow.** Every CTA goes to `/makeyourquote` (quote request posted to `/api/makeyourquote`), a size page or `/contact`. "checkout" appears only as copy about store counters (e.g. `app/catalog/retail-bags/page.tsx:28` "Wholesale Retail Checkout Bags", `app/blog/dispensary-exit-bag-requirements/page.tsx:23` "after checkout").
+- **OPEN:** `app/terms/page.tsx:100` — "standard shipping rates, which will be displayed at checkout or included in your quote". The site has no checkout. Legal copy; owner to decide whether to reword.
+- **LOGGED (critic re-grep, not public UI):** `public/robots.txt:6` — "Disallow: /checkout" (no such route exists; harmless, robots.txt not changed). `data/catalogProducts.json:756` / `public/feed.xml:226-322` — "BAGS ADD A SPLASH TO YOUR CHECKOUT!" (store-counter copy, not a cart).
+- **LOGGED (chrome):** `components/CouponDropDown.tsx:167` — floating "Get Employee Pricing" button on `/catalog/**` and `/products`. Not a cart, but it overlaps hero content on mobile (catalog_custom-mob screenshot). Chrome change request only.
+
+## Suspicious data (prices, lead times, freight wording)
+
+### Lead time — OPEN: which is correct, "2 to 3 weeks" or "3–4 weeks"?
+Homepage `app/page.tsx:75`: "Most orders ship 2 to 3 weeks after you approve the proof." Everywhere else says 3–4 weeks or "about 4 weeks":
+- `components/CatalogExplorerClient.tsx:497` — "3-4 weeks after proof"
+- `lib/catalogProducts.ts:235` — "Custom print lead time: 3-4 weeks after proof approval"; `:240` — "Custom: 3-4 weeks"
+- `app/catalog/custom/page.tsx:16` — "Lead time is about 4 weeks after you approve the proof."
+- `lib/customCatalogContent.ts:29` — "Standard lead time is about 4 weeks after proof approval"; `:78` — "{ value: 'About 4 weeks', label: 'After you approve the proof' }"
+- `lib/makeYourQuote/calculate.ts:43` — "Custom printed paper bags typically ship in 3-4 weeks after artwork approval."
+- `components/IndustryLandingPage.tsx:51-53` — "Generic Same Day (Before 1 PM ET)", "Custom 3-4 Weeks", "Net 30 Available"
+- `components/seo/IndustryHubPage.tsx:48` — "Same-day or 3-4 weeks"
+- `components/IndustrySolutionsSection.tsx:32,50,68,78,86` — "Custom print: 3–4 weeks after proof"
+- `app/custom-pharmacy-paper-bags/page.tsx:21` — "3 to 4 week lead times for most custom runs"
+- `app/custom-printing/page.tsx:57` — "Most custom orders move on a 3-4 week production schedule after artwork approval."
+- `app/blog/custom-bag-lead-times/page.tsx:17` — "stock in roughly 3 to 5 days and custom in roughly 3 to 4 weeks after approvals" (stock is "Same day" elsewhere)
+- `app/terms/page.tsx:94` — "Custom-printed orders ship within 3–4 weeks from artwork approval."
+- `components/DropShipPartnerLanding.tsx:114,141,164,206` — "3–4 weeks from artwork approval" / stat "3–4 Weeks"
+
+### Freight / shipping wording — OPEN
+Homepage `app/page.tsx:85`: "Orders of 8 cases or more have no freight charge, only a fuel surcharge based on your zone. Smaller orders ship UPS Ground at cost."
+- `app/catalog/custom/page.tsx:15` — "Orders of 8 cases or more ship freight-free to commercial addresses. Smaller orders ship at standard UPS rates."
+- `lib/customCatalogContent.ts:32` — "Free freight to commercial addresses on orders of 8 cases or more"; `:77` — "{ value: '8+ cases', label: 'Free freight to commercial addresses' }"
+- `app/catalog/retail-bags/page.tsx:38`, `app/industries/retail/page.tsx:62` — "Free shipping on 2+ cases"; `lib/retailCatalog.ts:54` — "Order 2+ cases and get free shipping." (is the retail 2-case rule real?)
+- `data/catalogProducts.json:289` — "Classic RX … is on sale for $110 with free shipping. #12-DS (7" x 10") pricing remains unchanged and is not free shipping." (card shows "from $45.00"); `:293` — "Classic RX (10" x 5" x 1") 1000 qty - FREE SHIPPING" (is this sale still running?)
+- `app/distributors/page.tsx:141` — "Free shipping on 8+ cases"
+- `components/DropShipPartnerLanding.tsx:170` — "8 Cases or More? Shipping's on Us." (body mentions FSC); FSC zones `:192-194` "Zones 2–3 5% / 4–6 7.5% / 7–8 10%"
+- `app/terms/page.tsx:97-100` — "4.2 Free Shipping … Free standard shipping is available on qualifying orders of 8 or more cases" (no fuel surcharge mentioned)
+- `app/shipping/page.tsx:13-15` — "Orders under 8 cases ship UPS Ground and freight is added to invoice." / "Orders at 8+ cases use Fuel Surcharge (FSC) only based on zone group." / "Large LTL orders use pallet-based Fuel Surcharge (FSC) and are confirmed after review." (substance matches; FSC defined twice at `:32` and `:35`)
+- `lib/makeYourQuote/calculate.ts:85-90` — under 8 cases: "Shipping calculated after quote review" (vs "UPS Ground at cost")
+- `app/pharmacy-paper-bags-wholesale/page.tsx:19` — "Same-day shipping on select stock programs"
+- `lib/seo/delivery.ts:10-11`, `components/seo/IndustryCityPage.tsx:117,188` — "Same-day pickup" / "Orders picked before the daily cutoff can be staged for same-day pickup in Monroe, NC" (confirm pickup is offered)
+
+### Minimums — OPEN
+- `app/page.tsx:65` — "4 cases per size. For the #25 the minimum is 6,000 bags." The enforced rule is 4 cases (`components/MakeYourQuoteConfigurator.tsx:272`); #25 packs 1,000/case, so 4 cases = 4,000. It reads as consistent only because the #25 tier list starts at 6,000. #26 (also 1,000/case) offers 4,000.
+- `app/catalog/custom/page.tsx:12` — "4-case minimum for each bag size." Custom #25 is 2,000/case (`data/catalogProducts.json:642`), so that is 8,000 bags.
+- `data/catalogProducts.json:642` (custom #25 "2,000 per case" $133.08) vs `:42` (stock #25 "1,000 per case" $65.91) — case quantity differs by program.
+- `components/DropShipPartnerLanding.tsx:100` — "We don't lock you into rigid order minimums"; `:287` — "No contracts. No minimums. No complexity."
+- `app/distributors/page.tsx:19-20,25,247,293` — "no minimums" on stock white/kraft bags
+- `app/custom-pharmacy-paper-bags/page.tsx:20`, `app/independent-pharmacy-packaging/page.tsx:20`, `app/made-in-usa-paper-bags/page.tsx:20` — "Low minimum…"
+- `app/blog/dispensary-exit-bag-requirements/page.tsx:37-38` — "Mini-case ordering is useful for new stores…" / "mini-case for lower-turn or seasonal variants" (no mini-case product)
+
+### Fees — OPEN: one wording for the $75 fee
+- `components/home/SizeLineup.tsx:175` — "Add a one-time $75 plate per size."
+- `app/catalog/custom/page.tsx:13` — "A one-time $75 art and plate fee covers your first order. It applies again only if the art changes."
+- `lib/customCatalogContent.ts:30` — "$75 art and plate fee applies to initial orders and proof changes"
+- `app/terms/page.tsx:121` — "A one-time custom artwork setup fee of $75 applies to all new customer custom print orders."
+- `components/DropShipPartnerLanding.tsx:114` — "Setup fee is a one-time $75 for new accounts."
+- `app/distributors/page.tsx:29,250` — "one-time $75 setup fee"
+- `lib/makeYourQuote/calculate.ts:38-40` — calculator charges $75 (front) / $110 (front + back)
+- 3-color surcharge: `app/page.tsx:51` "Full-color look. Adds 25% on smaller runs." and `SizeLineup.tsx:175` "3 colors adds 25% on smaller runs", but the calculator never prices by color count.
+- `app/distributors/page.tsx:58,143,339` — "Up to 20% savings on pallet orders" (confirm)
+
+### Prices — OPEN (data; not changed)
+- `data/makeYourQuoteProducts.json` #25 — 6,000 @ $83.45/M = $500.70 vs 8,000 @ $62.28/M = $498.24. The larger run costs less in total; shown in the homepage and `/dispensaries` SizeLineup.
+- `data/makeYourQuoteProducts.json` #14 — 6,000 @ $63.06/M = $378.36 vs 8,000 @ $47.11/M = $376.88. Same inversion.
+- `data/makeYourQuoteProducts.json` #21/#22/#23/#12 — 9,000-tier total above the 12,000-tier total (#21 $363.24 vs $361.32; #22 $454.32 vs $453.24; #23 $446.22 vs $443.88; #12 $437.94 vs $435.96). The 9,000 tier is 3 cases and is disabled as below minimum (`MakeYourQuoteConfigurator.tsx:614`). Remove the dead tier?
+- `data/makeYourQuoteProducts.json` #15 — 4,000/6,000/8,000/9,000 all $90.51/M (no volume break).
+- Catalog audit read the homepage screenshot as "#25 6,000 bags $83.45 / 8,000 bags $91.84" per 1,000 (price going up). The JSON says $62.28 at 8,000. **Verification agent: re-check what SizeLineup actually renders.**
+- `data/catalogProducts.json:38` — #23 3,000/case: GS 117.42, TY 117.41, FC1C 117.40, FC2C 117.39 (cent drift); also hard-coded at `components/catalog/PharmacyCatalogClient.tsx:14` "$117.41" and `:29` "$117.42".
+- `data/catalogProducts.json` FC1C/FC2C — "#22 … 119.8", "#14 … 99.68": custom priced at or below stock ($119.81, $99.69).
+- `lib/customCatalogContent.ts:16` — "Two ink colors for the same price as one." (FC2C 117.39 vs FC1C 117.40).
+- `components/catalog/PharmacyCatalogClient.tsx:7-47`, `components/catalog/VeterinaryCatalogClient.tsx:18-46` — hard-coded size/price tables duplicating `data/catalogProducts.json` (drift risk).
+- `app/industries/smoke-shops/page.tsx:95` — "From {money(43.4)} / case" (hard-coded; matches DS-* startingPrice today).
+- `app/distributors/page.tsx:62-134` — hard-coded pallet table ("6lb Bag 6 x 3.5 x 11 $53 min 1,000", "Rx Bag 3.5 x 1.5 x 10 $78 min 3,000") inconsistent with homepage minimums (#25 6,000; #21 12,000) and `makeYourQuoteProducts` #25 $83.45 @ 6,000.
+- `app/products/page.tsx:50` — "From {money(product.startingPrice)}/case" (per case) vs homepage per 1,000 bags.
+
+### Product data — OPEN
+- `app/distributors/page.tsx:22-25`, `components/DistributorRequestForm.tsx:17` — "Stock Kraft Paper Bags" / "kraft paper bags"; no kraft products in `data/catalogProducts.json`.
+- `data/catalogProducts.json:26` — "come in a range of Eight Quantity/Size options" (9 sizes listed); `components/IndustrySolutionsSection.tsx:40` — "GS and TY stock designs … eight size options" (9 in data).
+- `app/blog/rx-bag-sizes-chart/page.tsx:8,23-24,30,44,68`, `app/blog/page.tsx:25` — "Understand #6, #8, #10, #12, and #14 pharmacy bag sizes" (#6/#8 not sold; #10 not a pharmacy size).
+- `app/blog/how-many-pharmacy-bags-per-case/page.tsx:23` — "sizes such as 5x2x10, 6x3.5x11, 7x4x13, and 10x5x15" (#26 is 6.5x4x13.5; no 10x5x15 bag).
+- `components/CatalogExplorerClient.tsx:340-353` — "USA-Made Collection" / "Seasonal Collection" filters return 0 of 25 products. Hide them? (UI logic; not changed without approval.)
+
+### Contact, brand and placeholder copy — OPEN
+- `app/returns/page.tsx:26,62-63,106-107` — "support@bagsupplyco.com" vs `components/siteConfig.ts` "Marc.Castella@bagsupplyco.com". Which is correct?
+- `app/terms/page.tsx:157` — "Notify BagSupplyCo within 5 business days of delivery … Marc.Castella@bagsupplyco.com" vs `app/returns/page.tsx:26` — "Contact us within 7 days of receiving your order … support@bagsupplyco.com". Claim window and email differ. Remedies differ too: `terms:174-176` "replacement shipment or a credit toward a future order" vs `returns:41` "Approved returns will be replaced or refunded at our discretion".
+- `app/returns/page.tsx:7,10,21,56` — "BagSupplyCo" vs "Bag Supply Co" (`:7` is the meta title; not changed).
+- `app/distributors/page.tsx:507` — visible placeholder "Footer CTA"; `app/industries/pharmacies/page.tsx:272`, `app/industries/smoke-shops/page.tsx:227` — visible placeholder "Contact CTA". (Proposed: page agents may hide or replace these placeholder kickers as a design fix, since they are scaffolding labels, not content. See judgment call (g).)
+- `app/distributors/page.tsx:514-515` — public `<Link href="/admin">Log in to your account</Link>`. Keep?
+- `app/blog/custom-bag-lead-times/page.tsx:6,73`, `app/blog/page.tsx:63` — "What to Expect in 2025"; `app/blog/dispensary-exit-bag-requirements/page.tsx:6,66` — "(2025 Guide)" and promises "by State" with no state data. Titles are meta; not changed.
+- `app/blog/buying-direct-vs-distributor-pharmacy-bags/page.tsx` argues against distributors while `/distributors` runs a distributor program.
+- `app/privacy-policy/page.tsx` — no mention of the analytics loaded in `app/layout.tsx` (Microsoft Clarity, visitor beacon). Owner/legal copy needed; not invented.
+
+## Social proof TODOs
+
+No fabricated reviews, testimonials, ratings, client logos or awards exist on the site, and none will be added. Items to confirm:
+- **OPEN:** `components/DropShipPartnerLanding.tsx:281` — "Trusted by pharmacies, dispensaries, veterinary clinics, and retailers across 40+ states." Is "40+ states" verifiable?
+- **OPEN:** `components/DropShipPartnerLanding.tsx:546-547` — "We've shipped for pharmacies across the Southeast, dispensaries from coast to coast, veterinary groups, event production companies…"
+- **OPEN:** `components/DropShipPartnerLanding.tsx:598` — "Most partners are up and running within 48 hours" (vs `:154`, `:220` "within one business day").
+- **LOGGED:** `components/DropShipPartnerLanding.tsx:145` — "100% Blind" stat.
+- **OPEN:** `data/catalogProducts.json:691` — "FULL-CUSTOM, 2-COLOR, BAGS ARE OUR MOST POPULAR OPTION!"; `lib/customCatalogContent.ts:17` — "Our most ordered print."; `data/catalogProducts.json:26` — "our most popular item for many years". Confirm these popularity claims.
+- **OPEN — client permission:** `components/catalog/VeterinaryCatalogClient.tsx:133` — the "Custom veterinary paper bag examples" gallery shows real client bags with names, addresses and phone numbers (`public/catalog/veterinary/vb1/a50ecf2ed2_IMG_0477_aef43c55.JPG` "Carolina Veterinary Specialists"; `public/catalog/veterinary/vb6/15b131caac_IMG_8482_7d1515c9.JPG` "Neffsville Veterinary Clinic", Lancaster PA, with the AAHA logo). Not fabricated. Does the owner have permission to show them?
+- **LOGGED:** `components/seo/IndustryCityPage.tsx:122-126` — "Wholesale alternatives" competitor count card from CBP data (off-brand, not fabricated).
+- **LOGGED:** `lib/customCatalogContent.ts:40` "We follow up within 24 hours of your quote request" vs `data/catalogProducts.json:626` "will be in touch with you in less than 24 hours".
+- **TODO (future, owner-supplied only):** if the owner wants reviews or client logos, they must supply real ones with permission. No placeholder testimonials.
+
+## Trimmed copy
+
+Layout-only restyles may shorten visible UI chrome (button labels, section kickers, scaffolding headings) but must not change policy, price, product or meta text. Every trim is listed here as `file:line — "before" → "after"`.
+
+- _(none yet — page agents append here)_
+
+## Judgment calls
+
+- **(a) DONE — separate worktree.** All work is done in a separate git worktree at `/root/bagco-redesign` on branch `redesign/sitewide-match-home`, branched from the live branch `site-redesign` @ `2d8c0da` (not `main`), because running `next build` inside `/var/www/bagco` would overwrite the `.next` folder the live pm2 process serves from.
+- **(b) DONE — screenshots.** Screenshots go to `/root/bagco-redesign/redesign-screenshots/` (git-excluded via `.git/info/exclude`). Baseline "before" shots were taken from the live site.
+- **(c) DONE — admin out of scope.** `app/admin/**` (and `components/admin/**`) is an internal portal and is out of scope. `app/api/**`, `app/sitemap.ts` and the text route handlers (`app/bags.txt`, `app/bags-prices.txt`, `app/s/[slug]`) have no UI and are also out of scope.
+- **(d) DONE — route ownership where audits overlapped.** `/returns` → legal; `/gallery`, `/samples`, `/request-sample` → info; `/products` and `/products/[slug]` → catalog; `/partners/dropship` and `/local/[city]` → industry; `/custom-printing` → info; the four SEO landing pages and `/{industry}-bags/[city]` → industry.
+- **(e) DONE — component ownership.** Components used only inside one group belong to that group (e.g. `RelatedIndustryLinks` and `FallbackImage` → catalog; `FaqSection`, `IndustryHubPage`, `IndustryCityPage`, `CityHubPage`, `SeoLandingPage`, `IndustryLandingPage`, `DropShipPartnerLanding` → industry; `BlogPostTemplate`, `NewsletterSignup` → blog, since grep shows only blog routes import them; `ContactForm`, `SampleRequestForm` → info). Owners may change their **styling** only; form submit logic, JSON-LD and data stay as they are. `FallbackImage` is also used by industry pages; the catalog agent owns it and industry logs requests.
+- **(f) OPEN — inner-page H1 scale.** Choose once between the `.page-hero .heading-display` clamp (max 4rem) and the homepage H1 scale (up to 4.75rem) for `PageHero`. Proposed: use the `.heading-display` clamp on inner pages so long SEO H1s don't wrap to 4+ lines; the homepage keeps its larger H1.
+- **(g) PROPOSED — placeholder kickers.** "Contact CTA" and "Footer CTA" are scaffolding text that leaked into the UI. Proposed: page agents may remove them as part of the restyle and log the change under Trimmed copy. Owner may veto.
+- **(h) DONE — `.reveal` and screenshots.** `.reveal` leaves off-screen elements at `opacity:0` in full-page captures. Verification captures emulate `prefers-reduced-motion: reduce` (or scroll first), so blank cards in screenshots are not counted as regressions.
+- **(i) DONE — 404 page.** `app/not-found.tsx` does not exist. The legal agent may add one; it does not change any existing URL or meta.
+- **(j) DONE — dead code.** `components/AppleStory.tsx`, `components/LeadDock.tsx`, `components/GenericQuoteTool.tsx`, `components/QuickQuoteForm.tsx` are imported nowhere. Left in place (skip); deletion is outside the restyle.
+- **(k) DONE — build discipline.** The VPS has 2 GB RAM. Only one `next build` or dev/test server runs at a time; page agents do not build. One final build and verification pass runs at the end.
+
+### Shared-component change requests (page agents log here; one agent applies them after the page work)
+- `.page-hero`: `text-accent-*` / `text-brand-600` render green on green (catalog `[sku]:89,93`, `[size]:119,123`, `retail-bags/[slug]:174,178`, `terms:25`, `returns:52`). Option: override in globals.css, or fix per page.
+- `.page-hero`: `.btn-quiet` and `rounded-full bg-white text-muted` chips are invisible (industries/veterinary, smoke-shops).
+- `.page-hero overflow-hidden` clips the serrated edge (industries/pharmacies, smoke-shops, retail).
+- `.btn-primary` does not flip to white on green-gradient CTA panels (industries/pharmacies, smoke-shops).
+- `components/CouponDropDown.tsx` overlaps hero content on mobile on `/catalog/**`.
+- `components/AccessibilityControls.tsx` floating button overlaps form labels and body text on mobile (contact, blog, terms) and the quote Continue bar.
+- `components/Footer.tsx`: consider linking `/returns`; the footer CTA is redundant on `/makeyourquote`.
+- `app/partners/dropship/layout.tsx`: selector `footer .section-container > .rounded-3xl` no longer matches Footer markup, so the footer CTA now shows on the partner page.
+- `.mobile-sticky-cta` border still uses legacy gold `rgba(196,147,90,0.45)`.
+- `app/api/gallery/route.ts` (not UI): folder label renders like `../catalog/pharmacy/gs`.
