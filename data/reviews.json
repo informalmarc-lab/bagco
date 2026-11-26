@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Jonathan S",
+    "business": "Eugene OG",
+    "location": "Eugene, OR",
+    "rating": 5,
+    "text": "Great company with a quality product! Marc was so easy to work with.",
+    "date": "2026-09",
+    "source": "Google"
+  },
+  {
+    "name": "Robert Souders",
+    "business": "Elevated Herb",
+    "location": "",
+    "rating": 5,
+    "text": "I was very happy with the price, the service, and the quality of the bags.  Thanks Marc",
+    "date": "2026-10",
+    "source": "Google"
+  }
+]

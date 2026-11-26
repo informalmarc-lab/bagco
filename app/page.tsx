@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import AudienceHome from '@/components/home/AudienceHome'
+import GoogleReviews from '@/components/home/GoogleReviews'
 import PhotoStrip from '@/components/home/PhotoStrip'
 import { contactPhone, contactTextHref } from '@/components/siteConfig'
 import StructuredData from '@/components/seo/StructuredData'
@@ -134,6 +135,9 @@ export default function Home() {
           ))}
         </Callout>
       </Section>
+
+      {/* Reviews: real Google reviews from data/reviews.json (renders nothing if none qualify) */}
+      <GoogleReviews />
 
       {/* FAQ */}
       <FaqSection
