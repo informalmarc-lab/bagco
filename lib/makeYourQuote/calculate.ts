@@ -40,7 +40,7 @@ export function getPlateFees(product: QuoteProduct, printSides: PrintSides): num
 }
 
 export function getLeadTime(product: QuoteProduct): string {
-  return product.customPrintable ? 'Custom printed paper bags typically ship in 3-4 weeks after artwork approval.' : 'Stock plastic bags typically ship after quote review and availability confirmation.'
+  return product.customPrintable ? 'Custom printed paper bags typically ship 2–3 weeks after proof approval (the holiday season can run longer).' : 'Stock plastic bags typically ship after quote review and availability confirmation.'
 }
 
 export function getUpsZone(zip: string): number | null {

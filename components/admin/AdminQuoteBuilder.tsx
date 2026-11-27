@@ -63,7 +63,7 @@ function toPayload(initialQuote: AdminQuoteRecord | null, nextDocNumber: string)
     terms: {
       paymentTerms: 'Net 30 Days',
       customPaymentTerms: '',
-      shippingNote: 'Stock bags ship same day. Custom printed bags ship in 3-4 weeks.',
+      shippingNote: 'Stock bags ship same day. Custom printed bags ship 2–3 weeks after proof approval.',
       includeCardLateFeeNotice: true,
       cardLateFeeNoticeText: defaultCardNotice,
       includeVisaMastercardNotice: false,

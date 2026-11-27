@@ -100,14 +100,14 @@ export default function TermsPage() {
             <LegalSubheading>4.1 Processing Times</LegalSubheading>
             <LegalP className="mt-3">
               In-stock items ship the same business day when orders are placed before our daily cutoff time.
-              Custom-printed orders ship within 3&ndash;4 weeks from artwork approval.
+              Custom-printed orders ship within 2&ndash;3 weeks after proof approval (the holiday season can run longer).
             </LegalP>
 
-            <LegalSubheading>4.2 Free Shipping</LegalSubheading>
+            <LegalSubheading>4.2 Freight Charges</LegalSubheading>
             {/* Hard-rule note: "at checkout" is existing legal copy; the site is quote-only. Logged, not rewritten. */}
             <LegalP className="mt-3">
-              Free standard shipping is available on qualifying orders of 8 or more cases. Orders below this threshold
-              are subject to standard shipping rates, which will be displayed at checkout or included in your quote.
+              Orders of 8 or more cases have no freight charge, fuel surcharge only. Orders under 8 cases ship UPS
+              Ground at cost, which will be displayed at checkout or included in your quote.
             </LegalP>
 
             <LegalSubheading>4.3 Risk of Loss</LegalSubheading>

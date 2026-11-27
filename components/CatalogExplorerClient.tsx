@@ -518,7 +518,7 @@ export default function CatalogExplorerClient({ products, searchParams }: Catalo
                                 { label: 'Per case', value: product.caseCount },
                                 {
                                   label: 'Ships',
-                                  value: product.availability === 'stock' ? 'Same day' : '3-4 weeks after proof',
+                                  value: product.availability === 'stock' ? 'Same day' : '2–3 weeks after proof approval',
                                 },
                               ]}
                             />

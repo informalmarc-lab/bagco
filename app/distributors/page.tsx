@@ -150,8 +150,8 @@ const partnerReasons = [
   'Stock and custom options in one supplier',
   'Blind/drop-ship at no extra charge',
   'Net 30 available for qualified accounts',
-  'Free shipping on 8+ cases',
-  'Same-day shipping on stock orders placed before 1PM ET',
+  '8+ cases: no freight charge, fuel surcharge only. Under 8 cases ships UPS Ground at cost.',
+  'Same-day shipping on stock orders placed before 2pm ET',
   'Pallet orders welcome - up to 20% bulk savings',
   'Low minimums on custom',
 ] as const
@@ -261,7 +261,7 @@ export default function DistributorsPage() {
               </li>
               <li className="flex items-start gap-3">
                 <CheckIcon />
-                Same-day shipping on in-stock orders before 1PM ET
+                Same-day shipping on in-stock orders before 2pm ET
               </li>
             </ul>
           </aside>

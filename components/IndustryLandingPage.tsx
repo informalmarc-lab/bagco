@@ -47,8 +47,8 @@ export default function IndustryLandingPage({
   badges = [
     'Transparent Case Pricing',
     'Build a Quote',
-    'Generic Same Day (Before 1 PM ET)',
-    'Custom 3-4 Weeks',
+    'Generic Same Day (Before 2pm ET)',
+    'Custom 2–3 Weeks',
     'Net 30 Available',
     'Ships Across The US',
   ],

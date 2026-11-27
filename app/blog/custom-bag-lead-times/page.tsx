@@ -15,7 +15,7 @@ const sections: BlogPostSection[] = [
     heading: 'Stock and Custom Follow Different Timelines',
     paragraphs: [
       'Stock and custom programs should be planned as separate lanes. Stock options are typically faster because production has already happened and availability depends mainly on current inventory and shipping. Custom options require proof approval and scheduled production before shipment.',
-      'A practical planning benchmark is stock in roughly 3 to 5 days and custom in roughly 3 to 4 weeks after approvals. Exact timing can vary, but these ranges are useful for reorder planning and safety stock decisions.'
+      'A practical planning benchmark is stock in roughly 3 to 5 days and custom in roughly 2 to 3 weeks after proof approval (the holiday season can run longer). Exact timing can vary, but these ranges are useful for reorder planning and safety stock decisions.'
     ]
   },
   {

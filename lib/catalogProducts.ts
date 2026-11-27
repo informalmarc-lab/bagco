@@ -231,13 +231,13 @@ export function getIndustryCatalogHref(industry: CatalogIndustryKey): string {
 }
 
 export function getLeadTimeText(availability: CatalogAvailability): string {
-  if (availability === 'stock') return 'Same day shipping for stock orders placed before 1 PM ET'
-  return 'Custom print lead time: 3-4 weeks after proof approval'
+  if (availability === 'stock') return 'Same day shipping for stock orders placed before 2pm ET'
+  return 'Custom print lead time: 2–3 weeks after proof approval'
 }
 
 export function getLeadTimeShort(availability: CatalogAvailability): string {
-  if (availability === 'stock') return 'Same day before 1 PM ET'
-  return 'Custom: 3-4 weeks'
+  if (availability === 'stock') return 'Same day if ordered before 2pm ET'
+  return 'Custom: 2–3 weeks after proof approval'
 }
 
 export function isCatalogProductQuoteOnly(product: CatalogProduct): boolean {

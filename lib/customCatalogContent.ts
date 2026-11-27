@@ -26,11 +26,11 @@ const PROGRAM_TONES: Record<string, CustomProgramTone> = {
 
 const BASE_CUSTOM_RULES = [
   '4 case minimum for each custom bag program',
-  'Standard lead time is about 4 weeks after proof approval',
+  'Standard lead time is 2–3 weeks after proof approval (the holiday season can run longer)',
   '$75 art and plate fee applies to initial orders and proof changes',
   'Back and gusset printing may require additional setup fees',
-  'Free freight to commercial addresses on orders of 8 cases or more',
-  'Orders under 8 total cases ship at standard UPS rates',
+  '8+ cases: no freight charge, fuel surcharge only',
+  'Under 8 cases ships UPS Ground at cost',
 ]
 
 const BASE_CUSTOM_FEATURES = [
@@ -74,6 +74,6 @@ export const CUSTOM_ORDER_STEPS = [
 export const CUSTOM_PROOF_POINTS = [
   { value: '4 cases', label: 'Minimum order per size' },
   { value: '$75', label: 'One-time art and plate fee' },
-  { value: '8+ cases', label: 'Free freight to commercial addresses' },
-  { value: 'About 4 weeks', label: 'After you approve the proof' },
+  { value: '8+ cases', label: 'No freight charge, fuel surcharge only' },
+  { value: '2–3 weeks', label: 'After you approve the proof' },
 ]

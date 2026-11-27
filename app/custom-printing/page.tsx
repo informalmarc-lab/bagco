@@ -31,9 +31,8 @@ const howItWorks = [
     copy: 'Start with your target size, print depth, and estimated case volume. We review the program, confirm the best bag format, and move into proofing before production begins.',
   },
   {
-    // TODO(owner): "3-4 week" conflicts with the homepage "2 to 3 weeks". Wording kept as-is until the owner decides.
     title: 'Built for repeatable production windows.',
-    copy: 'Most custom orders move on a 3-4 week production schedule after artwork approval. That keeps expectations clear for launch planning, reorders, and multi-location rollouts.',
+    copy: 'Most custom orders ship 2–3 weeks after proof approval (the holiday season can run longer). That keeps expectations clear for launch planning, reorders, and multi-location rollouts.',
   },
   {
     title: 'Send vector files when possible.',

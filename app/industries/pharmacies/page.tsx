@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import FallbackImage from '@/components/FallbackImage'
 import IndustryProductCard from '@/components/pages/industry/IndustryProductCard'
+import PharmacyPhotoGrid from '@/components/pages/industry/PharmacyPhotoGrid'
 import StructuredData from '@/components/seo/StructuredData'
 import { contactPhone, contactPhoneHref, contactTextHref } from '@/components/siteConfig'
 import { getCatalogOverviewPath, getCatalogProductBySlug, money, type CatalogProduct } from '@/lib/catalogProducts'
@@ -173,6 +174,8 @@ export default function PharmaciesIndustryPage() {
           ))}
         </ul>
       </Section>
+
+      <PharmacyPhotoGrid />
 
       <Section>
         <SectionHeading

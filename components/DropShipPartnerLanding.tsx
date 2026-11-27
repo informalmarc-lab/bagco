@@ -121,7 +121,7 @@ const pillars: Pillar[] = [
     kicker: 'Same-Day Fulfillment',
     title: 'In Stock Today. Out the Door Today.',
     body:
-      "All in-stock inventory ships the same business day when orders are placed before cutoff. Your customers get fast delivery, and you get a reputation for reliability you didn't have to build from scratch. We treat your deadlines like our own.",
+      "All in-stock inventory ships the same business day when orders are placed before the 2pm ET cutoff. Your customers get fast delivery, and you get a reputation for reliability you didn't have to build from scratch. We treat your deadlines like our own.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-brand" aria-hidden="true">
         <path d="M13 2 5.5 13h5l-1 9L18.5 11h-5L13 2Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
@@ -146,7 +146,7 @@ const pillars: Pillar[] = [
     kicker: 'Custom & White-Label',
     title: 'Make It Yours, Down to the Bag.',
     body:
-      'Want to offer your customers custom-printed bags under your own brand? We handle the full print production and ship directly to your customer. Custom orders are production-ready in 3–4 weeks from artwork approval. Setup fee is a one-time $75 for new accounts.',
+      'Want to offer your customers custom-printed bags under your own brand? We handle the full print production and ship directly to your customer. Custom orders are production-ready in 2–3 weeks after proof approval. Setup fee is a one-time $75 for new accounts.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-brand" aria-hidden="true">
         <path d="m4 20 4.2-1 10-10a1.7 1.7 0 0 0 0-2.4l-.8-.8a1.7 1.7 0 0 0-2.4 0l-10 10L4 20Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
@@ -173,8 +173,8 @@ const stats = [
     label: 'In-stock orders ship the day you place them',
   },
   {
-    number: '3–4 Weeks',
-    label: "Custom printed orders, from artwork approval to your customer's door",
+    number: '2–3 Weeks',
+    label: 'Custom printed orders, after proof approval',
   },
   {
     number: '100% Blind',
@@ -196,7 +196,7 @@ const workflowSteps = [
   {
     title: 'We Fulfill, You Profit',
     copy:
-      'When an order comes in, forward it to us. We pick, pack, and ship it under your brand — same day for stock items, 3–4 weeks for custom. You invoice your customer at your margin. We never contact them directly.',
+      'When an order comes in, forward it to us. We pick, pack, and ship it under your brand — same day for stock items, 2–3 weeks after proof approval for custom. You invoice your customer at your margin. We never contact them directly.',
   },
 ]
 
@@ -238,7 +238,7 @@ const faqs = [
   {
     question: 'How fast do orders ship?',
     answer:
-      'All in-stock orders ship same day, Monday through Friday. Custom printed orders are ready in 3–4 weeks from artwork approval.',
+      'All in-stock orders ship same day, Monday through Friday. Custom printed orders are ready in 2–3 weeks after proof approval (the holiday season can run longer).',
   },
   {
     question: 'Is there a minimum monthly order volume to stay active as a drop ship partner?',

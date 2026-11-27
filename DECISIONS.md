@@ -194,5 +194,5 @@ Layout-only restyles may shorten visible UI chrome (button labels, section kicke
 - **#25 at 8,000 cheaper than 6,000:** correct. Prices left alone.
 - **University pharmacy photos:** approved. Keep them on the homepage and use them on pharmacy pages too. → Applied after the parallel page work.
 - **Homepage:** keep the current design exactly. Only the 375px fix, the reviews section and corrected lead-time/freight wording may change it.
-- **Stock-bag same-day cutoff: STILL OPEN.** The answer arrived as the unfilled template text "[1pm or 2pm] ET". Product data says "before 1 PM ET"; the trust-fact list says "before 2pm ET". Nothing changed: product data left at 1 PM, and the same-day trust fact is not shown on pages that also show the 1 PM data. **Owner: pick one time** and it will be applied everywhere, including product data.
+- **Stock-bag same-day cutoff: 2pm ET** (owner, follow-up message: "wording pass (... 2pm cutoff ...)"). Applied everywhere, including product data (wording only).
 - **Vet catalog clinic logos: STILL OPEN.** The answer arrived as the unfilled template text "[keep them / replace them ...]". Kept as-is for now (keeping is the reversible choice; replacing needs new artwork). **Owner: confirm keep or replace.**

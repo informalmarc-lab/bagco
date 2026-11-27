@@ -67,8 +67,7 @@ export default function RetailIndustryPage() {
         }
         note={
           <>
-            {/* "Free shipping on 2+ cases" is the retail catalog's existing copy; see .redesign-notes/industry.md. */}
-            Starting at {money(startingPrice)} / case <span aria-hidden="true">·</span> Free shipping on 2+ cases
+            Starting at {money(startingPrice)} / case <span aria-hidden="true">·</span> No freight charge on 8+ cases
           </>
         }
         asideTone="light"

@@ -18,7 +18,7 @@ export default function CustomPharmacyPaperBagsPage() {
         'Custom logo printing in 1, 2, and 3 colors',
         'Multiple pharmacy-focused size options',
         'Low minimum order programs for independents',
-        '3 to 4 week lead times for most custom runs',
+        '2–3 weeks after proof approval for most custom runs',
       ]}
       image={{ src: '/catalog/college/0c261d4577_IMG_3100_9a36126e.JPG', alt: 'Pharmacy bag printed in two colors with a mascot logo' }}
       trustFacts={['since1955', 'customersServed', 'proofFirst', 'recycledPaper']}

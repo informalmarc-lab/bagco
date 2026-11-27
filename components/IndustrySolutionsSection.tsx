@@ -21,7 +21,7 @@ const INDUSTRIES: IndustryPanel[] = [
     examples: 'Single-location dispensaries · Multi-location operators · Delivery services',
     facts: [
       'Opaque white paper exit bags, stock or custom printed with your logo, license number, and required warnings.',
-      'Stock programs ship same day before 1 PM ET. When you run low mid-shift, you\'re not waiting a week.',
+      'Stock programs ship same day if ordered before 2pm ET. When you run low mid-shift, you\'re not waiting a week.',
       'State compliance requirements vary. We carry options that satisfy opaque-bag mandates across major legal markets.',
       'Start with stock while your volume stabilizes, then move to custom print when the reorder pattern is predictable.',
     ],
@@ -29,7 +29,7 @@ const INDUSTRIES: IndustryPanel[] = [
       { label: 'Dispensary Bags', href: '/dispensaries', note: 'Exit bags + carryout' },
       { label: 'Custom Printed', href: '/catalog/custom', note: '1 to 3 colors, your logo' },
     ],
-    leadTime: 'Stock: same day before 1 PM ET · Custom print: 3–4 weeks after proof',
+    leadTime: 'Stock: same day if ordered before 2pm ET · Custom print: 2–3 weeks after proof approval',
   },
   {
     id: 'pharmacies',
@@ -47,7 +47,7 @@ const INDUSTRIES: IndustryPanel[] = [
       { label: 'Custom Print', href: '/catalog/custom', note: '1/2/3 color programs' },
       { label: 'Veterinary Bags', href: '/catalog/veterinary', note: 'If you carry pet meds' },
     ],
-    leadTime: 'Stock: same day before 1 PM ET · Custom print: 3–4 weeks after proof',
+    leadTime: 'Stock: same day if ordered before 2pm ET · Custom print: 2–3 weeks after proof approval',
   },
   {
     id: 'veterinary',
@@ -56,7 +56,7 @@ const INDUSTRIES: IndustryPanel[] = [
     examples: 'Veterinary clinics · Pet hospitals · Animal care groups',
     facts: [
       'VB1, VB2, and VB6 stock designs cover the size range from small-med dispensing bags to larger take-home carryout.',
-      'Same-day stock shipping before 1 PM ET means a busy practice isn\'t waiting on packaging between patient visits.',
+      'Same-day stock shipping before 2pm ET means a busy practice isn\'t waiting on packaging between patient visits.',
       'Custom print adds clinic branding to every bag that leaves the exam room — useful for multi-location groups.',
       'Order minimums and case pricing are the same structure as the pharmacy program — no different process to learn.',
     ],
@@ -65,7 +65,7 @@ const INDUSTRIES: IndustryPanel[] = [
       { label: 'Custom Print', href: '/catalog/custom', note: '1/2/3 color programs' },
       { label: 'Pharmacy Bags', href: '/catalog/pharmacy', note: 'Similar size range' },
     ],
-    leadTime: 'Stock: same day before 1 PM ET · Custom print: 3–4 weeks after proof',
+    leadTime: 'Stock: same day if ordered before 2pm ET · Custom print: 2–3 weeks after proof approval',
   },
   {
     id: 'custom-bags',
@@ -75,7 +75,7 @@ const INDUSTRIES: IndustryPanel[] = [
     facts: [
       '1-color, 2-color, and 3-color print options — choose based on how much of the bag surface you want to brand.',
       'We handle artwork coordination: send us your logo and we walk through sizing, ink placement, and proof review.',
-      'Lead time is 3–4 weeks after proof approval. We state this up front so production planning isn\'t a surprise.',
+      'Lead time is 2–3 weeks after proof approval (the holiday season can run longer). We state this up front so production planning isn\'t a surprise.',
       'Reorder programs mean your second order is faster than your first — same proof, same specs, no restart.',
     ],
     catalogs: [
@@ -83,7 +83,7 @@ const INDUSTRIES: IndustryPanel[] = [
       { label: 'Pharmacy Custom', href: '/custom-pharmacy-paper-bags', note: 'Pharmacy-specific sizing' },
       { label: 'Request a Sample', href: '/request-sample', note: 'See print quality first' },
     ],
-    leadTime: 'Custom print: 3–4 weeks after proof approval · Reorders faster with same specs',
+    leadTime: 'Custom print: 2–3 weeks after proof approval · Reorders faster with same specs',
   },
 ]
 

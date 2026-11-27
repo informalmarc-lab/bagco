@@ -1,3 +1,4 @@
+import PharmacyPhotoGrid from '@/components/pages/industry/PharmacyPhotoGrid'
 import HeroPhoto from '@/components/pages/seo-landing/HeroPhoto'
 import SkuCard from '@/components/pages/seo-landing/SkuCard'
 import StatCard from '@/components/pages/seo-landing/StatCard'
@@ -70,11 +71,10 @@ export default function IndustryHubPage({ industry }: { industry: IndustryMeta }
             detail="Based on current catalog pricing."
           />
           <StatCard label="Common sizes" value={sizes.join(', ')} detail="Most ordered sizes for this industry." />
-          {/* Lead-time wording kept as is; it differs from the homepage ("2 to 3 weeks"). See .redesign-notes/seo-landing.md. */}
           <StatCard
             label="Lead times"
-            value="Same-day or 3-4 weeks"
-            detail="Stock before 1 PM ET, custom after proof."
+            value="Same-day or 2–3 weeks"
+            detail="Stock if ordered before 2pm ET, custom after proof approval."
           />
         </ul>
         <TrustList facts={getTrustFacts(industry)} columns={2} className="mt-10 max-w-3xl" />
@@ -105,6 +105,9 @@ export default function IndustryHubPage({ industry }: { industry: IndustryMeta }
           })}
         </ul>
       </Section>
+
+      {/* Owner-approved pharmacy photos: pharmacy hub only. */}
+      {industry.key === 'pharmacy' && <PharmacyPhotoGrid />}
 
       <Section>
         <SectionHeading

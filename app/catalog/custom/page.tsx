@@ -12,8 +12,8 @@ const GOOD_TO_KNOW = [
   '4-case minimum for each bag size.',
   'A one-time $75 art and plate fee covers your first order. It applies again only if the art changes.',
   'Printing on the back or sides is available for an added setup fee.',
-  'Orders of 8 cases or more ship freight-free to commercial addresses. Smaller orders ship at standard UPS rates.',
-  'Lead time is about 4 weeks after you approve the proof.',
+  '8+ cases: no freight charge, fuel surcharge only. Under 8 cases ships UPS Ground at cost.',
+  'Lead time is 2–3 weeks after proof approval (the holiday season can run longer).',
   'Paper is 30 to 50 lb machine-finished white paper.',
 ]
 

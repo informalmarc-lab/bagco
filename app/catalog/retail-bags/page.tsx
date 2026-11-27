@@ -39,7 +39,7 @@ export default function RetailBagsPage() {
         }
         note={
           <>
-            Starting at {money(startingPrice)} / case · Free shipping on 2+ cases
+            Starting at {money(startingPrice)} / case · No freight charge on 8+ cases
           </>
         }
       />

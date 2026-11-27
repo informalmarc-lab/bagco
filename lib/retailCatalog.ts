@@ -51,7 +51,7 @@ const RETAIL_PRODUCTS = ([
         price: 30,
       },
     ],
-    shippingNote: 'Order 2+ cases and get free shipping. Single case orders ship at calculated rate.',
+    shippingNote: '8+ cases: no freight charge, fuel surcharge only. Under 8 cases ships UPS Ground at cost.',
   },
 ] satisfies RetailBagProduct[]).map((product) => cleanTextDeep(product) as RetailBagProduct)
 
