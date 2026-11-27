@@ -1,4 +1,48 @@
-# Sitewide redesign: progress
+# READY TO DEPLOY
+
+Branch `redesign/sitewide-match-home`. All checks below passed on 2026-11-27. The owner said "ship it" on 2026-11-27.
+
+## Final checks
+- `next build`: passed (worktree build, one at a time, memory checked first).
+- TypeScript (`tsc --noEmit`): no errors.
+- Hard-rule and number check over the whole diff against live (2d8c0da): no "Cardinal", no PMB address, no cart or buy-now wording, no price or number removed. The only hits were the rule text in the docs and one price caption that moved into the shared PriceTable.
+- Product data (`data/catalogProducts.json`): structure, keys, IDs, prices and case counts are identical. Only 3 description strings changed (approved lead-time and freight wording).
+- Merchant feed (`public/feed.xml`): 91 items, identical IDs. Only `description` changed, on 27 items, and only the approved wording ("2–3 Week Lead Time After Proof Approval", "8+ cases: no freight charge, fuel surcharge only. Under 8 cases ships UPS Ground at cost."). Note: the feed has 91 items, not 205.
+- Live-versus-build HTML comparison of all 1,149 sitemap URLs (plus redirects and 404): no changes to status, title, meta description, canonical or robots on any indexable page. 35 differences, all expected:
+  - 30 custom product pages (/catalog/custom/fc1c|fc2c|fc3c and their sizes): the Product JSON-LD description has the approved wording (the same text as the feed).
+  - /partners/dropship (noindex): gained an H1 it did not have.
+  - 404 page: new on-brand H1. Its `<title>` is now the site default instead of Next's built-in 404 title (not indexed).
+  - 3 redirect URLs: same redirect status as live (no H1, as expected).
+- Final screenshots were skipped at the owner's request. Screenshots from the first final build are in `redesign-screenshots/final1/`.
+
+## Deploy (run in /var/www/bagco)
+```
+git -C /root/bagco-redesign checkout --detach      # frees the branch from the worktree
+cd /var/www/bagco
+git status --short                                  # must be clean
+git checkout redesign/sitewide-match-home
+free -h
+rm -rf .next/cache
+NODE_OPTIONS=--max-old-space-size=1536 npm run build
+pm2 reload bagco                                    # only if the build passed
+for p in / /makeyourquote "/?for=pharmacy" /catalog /dispensaries; do curl -s -o /dev/null -w "$p %{http_code}\n" "https://bagsupplyco.com$p"; done
+```
+
+## Roll back
+```
+cd /var/www/bagco
+git checkout site-redesign                          # previous live code (2d8c0da)
+rm -rf .next/cache
+NODE_OPTIONS=--max-old-space-size=1536 npm run build
+pm2 reload bagco
+```
+
+## Not done (needs the owner)
+- Merging into `main` and pushing to GitHub: not done. The repo is public and nobody asked for it.
+- Vet catalog clinic logos: keep or replace? Kept for now.
+- Other items for the owner are in DECISIONS.md and `.redesign-notes/` (copy conflicts in blog articles and legal pages, new 404 and legal microcopy to approve, the gallery image whose filename contains "Cardeinal").
+
+# Sitewide redesign: history
 
 Branch: `redesign/sitewide-match-home` (off the live branch `site-redesign` @ 2d8c0da)
 Worktree: `/root/bagco-redesign`. The live folder `/var/www/bagco` and pm2 `bagco` have not been touched.
@@ -31,13 +75,3 @@ Worktree: `/root/bagco-redesign`. The live folder `/var/www/bagco` and pm2 `bagc
 ## Next
 - Final build, screenshots of every route, and an independent verification pass.
 
-## PAUSED (2026-11-27 ~00:30 UTC): usage limit nearly reached. NOT ready to deploy yet.
-State: everything is committed on `redesign/sitewide-match-home` (last commit `12d5d93`, a WIP checkpoint). The live site was not touched.
-- Done: all page groups restyled and guard-checked, the wording pass, feed regeneration, and the first final build (passed). Screenshots are in `redesign-screenshots/final1/` and the 1,149-URL report is in the session scratchpad (`seo-final1.log`).
-- Stopped during the independent review round. Some fixes from it may be partly applied in the WIP commit; they have not been rebuilt or re-checked.
-To resume:
-1. Review the WIP commit (`git show 12d5d93 --stat`).
-2. Rebuild in the worktree (`NODE_OPTIONS=--max-old-space-size=1536 npm run build`, with the admin env vars set only for that command).
-3. Re-run the URL check and screenshots.
-4. Confirm the feed has 91 items with the same IDs.
-5. Fix anything found, then mark READY TO DEPLOY.
