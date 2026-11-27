@@ -30,3 +30,14 @@ Worktree: `/root/bagco-redesign`. The live folder `/var/www/bagco` and pm2 `bagc
 
 ## Next
 - Final build, screenshots of every route, and an independent verification pass.
+
+## PAUSED (2026-11-27 ~00:30 UTC): usage limit nearly reached. NOT ready to deploy yet.
+State: everything is committed on `redesign/sitewide-match-home` (last commit `12d5d93`, a WIP checkpoint). The live site was not touched.
+- Done: all page groups restyled and guard-checked, the wording pass, feed regeneration, and the first final build (passed). Screenshots are in `redesign-screenshots/final1/` and the 1,149-URL report is in the session scratchpad (`seo-final1.log`).
+- Stopped during the independent review round. Some fixes from it may be partly applied in the WIP commit; they have not been rebuilt or re-checked.
+To resume:
+1. Review the WIP commit (`git show 12d5d93 --stat`).
+2. Rebuild in the worktree (`NODE_OPTIONS=--max-old-space-size=1536 npm run build`, with the admin env vars set only for that command).
+3. Re-run the URL check and screenshots.
+4. Confirm the feed has 91 items with the same IDs.
+5. Fix anything found, then mark READY TO DEPLOY.
