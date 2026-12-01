@@ -39,12 +39,12 @@ const faqItems = [
   {
     question: 'Can you print our clinic logo on vet prescription bags?',
     answer:
-      'Yes. We print your logo and contact details in 1, 2 or 3 ink colors on white paper bags. The minimum is 4 cases per size (6,000 bags for the #25). You approve a digital proof before anything prints, and orders are ready 2–3 weeks after proof approval.',
+      'Yes. We print your logo and contact details in 1, 2 or 3 ink colors on white paper bags. The minimum is 4 cases per size (6,000 bags for the #25 and #28). You approve a digital proof before anything prints, and orders are typically ready 2–3 weeks after proof approval (longer during the holiday season).',
   },
   {
     question: 'Is there a setup fee for custom veterinary bags?',
     answer:
-      'There is a one-time $75 art and plate fee on your first custom order. It applies again only if the art changes, so reorders of the same design carry no new fee.',
+      'There is a one-time $75 art and plate fee per bag size, plus $35 for each extra printed side (gussets or back). Reorders of the same design carry no new fee unless the art changes.',
   },
   {
     question: 'How much does shipping cost?',
@@ -54,7 +54,7 @@ const faqItems = [
   {
     question: 'How fast do stock bags ship?',
     answer:
-      'Blank stock bags ship the same day if you order before 2pm ET. Custom printed bags are ready 2–3 weeks after you approve the proof.',
+      'Blank stock bags ship the same day if you order before 2pm ET. Custom printed bags are typically ready 2–3 weeks after you approve the proof; the holiday season can run longer.',
   },
   {
     question: 'Are the bags made from recycled paper?',
@@ -74,7 +74,7 @@ const steps = [
   },
   {
     title: 'Approve and we print',
-    detail: 'Bags are ready 2–3 weeks after proof approval. Nothing prints until you say yes.',
+    detail: 'Bags are typically ready 2–3 weeks after proof approval. Nothing prints until you say yes.',
   },
 ]
 
@@ -209,10 +209,10 @@ export default function VeterinaryIndustryPage() {
             className="mt-6"
             items={[
               '1, 2 or 3 ink colors on white paper.',
-              '4 cases minimum per size (6,000 bags for the #25).',
-              'A one-time $75 art and plate fee. It applies again only if the art changes.',
+              '4 cases minimum per size (6,000 bags for the #25 and #28).',
+              'One-time $75 art and plate fee per bag size; $35 per extra printed side. No new fee on reorders unless the art changes.',
               'You approve a digital proof before anything prints.',
-              'Ready 2–3 weeks after proof approval.',
+              'Typically ready 2–3 weeks after proof approval; longer around the holidays.',
               '8+ cases: no freight charge, fuel surcharge only. Under 8 cases ships UPS Ground at cost.',
             ]}
           />

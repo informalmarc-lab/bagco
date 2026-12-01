@@ -59,17 +59,17 @@ const faqItems = [
   {
     question: 'What is the minimum order for custom printed pharmacy bags?',
     answer:
-      '4 cases per size. For the #25 the minimum is 6,000 bags. Each size is priced on its own quantity, and you approve a digital proof before anything prints.',
+      '4 cases per size. For the #25 and #28 the minimum is 6,000 bags. Each size is priced on its own quantity, and you approve a digital proof before anything prints.',
   },
   {
     question: 'How long do custom pharmacy bags take?',
     answer:
-      'Custom printed bags are ready 2–3 weeks after you approve the proof (the holiday season can run longer). Blank stock bags ship the same day if you order before 2pm ET.',
+      'Custom printed bags are typically ready 2–3 weeks after you approve the proof (the holiday season can run longer). Blank stock bags ship the same day if you order before 2pm ET.',
   },
   {
     question: 'Is there a setup fee?',
     answer:
-      'A one-time $75 art and plate fee covers your first custom order. It applies again only if the art changes.',
+      'A one-time $75 art and plate fee per bag size, plus $35 for each extra printed side. Reorders of the same design carry no new fee unless the art changes.',
   },
   {
     question: 'How much is shipping on wholesale pharmacy bags?',
@@ -248,10 +248,10 @@ export default function PharmaciesIndustryPage() {
         <CheckList
           className="mt-10 max-w-3xl"
           items={[
-            '4 cases minimum per size (6,000 bags for the #25).',
-            'A one-time $75 art and plate fee. It applies again only if the art changes.',
+            '4 cases minimum per size (6,000 bags for the #25 and #28).',
+            'One-time $75 art and plate fee per bag size; $35 per extra printed side. No new fee on reorders unless the art changes.',
             'You approve a digital proof before anything prints.',
-            'Ready 2–3 weeks after proof approval.',
+            'Typically ready 2–3 weeks after proof approval; longer around the holidays.',
             '8+ cases: no freight charge, fuel surcharge only. Under 8 cases ships UPS Ground at cost.',
           ]}
         />
