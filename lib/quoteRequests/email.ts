@@ -31,7 +31,8 @@ export function buildSubject(id: string, summary: string): string {
 export function buildConfirmationEmail(record: QuoteRequestRecord): { text: string; html: string } {
   const greetingName = firstName(record.customer.name)
   const greeting = greetingName ? `Hi ${greetingName},` : 'Hi there,'
-  const uploadUrl = (process.env.ARTWORK_UPLOAD_URL || '').trim()
+  const uploadBase = (process.env.ARTWORK_UPLOAD_URL || '').trim()
+  const uploadUrl = uploadBase ? `${uploadBase}${uploadBase.includes('?') ? '&' : '?'}ref=${encodeURIComponent(record.id)}` : ''
 
   const intro =
     'Thanks for reaching out to BagSupplyCo. I received your quote request and I’m putting together your formal quote now.'

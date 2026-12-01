@@ -10,6 +10,9 @@ export type OutgoingMail = {
   messageId: string
   inReplyTo?: string
   references?: string[]
+  /** undefined = use QUOTE_BCC from env; null = no Bcc */
+  bcc?: string | null
+  attachments?: Array<{ filename: string; path: string }>
 }
 
 export type SendResult = { savedToSent: boolean; sentFolderError?: string }
@@ -32,7 +35,7 @@ export async function sendThreadedMail(mail: OutgoingMail): Promise<SendResult> 
   if (!mailConfigured()) throw new Error('SMTP is not configured (SMTP_HOST / SMTP_USER / SMTP_PASS).')
 
   const from = fromAddress()
-  const bcc = env('QUOTE_BCC')
+  const bcc = mail.bcc === undefined ? env('QUOTE_BCC') : mail.bcc || ''
 
   const composer = new MailComposer({
     from,
@@ -46,6 +49,7 @@ export async function sendThreadedMail(mail: OutgoingMail): Promise<SendResult> 
     inReplyTo: mail.inReplyTo,
     references: mail.references,
     date: new Date(),
+    attachments: mail.attachments,
   })
   const compiled = composer.compile()
   const envelope = compiled.getEnvelope() // includes the Bcc recipient; the Bcc header itself is stripped

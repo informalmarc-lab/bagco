@@ -4,7 +4,8 @@
 
 export const HONEYPOT_FIELD = 'website' // hidden field; humans never fill it
 
-const RATE_LIMIT = 5 // submissions
+const RATE_LIMITS: Record<string, number> = { artwork_upload: 10 } // per form; default below
+const DEFAULT_RATE_LIMIT = 5 // submissions
 const RATE_WINDOW_MS = 60 * 60 * 1000 // per hour, per IP
 const hits = new Map<string, number[]>()
 
@@ -18,15 +19,17 @@ export function clientIp(request: Request): string {
   )
 }
 
-export function rateLimited(ip: string): boolean {
+export function rateLimited(ip: string, action = 'default'): boolean {
+  const limit = RATE_LIMITS[action] ?? DEFAULT_RATE_LIMIT
+  const key = `${action}:${ip}`
   const now = Date.now()
-  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS)
-  if (recent.length >= RATE_LIMIT) {
-    hits.set(ip, recent)
+  const recent = (hits.get(key) || []).filter((t) => now - t < RATE_WINDOW_MS)
+  if (recent.length >= limit) {
+    hits.set(key, recent)
     return true
   }
   recent.push(now)
-  hits.set(ip, recent)
+  hits.set(key, recent)
   if (hits.size > 5000) {
     // Keep memory bounded; drop the oldest entries.
     for (const key of Array.from(hits.keys()).slice(0, 1000)) hits.delete(key)
@@ -90,7 +93,7 @@ export async function guardSubmission(
 ): Promise<GuardResult> {
   if (honeypotTripped(fields.honeypot)) return { action: 'silent-accept' }
   const ip = clientIp(request)
-  if (rateLimited(ip)) {
+  if (rateLimited(ip, fields.action)) {
     return {
       action: 'reject',
       status: 429,

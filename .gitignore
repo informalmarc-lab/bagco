@@ -14,3 +14,6 @@ data/seo/_raw/
 
 bagco-host-ready/
 vps-ready/
+
+# Customer artwork uploads (large files; backed up separately, not in daily snapshots)
+.uploads/
