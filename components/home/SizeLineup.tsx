@@ -9,7 +9,7 @@ export type LineupBag = { item: string; label: string; w: number; d: number; h: 
 // The three sizes most dispensaries order. Shared by the homepage and the dispensary page.
 export const DISPENSARY_LINEUP: LineupBag[] = [
   { item: '#23', label: 'Pinch bottom', w: 5, d: 2, h: 10, minimum: 12000, note: 'Pre-rolls, carts, edibles' },
-  { item: '#25', label: 'Square bottom', w: 6, d: 3.5, h: 11, minimum: 6000, note: 'Most popular exit bag' },
+  { item: '#25', label: 'Square bottom', w: 6, d: 3.5, h: 11, minimum: 6000, note: 'Everyday exit bag' },
   { item: '#26', label: 'Square bottom', w: 6.5, d: 4, h: 13.5, minimum: 4000, note: 'Bigger baskets and jars' },
 ]
 

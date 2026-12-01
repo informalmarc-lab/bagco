@@ -27,7 +27,7 @@ export const INDUSTRY_PAGES: IndustryMeta[] = [
     slug: 'pharmacy-bags',
     label: 'Pharmacy Bags',
     marketLabel: 'pharmacy',
-    focus: 'Prescription pickup workflows and compliance-ready bag sizing.',
+    focus: 'Prescription pickup workflows and the right bag sizes for every order.',
     naics: '446110',
     catalogIndustry: 'pharmacy',
   },

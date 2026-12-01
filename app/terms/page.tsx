@@ -125,7 +125,7 @@ export default function TermsPage() {
 
           <LegalBlock id="custom-orders" title={label('custom-orders')} className="py-12">
             <LegalList>
-              <li>A one-time custom artwork setup fee of $75 applies to all new customer custom print orders.</li>
+              <li>A one-time custom artwork and plate fee of $75 per bag size applies to new custom print orders, plus $35 for each additional printed side (gussets or back). Reorders of the same design carry no new fee unless the artwork changes.</li>
               <li>
                 Customers are responsible for ensuring all submitted artwork is accurate, complete, and does not
                 infringe on any third-party intellectual property rights.

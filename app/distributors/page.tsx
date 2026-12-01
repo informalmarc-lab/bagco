@@ -38,7 +38,7 @@ const products = [
   },
   {
     title: 'Custom-Printed Paper Bags',
-    copy: 'Add logos, addresses, and compliance messaging with a one-time $75 setup fee.',
+    copy: 'Add logos and addresses. One-time $75 setup fee per bag size, plus $35 per extra printed side.',
     note: 'Private label ready',
   },
   {
@@ -48,7 +48,7 @@ const products = [
   },
   {
     title: 'Dispensary Exit Bags',
-    copy: 'Stock and compliant carryout options for dispensary and smoke shop accounts.',
+    copy: 'Stock and custom printed white paper carryout bags for dispensary and smoke shop accounts.',
     note: 'Dispensary programs',
   },
   {
@@ -257,7 +257,7 @@ export default function DistributorsPage() {
               </li>
               <li className="flex items-start gap-3">
                 <CheckIcon />
-                Custom print available with one-time $75 setup fee
+                Custom print available: $75 setup per bag size, plus $35 per extra printed side
               </li>
               <li className="flex items-start gap-3">
                 <CheckIcon />

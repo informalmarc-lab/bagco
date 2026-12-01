@@ -25,7 +25,7 @@ const AUDIENCES: Audience[] = [
   {
     key: 'dispensary',
     tab: 'Dispensaries',
-    intro: 'Opaque white paper exit bags, printed with your logo, license number, and required warnings.',
+    intro: 'White paper exit bags, printed with your logo, license number, and any copy you send.',
     bagName: 'Your Dispensary',
     mark: 'leaf',
     bagLines: ['123 Main Street, Your Town', 'License #000000'],

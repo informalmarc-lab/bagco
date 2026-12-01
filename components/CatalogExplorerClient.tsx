@@ -94,7 +94,7 @@ const BUYER_PATHS = [
   {
     href: '/dispensaries',
     title: 'Dispensary Packaging',
-    detail: 'Exit bags, labels, and compliant packaging paths.',
+    detail: 'White paper exit bags, stock or custom printed.',
   },
   {
     href: '/industries/retail',

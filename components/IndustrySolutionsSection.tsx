@@ -17,12 +17,12 @@ const INDUSTRIES: IndustryPanel[] = [
   {
     id: 'dispensaries',
     title: 'Dispensaries',
-    subtitle: 'Compliance-ready packaging for cannabis retail checkout',
+    subtitle: 'White paper exit bags for cannabis retail checkout',
     examples: 'Single-location dispensaries · Multi-location operators · Delivery services',
     facts: [
-      'Opaque white paper exit bags, stock or custom printed with your logo, license number, and required warnings.',
+      'White paper exit bags, stock or custom printed with your logo, phone, website and license number.',
       'Stock programs ship same day if ordered before 2pm ET. When you run low mid-shift, you\'re not waiting a week.',
-      'State compliance requirements vary. We carry options that satisfy opaque-bag mandates across major legal markets.',
+      'Exit bag rules vary by state, so confirm your state\'s current requirements before you order. We don\'t claim our bags meet any state\'s cannabis packaging rules.',
       'Start with stock while your volume stabilizes, then move to custom print when the reorder pattern is predictable.',
     ],
     catalogs: [
