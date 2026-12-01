@@ -23,7 +23,7 @@
     ],
     "availability": "stock",
     "image": "/catalog/pharmacy/gs/GS-22-FRONT.webp",
-    "description": "Full Case of Stock Pharmacy Bag in \"GS\" design. These classic Pharmacy bags have been our most popular item for many years. They are perfect for any pharmacy and come in a range of Eight Quantity/Size options.",
+    "description": "Full Case of Stock Pharmacy Bag in \"GS\" design. These classic Pharmacy bags are perfect for any pharmacy and come in a range of Eight Quantity/Size options.",
     "collections": [],
     "sizePricing": [
       {
@@ -123,7 +123,7 @@
     ],
     "availability": "stock",
     "image": "/catalog/pharmacy/ty/TY-22-FRONT.webp",
-    "description": "Full Case of Pharmacy \"Thank You\" Bag design #TY in eight Quantity/Size options.",
+    "description": "Full Case of Pharmacy \"Thank You\" Bag design #TY in eight Quantity/Size options. Our most popular pharmacy bag design.",
     "collections": [],
     "sizePricing": [
       {
@@ -286,11 +286,11 @@
     ],
     "availability": "stock",
     "image": "/catalog/dispensary/4947165f2c_21-ds_f4603711.jpg",
-    "description": "1000 Pack Classic RX Paper Prescription Pharmacy Bags Drug Store Bottle 10\" x 5\" x 1\" is on sale for $110 with free shipping. #12-DS (7\" x 10\") pricing remains unchanged and is not free shipping.",
+    "description": "1000 Pack Classic RX Paper Prescription Pharmacy Bags Drug Store Bottle 10\" x 5\" x 1\" is on sale for $110. #12-DS (7\" x 10\") pricing remains unchanged.",
     "collections": [],
     "sizePricing": [
       {
-        "label": "Classic RX (10\" x 5\" x 1\") 1000 qty - FREE SHIPPING",
+        "label": "Classic RX (10\" x 5\" x 1\") 1000 qty",
         "price": 110
       },
       {
