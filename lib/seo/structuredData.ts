@@ -33,7 +33,7 @@ export function buildOrganizationJsonLd() {
     '@type': 'Organization',
     '@id': `${siteUrl}/#organization`,
     name: 'Bag Supply Co',
-    alternateName: ['BagSupplyCo', 'Bag Supply Co.'],
+    alternateName: ['BagSupplyCo', 'Bag Supply Co.', 'Bag Supply Co USA'],
     url: siteUrl,
     logo: toAbsoluteUrl('/logo.png'),
     image: toAbsoluteUrl('/logo.png'),

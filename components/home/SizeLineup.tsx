@@ -90,7 +90,7 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
             <span className="absolute -top-2.5 left-2 bg-white px-1 text-[11px] font-semibold text-muted-text">{mark}&quot;</span>
           </span>
         ))}
-        <div className="relative grid grid-cols-3 items-end gap-2 sm:gap-10">
+        <div className={`relative grid ${lineup.length === 4 ? 'grid-cols-4 sm:gap-6' : 'grid-cols-3 sm:gap-10'} items-end gap-2`}>
           {lineup.map((bag) => (
             <div key={bag.item} className="flex items-end justify-center gap-2 sm:gap-3">
               <div className="flex flex-col items-center" style={{ height: `calc(var(--ppi) * ${bag.h})` }}>
@@ -106,7 +106,7 @@ export default function SizeLineup({ lineup }: { lineup: LineupBag[] }) {
       <div className="border-t-2 border-ink" aria-hidden="true" />
       <p className="mt-3 text-xs text-muted-text">Front view, drawn to scale. Each line is one inch.</p>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-3 sm:gap-10">
+      <div className={`mt-8 grid gap-5 ${lineup.length === 4 ? 'sm:grid-cols-2 sm:gap-6 xl:grid-cols-4' : 'sm:grid-cols-3 sm:gap-10'}`}>
         {lineup.map((bag) => {
           const price = priceAtMinimum(bag.item, bag.minimum)
           const bands = priceBands(bag.item, bag.minimum)
