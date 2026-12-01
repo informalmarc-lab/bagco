@@ -25,6 +25,13 @@ function fmtMoney(value: number | null): string {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
 }
 
+export function confirmationNote(status?: string): string {
+  if (status === 'sent') return ' - confirmation email sent'
+  if (status === 'queued') return ' - confirmation email queued (sends at 8am ET)'
+  if (status === 'failed') return ' - confirmation email FAILED, reply manually'
+  return ''
+}
+
 export async function submitQuoteToDiscord(payload: QuoteSubmissionPayload): Promise<SubmitQuoteResult> {
   const webhookUrl = QUOTE_DISCORD_WEBHOOK_URL
 
@@ -40,10 +47,10 @@ export async function submitQuoteToDiscord(payload: QuoteSubmissionPayload): Pro
     body: JSON.stringify({
       username: 'Bag Supply Co Quotes',
       allowed_mentions: { parse: [] },
-      content: `New quote request from ${payload.customer.name} (${payload.customer.email})`,
+      content: `New quote request${payload.requestId ? ` ${payload.requestId}` : ''} from ${payload.customer.name} (${payload.customer.email})${confirmationNote(payload.confirmationStatus)}`,
       embeds: [
         {
-          title: `Quote Request - ${payload.customer.name}`,
+          title: `${payload.requestId ? `${payload.requestId} - ` : ''}Quote Request - ${payload.customer.name}`,
           color: 1980757,
           timestamp: payload.submittedAt,
           description: `**Estimated Total:** ${fmtMoney(payload.estimatedTotal)}\n**Product:** ${payload.product.category} ${payload.product.item}\n**Submitted:** ${new Date(payload.submittedAt).toLocaleString('en-US', { timeZone: 'America/New_York' })} ET`,

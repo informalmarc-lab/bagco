@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { DISCLAIMER, getFreight, getLeadTime, getPlateFees, getSubtotal, quoteProducts } from '@/lib/makeYourQuote/calculate'
 import { submitQuoteToDiscord } from '@/lib/makeYourQuote/quoteWebhook'
 import { type PrintSides, type QuoteSubmissionPayload } from '@/lib/makeYourQuote/types'
+import { guardSubmission, recordQuoteRequest } from '@/lib/quoteRequests'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ZIP_REGEX = /^\d{5}(?:-\d{4})?$/
@@ -19,6 +20,8 @@ type RequestBody = {
     zip?: string
   }
   sourcePath?: string
+  website?: string // honeypot
+  turnstileToken?: string
 }
 
 function bad(message: string, status = 400) {
@@ -33,6 +36,10 @@ export async function POST(request: Request) {
   } catch {
     return bad('Invalid JSON payload.')
   }
+
+  const guard = await guardSubmission(request, { honeypot: body.website, turnstileToken: body.turnstileToken, action: 'makeyourquote' })
+  if (guard.action === 'silent-accept') return NextResponse.json({ ok: true })
+  if (guard.action === 'reject') return bad(guard.error, guard.status)
 
   const product = quoteProducts.find((item) => item.item === body.item)
   if (!product) return bad('Valid product selection is required.')
@@ -88,6 +95,23 @@ export async function POST(request: Request) {
     submittedAt: new Date().toISOString(),
     sourcePath: body.sourcePath || '/makeyourquote',
   }
+
+  const printLabel = product.customPrintable
+    ? `${printColors}-color print, ${printSides === 'Front + back' ? 'front and back' : 'front only'}`
+    : 'Stock bags (no custom print)'
+  const quoteRequest = await recordQuoteRequest({
+    source: 'makeyourquote',
+    customer: { name: customer.name, company: customer.company, email: customer.email, phone: customer.phone },
+    summary: `${product.item} ${product.customPrintable ? 'Custom Print' : 'Stock Bags'}`,
+    detailLines: [
+      `Bag: ${product.item} ${product.category} (${product.size}), ${product.material.toLowerCase()}`,
+      `Quantity: ${quantity.toLocaleString('en-US')} (${caseCount} ${caseCount === 1 ? 'case' : 'cases'})`,
+      `Printing: ${printLabel}`,
+      `Ship-to ZIP: ${customer.zip}`,
+    ],
+  })
+  payload.requestId = quoteRequest?.id
+  payload.confirmationStatus = quoteRequest?.email.status
 
   const result = await submitQuoteToDiscord(payload)
   if (!result.ok) return bad(result.error, result.status)

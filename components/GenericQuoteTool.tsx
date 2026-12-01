@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { HoneypotField, TurnstileWidget, type TurnstileHandle } from '@/components/QuoteSpamGuard'
 
 type Step = 1 | 2 | 3 | 4 | 5
 
@@ -117,6 +118,9 @@ export default function GenericQuoteTool() {
   const stepHeadingRef = useRef<HTMLHeadingElement | null>(null)
   const hasMountedRef = useRef(false)
   const draftSentRef = useRef(false)
+  const [honeypot, setHoneypot] = useState('')
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const turnstileRef = useRef<TurnstileHandle>(null)
 
   const [businessType, setBusinessType] = useState('')
   const [bagTypes, setBagTypes] = useState<BagType[]>([])
@@ -337,6 +341,8 @@ export default function GenericQuoteTool() {
         body: JSON.stringify({
           form_type: 'quote',
           payload,
+          website: honeypot,
+          turnstileToken,
         }),
       })
 
@@ -349,6 +355,7 @@ export default function GenericQuoteTool() {
     } catch {
       setError('Something went wrong sending your request. Please try again or text us at (704) 862-9256.')
     } finally {
+      turnstileRef.current?.reset()
       setSubmitting(false)
     }
   }
@@ -768,6 +775,10 @@ export default function GenericQuoteTool() {
           </aside>
         </div>
       </section>
+      <div className="fixed bottom-4 right-4 z-50">
+        <HoneypotField value={honeypot} onChange={setHoneypot} />
+        <TurnstileWidget ref={turnstileRef} action="generic_quote" onToken={setTurnstileToken} />
+      </div>
     </div>
   )
 }

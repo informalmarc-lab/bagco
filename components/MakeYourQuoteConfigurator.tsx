@@ -17,6 +17,7 @@ import {
 import { trackQuoteEvent } from '@/lib/makeYourQuote/analytics'
 import { type PrintSides, type QuoteCategory, type QuoteProduct } from '@/lib/makeYourQuote/types'
 import { Heading, PageHero } from '@/components/ui'
+import { HoneypotField, TurnstileWidget, type TurnstileHandle } from '@/components/QuoteSpamGuard'
 
 type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
@@ -247,6 +248,9 @@ export default function MakeYourQuoteConfigurator() {
   const [printColors, setPrintColors] = useState<1 | 2 | 3>(1)
   const [printSides, setPrintSides] = useState<PrintSides>('Front only')
   const [customer, setCustomer] = useState({ name: '', company: '', email: '', phone: '', zip: '' })
+  const [honeypot, setHoneypot] = useState('')
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const turnstileRef = useRef<TurnstileHandle>(null)
   const [error, setError] = useState('')
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [stepDirection, setStepDirection] = useState(1)
@@ -370,6 +374,8 @@ export default function MakeYourQuoteConfigurator() {
           printSides: product.customPrintable ? printSides : 'Stock only',
           customer,
           sourcePath: window.location.pathname,
+          website: honeypot,
+          turnstileToken,
         }),
       })
 
@@ -381,6 +387,7 @@ export default function MakeYourQuoteConfigurator() {
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'Something went wrong sending your quote.')
     } finally {
+      turnstileRef.current?.reset()
       setSubmitting(false)
     }
   }
@@ -958,6 +965,10 @@ export default function MakeYourQuoteConfigurator() {
           </div>
         </div>
       )}
+      <div className="fixed bottom-4 right-4 z-50">
+        <HoneypotField value={honeypot} onChange={setHoneypot} />
+        <TurnstileWidget ref={turnstileRef} action="makeyourquote" onToken={setTurnstileToken} />
+      </div>
     </motion.div>
   )
 }

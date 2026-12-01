@@ -39,4 +39,6 @@ export type QuoteSubmissionPayload = {
   disclaimer: string
   submittedAt: string
   sourcePath: string
+  requestId?: string // REQ-1001, from lib/quoteRequests
+  confirmationStatus?: string // queued | sent | failed | skipped
 }
