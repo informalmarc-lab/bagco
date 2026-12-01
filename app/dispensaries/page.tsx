@@ -25,7 +25,7 @@ import {
 import { getCatalogOverviewPath, getCatalogProductsByIndustry, money } from '@/lib/catalogProducts'
 import { getCatalogProductAlt } from '@/lib/seo/imageAlt'
 import { buildPageMetadata } from '@/lib/seo/pageMetadata'
-import { buildFaqJsonLd } from '@/lib/seo/structuredData'
+import { GOOGLE_BUSINESS_URL, buildFaqJsonLd } from '@/lib/seo/structuredData'
 
 // Target searches: "dispensary bags", "custom dispensary bags", "paper dispensary bags",
 // "dispensary exit bags paper", "custom printed bags for dispensaries".
@@ -39,7 +39,6 @@ export const metadata: Metadata = buildPageMetadata({
   imagePath: '/catalog/custom/2-color/CBC-25-FC2C.webp',
 })
 
-const GOOGLE_REVIEWS_URL = 'https://g.page/r/CeFybmqWVM26EAI/review'
 
 // Minimums confirmed by the owner: 4 cases per size, except 6,000 bags for the #25 and #28.
 const LINEUP: LineupBag[] = [
@@ -413,7 +412,7 @@ export default function DispensariesLandingPage() {
         </ul>
         <p className="mt-6 text-body">
           <a
-            href={GOOGLE_REVIEWS_URL}
+            href={GOOGLE_BUSINESS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-brand underline underline-offset-4"
