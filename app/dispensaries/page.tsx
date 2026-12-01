@@ -396,7 +396,21 @@ export default function DispensariesLandingPage() {
 
       <Section tone="white" border="y" aria-labelledby="dispensary-reviews-heading">
         <SectionHeading id="dispensary-reviews-heading" title="What dispensary customers say" />
-        <ul className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <figure className="overflow-hidden rounded-xl border border-line bg-white">
+            <Image
+              src="/images/customers/eugene-og-custom-25-dispensary-bag.webp"
+              alt="Custom printed white paper #25 dispensary bag for Eugene OG with a green logo, QR code, and store address, standing on a dispensary counter"
+              width={408}
+              height={544}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="h-auto w-full"
+            />
+            <figcaption className="px-4 py-3 text-sm text-muted-text">
+              Custom printed #25 for Eugene OG in Eugene, Oregon.
+            </figcaption>
+          </figure>
+        <ul className="grid content-start gap-5">
           {reviews.map((review) => (
             <Card as="li" key={review.name} className="flex flex-col">
               <Stars />
@@ -410,6 +424,7 @@ export default function DispensariesLandingPage() {
             </Card>
           ))}
         </ul>
+        </div>
         <p className="mt-6 text-body">
           <a
             href={GOOGLE_BUSINESS_URL}
