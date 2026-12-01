@@ -1,3 +1,4 @@
+import { mirrorQuoteToDiscord } from '@/lib/discordMirror'
 type LeadFormType = 'quote' | 'quote_draft' | 'contact' | 'newsletter'
 const DISCORD_WEBHOOK_URL = process.env.LEAD_WEBHOOK_URL || ''
 const DISCORD_CONTENT_LIMIT = 1900
@@ -64,11 +65,13 @@ export async function submitLeadToWebhook(
   }
 
   try {
-    const primary = await postJson(DISCORD_WEBHOOK_URL, {
+    const discordBody = {
       username: 'Bag Supply Co Leads',
       allowed_mentions: { parse: [] },
       content: buildDiscordContent(formType, eventPayload),
-    })
+    }
+    if (formType === 'quote') await mirrorQuoteToDiscord(discordBody)
+    const primary = await postJson(DISCORD_WEBHOOK_URL, discordBody)
     if (!primary.ok) {
       const body = await primary.text().catch(() => '')
       return {

@@ -1,4 +1,5 @@
 import { type QuoteSubmissionPayload } from '@/lib/makeYourQuote/types'
+import { mirrorQuoteToDiscord } from '@/lib/discordMirror'
 
 type SubmitQuoteResult = { ok: true; skipped?: boolean } | { ok: false; status: number; error: string }
 
@@ -35,16 +36,7 @@ export function confirmationNote(status?: string): string {
 export async function submitQuoteToDiscord(payload: QuoteSubmissionPayload): Promise<SubmitQuoteResult> {
   const webhookUrl = QUOTE_DISCORD_WEBHOOK_URL
 
-  if (!webhookUrl) {
-    console.warn('QUOTE_DISCORD_WEBHOOK_URL is not configured. Quote accepted without Discord notification.')
-    return { ok: true, skipped: true }
-  }
-
-  const response = await fetch(webhookUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    cache: 'no-store',
-    body: JSON.stringify({
+  const discordBody = {
       username: 'Bag Supply Co Quotes',
       allowed_mentions: { parse: [] },
       content: `New quote request${payload.requestId ? ` ${payload.requestId}` : ''} from ${payload.customer.name} (${payload.customer.email})${confirmationNote(payload.confirmationStatus)}`,
@@ -94,7 +86,20 @@ export async function submitQuoteToDiscord(payload: QuoteSubmissionPayload): Pro
           },
         },
       ],
-    }),
+    }
+
+  await mirrorQuoteToDiscord(discordBody)
+
+  if (!webhookUrl) {
+    console.warn('QUOTE_DISCORD_WEBHOOK_URL is not configured. Quote accepted without Discord notification.')
+    return { ok: true, skipped: true }
+  }
+
+  const response = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    cache: 'no-store',
+    body: JSON.stringify(discordBody),
   })
 
   if (!response.ok) {
