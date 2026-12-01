@@ -7,10 +7,32 @@ const STORE_DIR = process.env.QUOTE_REQUEST_STORE_DIR || path.join(process.cwd()
 const STORE_PATH = path.join(STORE_DIR, 'quote-requests.json')
 const FIRST_SEQUENCE = 1001
 
+import crypto from 'crypto'
+
 export type QuoteRequestStatus = 'queued' | 'sent' | 'failed' | 'skipped'
+
+// Customer-facing progress shown on their private request page. Marc changes it in /admin/requests.
+export const PROGRESS_STEPS = ['received', 'quote_sent', 'approved', 'in_production', 'shipped'] as const
+export type RequestProgress = (typeof PROGRESS_STEPS)[number] | 'closed'
+export const PROGRESS_LABELS: Record<RequestProgress, string> = {
+  received: 'Request received',
+  quote_sent: 'Quote sent',
+  approved: 'Approved',
+  in_production: 'In production',
+  shipped: 'Shipped',
+  closed: 'Closed',
+}
+
+/** Unguessable token for the customer's private page (bagsupplyco.com/q/<token>). */
+export function newPageToken(): string {
+  return crypto.randomBytes(16).toString('base64url')
+}
 
 export type QuoteRequestRecord = {
   id: string // REQ-1001
+  token?: string // private page token; older records may not have one
+  progress?: RequestProgress // defaults to 'received'
+  progressUpdatedAt?: string
   createdAt: string
   source: 'makeyourquote' | 'generic-quote'
   customer: { name: string; company: string; email: string; phone: string }
@@ -107,4 +129,16 @@ export async function recentRequestFor(email: string, withinMs: number): Promise
     if (item.customer.email.toLowerCase() === target) return item
   }
   return null
+}
+
+export async function getRequestByToken(token: string): Promise<QuoteRequestRecord | null> {
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) return null
+  const store = await withLock(readStore)
+  const found = store.requests.find((item) => item.token && item.token.length === token.length && item.token === token)
+  return found || null
+}
+
+export async function listRequests(): Promise<QuoteRequestRecord[]> {
+  const store = await withLock(readStore)
+  return [...store.requests].reverse()
 }

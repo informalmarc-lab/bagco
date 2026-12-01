@@ -5,6 +5,7 @@ import {
   createRequest,
   getRequest,
   listQueued,
+  newPageToken,
   recentRequestFor,
   updateRequest,
   type QuoteRequestRecord,
@@ -59,6 +60,8 @@ export async function recordQuoteRequest(input: NewQuoteRequest): Promise<QuoteR
     const enabled = confirmationsEnabled()
 
     const record = await createRequest((id) => ({
+      token: newPageToken(),
+      progress: 'received',
       createdAt: new Date().toISOString(),
       source: input.source,
       customer: input.customer,
@@ -164,4 +167,10 @@ async function alertDiscord(record: QuoteRequestRecord): Promise<void> {
       content: `⚠️ Confirmation email for ${record.id} (${record.customer.name}, ${record.customer.email}) FAILED after ${record.email.attempts} tries: ${record.email.lastError || 'unknown error'}. Email them manually.`,
     }),
   }).catch((error) => console.error('Discord alert failed:', error))
+}
+
+export function requestPageUrl(record: QuoteRequestRecord): string {
+  if (!record.token) return ''
+  const site = (process.env.SITE_URL || 'https://bagsupplyco.com').replace(/\/$/, '')
+  return `${site}/q/${record.token}`
 }

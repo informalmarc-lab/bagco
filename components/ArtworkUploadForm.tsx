@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type DragEvent } from 'react'
 import { Heading } from '@/components/ui'
 import { HoneypotField, TurnstileWidget, type TurnstileHandle } from '@/components/QuoteSpamGuard'
@@ -24,8 +25,23 @@ function ext(name: string): string {
   return m ? m[1].toLowerCase() : ''
 }
 
-export default function ArtworkUploadForm() {
-  const [form, setForm] = useState({ name: '', company: '', email: '', phone: '', reference: '', notes: '' })
+type Props = {
+  /** Prefill from the customer's request page. */
+  initial?: { name?: string; company?: string; reference?: string }
+  /** On the request page: show a short success note and refresh the file list instead of a full thank-you screen. */
+  embedded?: boolean
+}
+
+export default function ArtworkUploadForm({ initial, embedded = false }: Props = {}) {
+  const router = useRouter()
+  const [form, setForm] = useState({
+    name: initial?.name || '',
+    company: initial?.company || '',
+    email: '',
+    phone: '',
+    reference: initial?.reference || '',
+    notes: '',
+  })
   const [files, setFiles] = useState<File[]>([])
   const [dragging, setDragging] = useState(false)
   const [status, setStatus] = useState<'idle' | 'uploading' | 'success' | 'error'>('idle')
@@ -107,6 +123,7 @@ export default function ArtworkUploadForm() {
       if (xhr.status >= 200 && xhr.status < 300 && json?.ok) {
         setUploadId(json.id || '')
         setStatus('success')
+        if (embedded) router.refresh()
       } else {
         setStatus('error')
         setError(
@@ -123,6 +140,30 @@ export default function ArtworkUploadForm() {
       setError('Upload failed. Check your connection and try again, or email your files to Marc.Castella@bagsupplyco.com.')
     }
     xhr.send(data)
+  }
+
+  if (status === 'success' && embedded) {
+    return (
+      <section className="rounded-xl border border-line bg-white p-5 sm:p-7" role="status" aria-live="polite">
+        <Heading level={2} size="step">
+          Files received
+        </Heading>
+        <p className="mt-3 text-body">
+          Thanks — we got your {files.length === 1 ? 'file' : `${files.length} files`} and emailed a confirmation to {form.email}.
+        </p>
+        <button
+          type="button"
+          className="btn-secondary mt-5"
+          onClick={() => {
+            setFiles([])
+            setForm((f) => ({ ...f, notes: '' }))
+            setStatus('idle')
+          }}
+        >
+          Upload another version
+        </button>
+      </section>
+    )
   }
 
   if (status === 'success') {
@@ -177,7 +218,7 @@ export default function ArtworkUploadForm() {
               Phone
               <input className={FIELD} type="tel" autoComplete="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             </label>
-            <label className={`${LABEL} md:col-span-2`}>
+            <label className={`${LABEL} md:col-span-2 ${embedded ? 'hidden' : ''}`}>
               Quote request #, quote #, or PO # (if you have one)
               <input className={FIELD} placeholder="e.g. REQ-1042" value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} />
             </label>

@@ -31,6 +31,8 @@ export function buildSubject(id: string, summary: string): string {
 export function buildConfirmationEmail(record: QuoteRequestRecord): { text: string; html: string } {
   const greetingName = firstName(record.customer.name)
   const greeting = greetingName ? `Hi ${greetingName},` : 'Hi there,'
+  const site = (process.env.SITE_URL || 'https://bagsupplyco.com').replace(/\/$/, '')
+  const pageUrl = record.token ? `${site}/q/${record.token}` : ''
   const uploadBase = (process.env.ARTWORK_UPLOAD_URL || '').trim()
   const uploadUrl = uploadBase ? `${uploadBase}${uploadBase.includes('?') ? '&' : '?'}ref=${encodeURIComponent(record.id)}` : ''
 
@@ -40,7 +42,10 @@ export function buildConfirmationEmail(record: QuoteRequestRecord): { text: stri
     record.source === 'makeyourquote'
       ? 'The estimate on our website is a starting point. Your formal quote will confirm final pricing, setup charges, and shipping.'
       : ''
-  const artworkLine = uploadUrl
+  const pageLine = pageUrl ? `Your request page (check status and upload your artwork): ${pageUrl}` : ''
+  const artworkLine = pageUrl
+    ? 'If anything above is wrong, just reply to this email.'
+    : uploadUrl
     ? `If anything above is wrong, just reply to this email. If your artwork or logo is ready, you can send it here: ${uploadUrl}`
     : 'If anything above is wrong, or your artwork or logo is ready, just reply to this email and attach it.'
   const threadLine = `Your request number is ${record.id}. Replying to this email keeps everything in one thread.`
@@ -55,6 +60,7 @@ export function buildConfirmationEmail(record: QuoteRequestRecord): { text: stri
     ...(record.notes ? [`  • Notes: ${record.notes}`] : []),
     '',
     ...(estimateNote ? [estimateNote, ''] : []),
+    ...(pageLine ? [pageLine, ''] : []),
     artworkLine,
     '',
     threadLine,
@@ -65,7 +71,12 @@ export function buildConfirmationEmail(record: QuoteRequestRecord): { text: stri
   ].join('\n')
 
   const p = (content: string) => `<p style="margin:0 0 14px">${content}</p>`
-  const artworkHtml = uploadUrl
+  const pageHtml = pageUrl
+    ? `<a href="${escapeHtml(pageUrl)}" style="display:inline-block;background:#1E4D2B;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:6px">View your request &amp; upload artwork</a>`
+    : ''
+  const artworkHtml = pageUrl
+    ? escapeHtml(artworkLine)
+    : uploadUrl
     ? `If anything above is wrong, just reply to this email. If your artwork or logo is ready, you can send it here: <a href="${escapeHtml(uploadUrl)}">${escapeHtml(uploadUrl)}</a>`
     : escapeHtml(artworkLine)
 
@@ -80,6 +91,7 @@ ${record.detailLines.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n')}
 ${record.notes ? `<li>Notes: ${escapeHtml(record.notes)}</li>` : ''}
 </ul>
 ${estimateNote ? p(escapeHtml(estimateNote)) : ''}
+${pageHtml ? `<p style="margin:0 0 18px">${pageHtml}</p>` : ''}
 ${p(artworkHtml)}
 ${p(escapeHtml(threadLine))}
 <p style="margin:18px 0 0">Marc Castella<br>VP of Operations, BagSupplyCo<br>${PHONE} | <a href="https://${SITE}">${SITE}</a></p>

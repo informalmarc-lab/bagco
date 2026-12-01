@@ -320,3 +320,8 @@ async function notifyDiscord(record: ArtworkUpload): Promise<void> {
     mirrorQuoteToDiscord(body),
   ])
 }
+
+export async function listUploadsForRequest(requestId: string): Promise<ArtworkUpload[]> {
+  const index = await withLock(readIndex)
+  return index.uploads.filter((u) => u.requestId === requestId)
+}
