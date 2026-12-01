@@ -54,7 +54,7 @@ const faqItems = [
   {
     question: 'How many pharmacy bags are in a case?',
     answer:
-      'It depends on the size: 3,000 per case for the #21, #22, #23 and #12; 2,000 for the #14; 1,000 for the #25, #26 and #15; and 500 for the #28. Custom printed #25 bags come 2,000 per case.',
+      'It depends on the size: 3,000 per case for the #21, #22, #23 and #12; 2,000 for the #14; 1,000 for the #25, #26 and #15; and 500 for the #28.',
   },
   {
     question: 'What is the minimum order for custom printed pharmacy bags?',
