@@ -83,3 +83,11 @@ export function getIndustryRecommendedSizes(industry: IndustryMeta): string[] {
 export function getIndustryStartingPrice(industry: IndustryMeta): number {
   return getStartingPriceByIndustry(industry.catalogIndustry)
 }
+
+// The main hub page for each industry. The short /<industry>-bags hub URLs 301 here (see next.config.js).
+export const INDUSTRY_HUB_PATH: Record<IndustryKey, string> = {
+  pharmacy: '/industries/pharmacies',
+  veterinary: '/industries/veterinary',
+  dispensary: '/dispensaries',
+  'smoke-shop': '/industries/smoke-shops',
+}

@@ -7,7 +7,7 @@ import { ArrowLink, Breadcrumbs, Button, Callout, Card, Heading, PageHero, Secti
 import { getCatalogOverviewPath, money, type CatalogProduct } from '@/lib/catalogProducts'
 import { getComplianceNote } from '@/lib/seo/compliance'
 import { getDeliveryEstimate } from '@/lib/seo/delivery'
-import { getIndustryProducts, getIndustryRecommendedSizes, type IndustryMeta } from '@/lib/seo/industries'
+import { INDUSTRY_HUB_PATH, getIndustryProducts, getIndustryRecommendedSizes, type IndustryMeta } from '@/lib/seo/industries'
 import type { CityCounts, CityData } from '@/lib/seo/cities'
 import { getCatalogProductAlt } from '@/lib/seo/imageAlt'
 
@@ -47,24 +47,6 @@ export default function IndustryCityPage({
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'LocalBusiness',
-        name: 'Bag Supply Co',
-        url: `https://bagsupplyco.com/${industry.slug}/${city.slug}`,
-        telephone: '(704) 862-9256',
-        areaServed: {
-          '@type': 'City',
-          name: `${city.city}, ${city.stateAbbr}`,
-        },
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: '912 Houston Drive',
-          addressLocality: 'Monroe',
-          addressRegion: 'NC',
-          postalCode: '28110',
-          addressCountry: 'US',
-        },
-      },
       ...products.map((product) => {
         const prices = product.sizePricing?.map((row) => row.price) || [product.startingPrice]
         const min = Math.min(...prices)
@@ -113,7 +95,7 @@ export default function IndustryCityPage({
         breadcrumbs={
           <Breadcrumbs
             tone="hero"
-            items={[{ label: industry.label, href: `/${industry.slug}` }, { label: `${city.city}, ${city.stateAbbr}` }]}
+            items={[{ label: industry.label, href: INDUSTRY_HUB_PATH[industry.key] }, { label: `${city.city}, ${city.stateAbbr}` }]}
           />
         }
         title={
@@ -205,7 +187,7 @@ export default function IndustryCityPage({
           Share your bag size, quantity, color count, and timeline to receive production options.
         </Callout>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-          <ArrowLink href={`/${industry.slug}`}>View {industry.label} hub</ArrowLink>
+          <ArrowLink href={INDUSTRY_HUB_PATH[industry.key]}>View {industry.label} hub</ArrowLink>
           <ArrowLink href={`/local/${city.slug}`}>Explore {city.city} market page</ArrowLink>
         </div>
       </FaqSection>

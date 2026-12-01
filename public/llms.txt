@@ -37,15 +37,13 @@ All bags are white paper.
 - [Retail bags](https://bagsupplyco.com/catalog/retail-bags)
 - [Custom printed bags](https://bagsupplyco.com/catalog/custom)
 - [Custom printing details](https://bagsupplyco.com/custom-printing)
-- [Made in USA paper bags](https://bagsupplyco.com/made-in-usa-paper-bags)
 
 ## Industries
 
-- [Pharmacy bags](https://bagsupplyco.com/pharmacy-bags)
-- [Independent pharmacy packaging](https://bagsupplyco.com/independent-pharmacy-packaging)
-- [Veterinary bags](https://bagsupplyco.com/veterinary-bags)
-- [Dispensary bags](https://bagsupplyco.com/dispensary-bags)
-- [Smoke shop bags](https://bagsupplyco.com/smoke-shop-bags)
+- [Pharmacy bags](https://bagsupplyco.com/industries/pharmacies)
+- [Veterinary bags](https://bagsupplyco.com/industries/veterinary)
+- [Dispensary bags](https://bagsupplyco.com/dispensaries)
+- [Smoke shop bags](https://bagsupplyco.com/industries/smoke-shops)
 - [Distributors and wholesale](https://bagsupplyco.com/distributors)
 - [Drop-ship partner program](https://bagsupplyco.com/partners/dropship)
 

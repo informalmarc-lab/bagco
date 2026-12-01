@@ -8,14 +8,13 @@ import {
 import { getAllRetailProducts } from '@/lib/retailCatalog'
 import { CITIES } from '@/lib/seo/cities'
 import { INDUSTRY_PAGES } from '@/lib/seo/industries'
+import { INDEXED_CITY_PATHS } from '@/lib/seo/indexedCities'
 import { getSiteUrl } from '@/lib/seo/site'
 
 const siteUrl = getSiteUrl()
 const excludedRoutes = new Set(['/partners/dropship'])
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
-  lastModified.setHours(0, 0, 0, 0)
 
   const productOverviewRoutes = getAllCatalogProducts().map((product) => ({
     route: getCatalogOverviewPath(product),
@@ -71,12 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/blog/custom-bag-lead-times', priority: 0.72, changeFrequency: 'monthly' },
     { route: '/terms', priority: 0.4, changeFrequency: 'yearly' },
     { route: '/privacy-policy', priority: 0.4, changeFrequency: 'yearly' },
-    { route: '/pharmacy-bags', priority: 0.82, changeFrequency: 'monthly' },
     { route: '/custom-printing', priority: 0.82, changeFrequency: 'monthly' },
-    { route: '/custom-pharmacy-paper-bags', priority: 0.7, changeFrequency: 'monthly' },
-    { route: '/pharmacy-paper-bags-wholesale', priority: 0.7, changeFrequency: 'monthly' },
-    { route: '/independent-pharmacy-packaging', priority: 0.7, changeFrequency: 'monthly' },
-    { route: '/made-in-usa-paper-bags', priority: 0.7, changeFrequency: 'monthly' },
   ]
 
   const seoCities = CITIES.map((city) => ({ slug: city.slug }))
@@ -100,11 +94,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   )
 
+  // Only the city pages that stay indexed (real Search Console traffic) go in the sitemap. The /<industry>-bags
+  // hubs now redirect to the main industry hubs, so they are left out too.
+  void industryHubRoutes
+  const indexedCityRoutes = [...cityRoutes, ...industryCityRoutes].filter(({ route }) => INDEXED_CITY_PATHS.has(route))
+
   const routes = [
     ...staticRoutes,
-    ...cityRoutes,
-    ...industryHubRoutes,
-    ...industryCityRoutes,
+    ...indexedCityRoutes,
     ...productOverviewRoutes,
     ...productSizeRoutes,
     ...retailRoutes,
@@ -119,8 +116,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   return Array.from(uniqueRoutes.values()).map(({ route, priority, changeFrequency }) => ({
+    // No lastModified: stamping every URL with the build date teaches Google to ignore the field.
     url: `${siteUrl}${route}`,
-    lastModified,
     changeFrequency,
     priority,
   }))

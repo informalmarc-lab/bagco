@@ -4,5 +4,6 @@ export const contactPhoneHref = 'tel:+17048629256'
 export const contactTextHref = 'sms:+17048629256'
 export const contactEmail = 'Marc.Castella@bagsupplyco.com'
 export const contactEmailHref = 'mailto:Marc.Castella@bagsupplyco.com'
-export const contactAddress = ['912 Houston Drive', 'Monroe, NC 28110', 'United States']
+// No street address on the site, in schema or in listings (service-area business).
+export const contactAddress = ['Monroe, NC 28110', 'United States']
 export const contactHours = ['Monday-Friday support', 'Follow-up within 24 hours']

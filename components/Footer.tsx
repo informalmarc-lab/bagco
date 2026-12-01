@@ -17,6 +17,7 @@ const columns = [
       { href: '/catalog/pharmacy', label: 'Pharmacy bags' },
       { href: '/catalog/veterinary', label: 'Veterinary bags' },
       { href: '/catalog/retail-bags', label: 'Retail bags' },
+      { href: '/products', label: 'All product designs' },
       { href: '/catalog', label: 'All catalogs' },
     ],
   },
@@ -35,6 +36,8 @@ const columns = [
     links: [
       { href: '/about', label: 'About us' },
       { href: '/manufacturing', label: 'How we make bags' },
+      { href: '/custom-printing', label: 'Custom printing' },
+      { href: '/gallery', label: 'Photo gallery' },
       { href: '/shipping', label: 'Shipping' },
       { href: '/payments', label: 'Payments' },
       { href: '/blog', label: 'Blog' },
@@ -120,6 +123,9 @@ export default function Footer() {
             </Link>
             <Link href="/terms" className="footer-link">
               Terms
+            </Link>
+            <Link href="/returns" className="footer-link">
+              Returns
             </Link>
             <Link href="/privacy-policy" className="footer-link">
               Privacy

@@ -4,7 +4,7 @@ import { Button, Card, Eyebrow, Heading, PageHero, Section, SectionHeading, Text
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
-      absolute: 'Return Policy | BagSupplyCo \u2014 Wholesale Bags',
+      absolute: 'Return Policy | Bag Supply Co',
     },
     description:
       'Read BagSupplyCo\u2019s return policy for defective or damaged products, including claim timing, qualification rules, and resolution details.',

@@ -174,7 +174,7 @@ export default function Navbar() {
                 Bag Supply Co
               </span>
               <span className="mt-1 block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5F5F5A] sm:text-[11px] sm:tracking-[0.12em]">
-                Made in USA since 1955
+                Family bag makers since 1955
               </span>
             </span>
           </Link>

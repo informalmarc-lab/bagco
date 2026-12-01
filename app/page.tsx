@@ -9,7 +9,7 @@ import { buildPageMetadata } from '@/lib/seo/pageMetadata'
 import { buildFaqJsonLd } from '@/lib/seo/structuredData'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Custom Printed Paper Bags for Dispensaries, Pharmacies, and Vet Clinics | Bag Supply Co',
+  title: 'Custom Pharmacy & Dispensary Paper Bags | Bag Supply Co',
   description:
     'Custom printed white paper bags for dispensaries, pharmacies, and vet clinics. Family-made in Monroe, NC since 1955. Get a price online.',
   path: '/',

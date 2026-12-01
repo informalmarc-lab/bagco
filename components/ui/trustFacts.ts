@@ -13,6 +13,7 @@ export const TRUST_FACTS = {
   freight: 'No freight charge on 8+ cases (fuel surcharge only)',
   sameDayStock: 'Blank stock bags ship same day if ordered before 2pm ET',
   blindDropship: 'Blind dropship available',
+  madeInUsa: 'All bags made in the USA',
 } as const
 
 export type TrustFactKey = keyof typeof TRUST_FACTS

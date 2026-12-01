@@ -21,6 +21,23 @@ const nextConfig = {
       { source: '/industries/dispensaries', destination: '/dispensaries', permanent: true },
       { source: '/weddings-events', destination: '/catalog/custom', permanent: true },
       { source: '/event-company-bags/:path*', destination: '/catalog/custom', permanent: true },
+      // SEO consolidation (Dec 2026): thin duplicate pages merge into one hub per industry. Exact paths only, so
+      // the city pages under /<industry>-bags/<city> keep working.
+      { source: '/custom-pharmacy-paper-bags', destination: '/industries/pharmacies', statusCode: 301 },
+      { source: '/pharmacy-paper-bags-wholesale', destination: '/industries/pharmacies', statusCode: 301 },
+      { source: '/independent-pharmacy-packaging', destination: '/industries/pharmacies', statusCode: 301 },
+      { source: '/pharmacy-bags', destination: '/industries/pharmacies', statusCode: 301 },
+      { source: '/veterinary-bags', destination: '/industries/veterinary', statusCode: 301 },
+      { source: '/smoke-shop-bags', destination: '/industries/smoke-shops', statusCode: 301 },
+      { source: '/dispensary-bags', destination: '/dispensaries', statusCode: 301 },
+      { source: '/made-in-usa-paper-bags', destination: '/manufacturing', statusCode: 301 },
+      // One host: www goes to the bare domain.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.bagsupplyco.com' }],
+        destination: 'https://bagsupplyco.com/:path*',
+        statusCode: 301,
+      },
     ]
   },
   images: {

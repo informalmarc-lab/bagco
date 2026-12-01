@@ -40,7 +40,7 @@ export function buildProductMetadata(input: {
   const shortDescription = getShortProductDescription(input.description)
   const title = buildPageTitle(input.name)
   const metaDescription = clampDescription(
-    `${input.name} for wholesale buyers at BagSupplyCo. ${shortDescription} Compare pricing, sizes, and repeat supply support.`,
+    `${input.name} for wholesale buyers at Bag Supply Co. ${shortDescription} Compare pricing, sizes, and repeat supply support.`,
   )
 
   return {
@@ -56,7 +56,7 @@ export function buildProductMetadata(input: {
       url: toAbsoluteUrl(input.urlPath),
       title,
       description: metaDescription,
-      siteName: 'BagSupplyCo',
+      siteName: 'Bag Supply Co',
       images: [
         {
           url: toAbsoluteUrl(input.imagePath),
@@ -89,7 +89,7 @@ export function buildProductJsonLd(input: {
     description: normalizeWhitespace(input.description),
     brand: {
       '@type': 'Brand',
-      name: 'BagSupplyCo',
+      name: 'Bag Supply Co',
     },
     offers: {
       '@type': 'Offer',
@@ -100,7 +100,7 @@ export function buildProductJsonLd(input: {
       itemCondition: 'https://schema.org/NewCondition',
       seller: {
         '@type': 'Organization',
-        name: 'BagSupplyCo',
+        name: 'Bag Supply Co',
         url: getSiteUrl(),
       },
     },

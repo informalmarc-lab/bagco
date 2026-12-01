@@ -80,7 +80,7 @@ const INDUSTRIES: IndustryPanel[] = [
     ],
     catalogs: [
       { label: 'Custom Bags Catalog', href: '/catalog/custom', note: '1/2/3 color programs' },
-      { label: 'Pharmacy Custom', href: '/custom-pharmacy-paper-bags', note: 'Pharmacy-specific sizing' },
+      { label: 'Pharmacy Custom', href: '/industries/pharmacies', note: 'Pharmacy-specific sizing' },
       { label: 'Request a Sample', href: '/request-sample', note: 'See print quality first' },
     ],
     leadTime: 'Custom print: 2–3 weeks after proof approval · Reorders faster with same specs',

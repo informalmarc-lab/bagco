@@ -5,7 +5,7 @@ import { LegalBlock, LegalList, LegalP, LegalSubheading, LegalToc, type TocItem 
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Terms and Conditions | BagSupplyCo',
+    absolute: 'Terms and Conditions | Bag Supply Co',
   },
   description:
     "Read BagSupplyCo's Terms and Conditions, including our return policy, shipping terms, payment policies, and custom order rules.",

@@ -4,6 +4,7 @@ import CityHubPage from '@/components/seo/CityHubPage'
 import { CITIES, getCityBySlug, getCityCounts } from '@/lib/seo/cities'
 import { buildCityMeta } from '@/lib/seo/meta'
 import { buildMetaWithCanonical } from '@/lib/seo/pageMetadata'
+import { isIndexedCityPath } from '@/lib/seo/indexedCities'
 
 export const dynamicParams = false
 
@@ -28,6 +29,8 @@ export function generateMetadata({ params }: { params: { city: string } }): Meta
     title: meta.title,
     description: meta.description,
     path: `/local/${city.slug}`,
+    // Only city pages with real Search Console traffic stay indexed; the rest stay live but noindexed.
+    noindex: !isIndexedCityPath(`/local/${city.slug}`),
   })
 }
 
