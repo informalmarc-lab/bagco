@@ -71,7 +71,7 @@ const sizeRows = LINEUP.flatMap((bag) => {
 
 const facts = [
   { value: '4 cases', label: 'Minimum per size (6,000 bags for #25 and #28)' },
-  { value: '1 to 3 colors', label: 'Printed on the front' },
+  { value: '1 to 3 colors', label: 'On the front (3 colors on the #25 from 12,000 bags)' },
   { value: 'Proof first', label: 'Nothing prints until you approve' },
   { value: 'Made in the USA', label: 'Family bag makers since 1955' },
 ]
@@ -79,7 +79,7 @@ const facts = [
 const printLevels: Record<string, { title: string; detail: string }> = {
   FC1C: { title: '1 color', detail: 'Your logo in one ink. The simplest way to put your name on every bag.' },
   FC2C: { title: '2 colors', detail: 'Room for a second brand color or a bolder logo.' },
-  FC3C: { title: '3 colors', detail: 'The fullest look for detailed artwork.' },
+  FC3C: { title: '3 colors', detail: 'The fullest look for detailed artwork. On the #25, 3 colors starts at 12,000 bags.' },
 }
 
 const heroRenders = [
@@ -122,7 +122,7 @@ const faqItems = [
   {
     question: 'What can we print on our dispensary bags?',
     answer:
-      'Your logo, phone number, website, address, Instagram handle and license number. We print up to 3 solid ink colors on the front. The gussets and back can be printed too, in one shared color.',
+      'Your logo, phone number, website, address, Instagram handle and license number. We print up to 3 solid ink colors on the front, chosen from 24 stock ink colors, or a custom Pantone color match for about $175 one-time. 3-color printing on the #25 starts at 12,000 bags; 6,000–11,999 runs up to 2 colors. The gussets and back can be printed too, in one shared color.',
   },
   {
     question: 'Are there any artwork limits?',
@@ -281,8 +281,8 @@ export default function DispensariesLandingPage() {
           <SectionHeading title="Custom printed bags for dispensaries" />
           <div className="mt-6 space-y-4 text-lg text-body">
             <p>
-              We print up to 3 ink colors on the front of the bag. The gussets and back can be printed too, in one
-              shared color. You can put any of these on the bag:
+              We print up to 3 ink colors on the front of the bag. Choose from 24 stock ink colors, or get a custom Pantone color match for about $175 one-time. 3-color printing on the #25 starts at 12,000 bags; 6,000–11,999 runs up to 2 colors. The gussets
+              and back can be printed too, in one shared color. You can put any of these on the bag:
             </p>
           </div>
           <CheckList
@@ -310,6 +310,8 @@ export default function DispensariesLandingPage() {
               'Solid inks only: no gradients or halftones.',
               'No white ink. White areas in your logo show the white paper.',
               'Up to 3 colors on the front; gussets and back share one color.',
+              '3-color printing on the #25 starts at 12,000 bags; 6,000–11,999 runs up to 2 colors.',
+              '24 stock ink colors, or a custom Pantone color match for about $175 one-time.',
               'You approve a digital proof before anything prints.',
             ]}
           />
@@ -319,7 +321,7 @@ export default function DispensariesLandingPage() {
       <Section tone="white" border="y">
         <SectionHeading
           title="Pick how many colors to print"
-          lede="Prices for every size are on each print option’s page."
+          lede="24 stock ink colors, or a custom Pantone color match for about $175 one-time. 3-color printing on the #25 starts at 12,000 bags; 6,000–11,999 runs up to 2 colors."
           action={{ href: '/catalog/custom', label: 'See every custom size' }}
         />
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
